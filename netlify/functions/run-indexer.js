@@ -3,19 +3,25 @@ import { Pool } from "pg";
 import fs from "fs/promises";
 import path from "path";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const embeddingModel = genAI.getGenerativeModel({ model: "embedding-001" });
+const geminiApiKey = process.env.Gemini_api_key || process.env.GEMINI_API_KEY;
+const genAI = new GoogleGenerativeAI(geminiApiKey);
+const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
 const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
 
 const filesToIndex = {
-  "NCAA": './rulebooks/2025-NCAA.txt',
-  "CCA": './rulebooks/2025-CCA.txt',
+  "NCAA": './rulebooks/2027-NCAA.txt',
+  "CCA": './rulebooks/2027-CCA.txt',
   "MLB": './rulebooks/2025-OBR.txt',
   "Glossary": './rulebooks/glossary.txt'
 };
 
 export async function handler(event) {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
+
+  const adminSecret = process.env.RUN_INDEXER_SECRET || process.env.ADMIN_SECRET_KEY || process.env.INDEXER_SECRET_KEY;
+  if (adminSecret && event.headers['x-secret-key'] !== adminSecret) {
+    return { statusCode: 401, body: 'Unauthorized' };
+  }
 
   const fileKey = event.headers['x-file-key'];
   if (!filesToIndex[fileKey]) return { statusCode: 400, body: `Invalid selection` };
@@ -41,8 +47,30 @@ export async function handler(event) {
                 embedding JSONB NOT NULL
             );
         `);
+
+        await client.query('BEGIN');
         await client.query('DELETE FROM rulebooks WHERE ruleset = $1', [fileKey]);
         
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+        const embedBatchWithRetry = async (batch) => {
+            for (let attempt = 1; attempt <= 5; attempt++) {
+                try {
+                    return await embeddingModel.batchEmbedContents({
+                        requests: batch.map(t => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_DOCUMENT" }))
+                    });
+                } catch (err) {
+                    const isRateLimit = err?.status === 429 || String(err?.message || '').includes('429');
+                    if (isRateLimit && attempt < 5) {
+                        const waitMs = attempt * 15000;
+                        console.warn(`Rate limit (429) hit on batch; waiting ${waitMs / 1000}s before retry #${attempt}...`);
+                        await sleep(waitMs);
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+        };
+
         // 3. Process in LARGER Batches (Speed Boost #1)
         // We can do 100 at a time with Google, which is much faster than 20
         const batchSize = 50; 
@@ -50,11 +78,9 @@ export async function handler(event) {
         for (let i = 0; i < chunks.length; i += batchSize) {
             const batch = chunks.slice(i, i + batchSize);
             
-            // A. Get Embeddings (One call to Google)
+            // A. Get Embeddings (One call to Google, with free-tier 429 retry backoff)
             console.log(`Fetching embeddings for batch ${Math.floor(i / batchSize) + 1}...`);
-            const embeddingResult = await embeddingModel.batchEmbedContents({
-                requests: batch.map(t => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_DOCUMENT" }))
-            });
+            const embeddingResult = await embedBatchWithRetry(batch);
             const embeddings = embeddingResult.embeddings.map(e => e.values);
 
             // B. SQL Bulk Insert (Speed Boost #2)
@@ -79,8 +105,12 @@ export async function handler(event) {
             console.log(`Saved batch ${Math.floor(i / batchSize) + 1} to DB.`);
         }
 
+        await client.query('COMMIT');
         return { statusCode: 200, body: `Success! Indexed ${chunks.length} rules.` };
 
+    } catch (dbErr) {
+        await client.query('ROLLBACK').catch(() => {});
+        throw dbErr;
     } finally {
         client.release();
     }

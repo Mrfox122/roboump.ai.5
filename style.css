@@ -183,7 +183,21 @@ button { padding: 10px 20px; margin: 5px; cursor: pointer; }
     font-style: italic;
     color: #6c757d; /* A neutral grey */
     margin-top: -10px; /* Pulls it closer to the heading */
-    margin-bottom: 20px;
+    margin-bottom: 14px;
+}
+
+/* --- 2027/28 Rulebook Active Banner --- */
+.rulebook-update-banner {
+    display: inline-block;
+    max-width: 80%;
+    background-color: #e8f4fd;
+    color: #0c4a6e;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
 /* --- ADVANCED FEEDBACK STYLES --- */

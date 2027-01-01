@@ -5,9 +5,10 @@ import fetch from 'node-fetch';
 
 // --- Clients & Helpers ---
 const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const embeddingModel = genAI.getGenerativeModel({ model: "embedding-001" });
-const reasoningModel = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+const geminiApiKey = process.env.Gemini_api_key || process.env.GEMINI_API_KEY;
+const genAI = new GoogleGenerativeAI(geminiApiKey);
+const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
+const reasoningModel = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
 function cosineSimilarity(vecA, vecB) {
     if (!vecA || !vecB) return 0;
@@ -72,13 +73,19 @@ export async function handler(event) {
         const embeddingResponse = await embeddingModel.embedContent({ content: { parts: [{ text: question }] } });
         const queryEmbedding = embeddingResponse.embedding.values;
 
-        const { rows } = await pool.query(`SELECT id, content, embedding FROM rulebooks WHERE ruleset = $1`, [ruleSet]);
-        const matches = rows.map(row => ({
-            id: row.id,
-            content: row.content,
-            score: cosineSimilarity(queryEmbedding, JSON.parse(row.embedding))
-        }));
-        let topCandidates = matches.sort((a, b) => b.score - a.score).slice(0, 5);
+        const { rows } = await pool.query(
+            `SELECT id, content, ruleset, embedding FROM rulebooks WHERE ruleset = ANY($1)`,
+            [[ruleSet, 'CCA', 'Glossary']]
+        );
+        const matches = rows.map(row => {
+            const parsedEmbedding = typeof row.embedding === 'string' ? JSON.parse(row.embedding) : row.embedding;
+            return {
+                id: row.id,
+                content: `[Source: ${row.ruleset}]\n${row.content}`,
+                score: cosineSimilarity(queryEmbedding, parsedEmbedding)
+            };
+        });
+        let topCandidates = matches.sort((a, b) => b.score - a.score).slice(0, 6);
 
         if (topCandidates.length === 0) {
             return { statusCode: 200, body: JSON.stringify({ answer: "I'm sorry, I couldn't find any relevant rules for that question. Please try rephrasing it." }) };
