@@ -18,8 +18,8 @@ export class CAGUnavailableError extends Error {
 }
 
 const CAG_CANDIDATE_MODELS = [
-  "models/gemini-3.5-flash",
   "models/gemini-3.5-flash-lite",
+  "models/gemini-3.5-flash",
   "models/gemini-2.5-flash"
 ];
 

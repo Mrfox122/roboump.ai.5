@@ -14,7 +14,7 @@ const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
 const geminiApiKey = process.env.Gemini_api_key || process.env.GEMINI_API_KEY;
 const genAI = new GoogleGenerativeAI(geminiApiKey);
 const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
-const REASONING_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+const REASONING_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"];
 
 async function generateReasoningAnswer(promptText) {
   let lastErr;
@@ -31,8 +31,10 @@ async function generateReasoningAnswer(promptText) {
   throw lastErr;
 }
 
-// ENGINE_MODE: "auto" (Option A+B: Hybrid RAG 2.0 + CAG with seamless fallback), "hybrid_rag" (Option A), or "cag" (Option B)
-const DEFAULT_ENGINE_MODE = (process.env.ENGINE_MODE || "auto").toLowerCase();
+// ENGINE_MODE: "hybrid_rag" (Default: fast ~2s Neon SQL pgvector + BM25 RRF + $0 Free-Tier safe),
+//              "auto" (Option A+B: CAG + Hybrid RAG with fallback), or "cag" (Explicit Context Cache)
+const DEFAULT_ENGINE_MODE = (process.env.ENGINE_MODE || "hybrid_rag").toLowerCase();
+let supervisorCooldownUntil = 0;
 
 async function logInteraction(
   attempt,
@@ -97,9 +99,9 @@ async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
   // 1. Fast local Deterministic Citation Verifier (<2ms)
   const localCheck = await verifyCitationDeterministically(draftAnswer, ruleSet);
 
-  // 2. Optional external Supervisor service (with 4s timeout so unreachable servers never stall replies)
+  // 2. Optional external Supervisor service (1.5s timeout + cooldown if offline/403 so replies stay fast)
   const endpoint = process.env.SUPERVISOR_ENDPOINT_URL;
-  if (!endpoint) {
+  if (!endpoint || Date.now() < supervisorCooldownUntil) {
     return {
       is_likely_correct: localCheck.verified || draftAnswer.includes("**Official Rulebook Text:**"),
       matchedRuleId: localCheck.matchedRuleId || null,
@@ -108,7 +110,7 @@ async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4000);
+  const timer = setTimeout(() => controller.abort(), 1500);
   try {
     const response = await fetch(`${endpoint}/predict`, {
       method: "POST",
@@ -117,6 +119,9 @@ async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
       signal: controller.signal
     });
     if (!response.ok) {
+      if (response.status === 403 || response.status === 404 || response.status >= 500) {
+        supervisorCooldownUntil = Date.now() + 5 * 60 * 1000;
+      }
       return {
         is_likely_correct: localCheck.verified || true,
         matchedRuleId: localCheck.matchedRuleId || null,
@@ -130,6 +135,7 @@ async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
       deterministic_quote_verified: localCheck.verified
     };
   } catch (error) {
+    supervisorCooldownUntil = Date.now() + 5 * 60 * 1000;
     return {
       is_likely_correct: localCheck.verified || true,
       matchedRuleId: localCheck.matchedRuleId || null,
