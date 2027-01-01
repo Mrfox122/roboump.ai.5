@@ -3,6 +3,7 @@ import path from "path";
 
 export const FILES_TO_INDEX = {
   NCAA: "./rulebooks/2027-NCAA.txt",
+  NFHS: "./rulebooks/2027-NFHS.txt",
   CCA: "./rulebooks/2027-CCA.txt",
   MLB: "./rulebooks/2025-OBR.txt",
   Glossary: "./rulebooks/glossary.txt"
@@ -138,6 +139,45 @@ export function parseRulebookText(ruleset, rawText) {
         rule_id = currentRuleNum || `NCAA #${idx + 1}`;
         section_title = `${currentMajorHeader} — ${firstLine.slice(0, 90)}`;
       }
+    } else if (ruleset === "NFHS") {
+      doc_type = "rule";
+      const nfhsRuleHeader = firstLine.match(/^Rule\s+(\d+-\d+)\s+(.*)$/i);
+      const nfhsTableHeader = firstLine.match(/^Rule\s+(\d+)\s+Table\s+[—\-]\s+(.*)$/i);
+      const nfhsInterpHeader = firstLine.match(/^NFHS Official Rules Interpretation\s+\((\d{4})\s+Situation\s+(\d+)\)/i);
+      const nfhsAppHeader = firstLine.match(/^NFHS\s+(Appendix\s+[A-G](?:\s*&\s*Appendix\s+[A-G])?)\b/i);
+
+      if (nfhsRuleHeader) {
+        rule_id = nfhsRuleHeader[1]; // e.g., "1-6", "8-4"
+        section_title = firstLine;
+      } else if (nfhsTableHeader) {
+        rule_id = `Rule ${nfhsTableHeader[1]} Table`;
+        section_title = firstLine;
+      } else if (nfhsInterpHeader) {
+        doc_type = "casebook";
+        rule_id = `NFHS ${nfhsInterpHeader[1]} Sit. ${nfhsInterpHeader[2]}`;
+        section_title = firstLine;
+      } else if (nfhsAppHeader) {
+        rule_id = nfhsAppHeader[1];
+        section_title = firstLine;
+      } else if (firstLine.includes("RULES CHANGES")) {
+        rule_id = "NFHS 2027 Rules Changes";
+        section_title = firstLine;
+      } else if (firstLine.includes("SPEED-UP RULES")) {
+        rule_id = "Speed-Up Rules";
+        section_title = firstLine;
+      } else if (firstLine.includes("DOUBLE FIRST BASE")) {
+        rule_id = "Double First Base";
+        section_title = firstLine;
+      } else if (firstLine.includes("STATE ASSOCIATION ADOPTION")) {
+        rule_id = "State Adoptions";
+        section_title = firstLine;
+      } else if (firstLine.includes("UMPIRE SIGNALS")) {
+        rule_id = "Official Signals";
+        section_title = firstLine;
+      } else {
+        rule_id = `NFHS #${idx + 1}`;
+        section_title = firstLine.slice(0, 110);
+      }
     } else if (ruleset === "MLB") {
       doc_type = "rule";
 
@@ -191,12 +231,36 @@ export function parseRulebookText(ruleset, rawText) {
       }
     }
 
-    // Collect synthetic subsection IDs inside multi-paragraph rules (e.g. "8-3-a", "8-3-e" inside "8-3", or "9.21(a)" inside "OBR 9.21")
+    // Collect synthetic subsection IDs inside multi-paragraph rules
     const sub_ids = [];
     if (ruleset === "NCAA" && /^\d+-\d+$/.test(rule_id)) {
       for (const line of lines.slice(1)) {
         const m = line.match(/^([a-z])[.)]\s+/);
         if (m) sub_ids.push(`${rule_id}-${m[1]}`);
+      }
+    } else if (ruleset === "NFHS") {
+      if (/^\d+-\d+$/.test(rule_id)) {
+        // Track ART. N and lettered sub-items a..s under each ART. N -> e.g. "8-4-2", "8-4-2b", "1-3-2c"
+        let curArt = null;
+        for (const line of lines.slice(1)) {
+          const artMatch = line.match(/^ART\.\s*(\d+)\b/i);
+          if (artMatch) {
+            curArt = artMatch[1];
+            sub_ids.push(`${rule_id}-${curArt}`);
+            continue;
+          }
+          const letMatch = line.match(/^([a-s])\.\s+/);
+          if (letMatch && curArt) {
+            sub_ids.push(`${rule_id}-${curArt}${letMatch[1]}`, `${rule_id}-${curArt}-${letMatch[1]}`);
+          }
+        }
+      } else if (doc_type === "casebook") {
+        // Register all cited NFHS rule numbers on this official interpretation (e.g. "2-10-3", "3-4-6", "8-4-2b")
+        for (const m of content.matchAll(/\b(\d{1,2}-\d{1,2}-\d{1,2}[a-z]?(?:-\d+)?)\b/gi)) {
+          sub_ids.push(m[1].toLowerCase());
+          const baseArt = m[1].match(/^(\d{1,2}-\d{1,2}-\d{1,2})/);
+          if (baseArt) sub_ids.push(baseArt[1]);
+        }
       }
     } else if (ruleset === "MLB" && /^OBR\s+(\d+\.\d{2})$/.test(rule_id)) {
       const baseNum = rule_id.replace(/^OBR\s+/, "");

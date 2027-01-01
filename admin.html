@@ -11,13 +11,14 @@
 
     <select id="fileSelect">
         <option value="NCAA">2027-NCAA.txt</option>
+        <option value="NFHS">2027-NFHS.txt</option>
         <option value="CCA">2027-CCA.txt</option>
         <option value="MLB">2025-OBR.txt</option>
         <option value="Glossary">glossary.txt</option>
     </select>
 
     <button id="runBtn" onclick="runIndexer()">Run Indexing Script</button>
-    <button id="runAllBtn" onclick="runAllIndexers()">Index All 4 Rulebooks</button>
+    <button id="runAllBtn" onclick="runAllIndexers()">Index All 5 Rulebooks</button>
 
     <pre id="response"></pre>
 
@@ -92,15 +93,15 @@
             const runBtn = document.getElementById('runBtn');
             const runAllBtn = document.getElementById('runAllBtn');
 
-            responseEl.textContent = 'Starting full re-index of all 4 rulebooks...\n';
+            responseEl.textContent = 'Starting full re-index of all 5 rulebooks...\n';
             runBtn.disabled = true;
             runAllBtn.disabled = true;
 
             try {
-                for (const key of ['NCAA', 'CCA', 'MLB', 'Glossary']) {
+                for (const key of ['NCAA', 'NFHS', 'CCA', 'MLB', 'Glossary']) {
                     await indexRuleset(secret, key, responseEl);
                 }
-                responseEl.textContent += '\nAll 4 rulebooks indexed successfully!\n';
+                responseEl.textContent += '\nAll 5 rulebooks indexed successfully!\n';
             } catch (err) {
                 responseEl.textContent += `Error: ${err.message}\n`;
             } finally {
