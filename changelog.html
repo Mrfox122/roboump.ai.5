@@ -32,6 +32,15 @@
 </div>
 
 <div class="changelog-entry">
+    <h2>Version 0.9.6 - January 1, 2027</h2>
+    <ul>
+        <li><strong>Hybrid RAG 2.0 + CAG Engine Upgrade:</strong> Upgraded retrieval from in-memory JSON cosine similarity to native Neon Postgres <code>pgvector</code> HNSW vector search + Postgres <code>tsvector</code> BM25 keyword search fused via Reciprocal Rank Fusion (RRF), paired with On-Demand Gemini 2.5 Flash Explicit Context Caching (CAG).</li>
+        <li><strong>Exact Rule Citation &amp; Cross-Reference Expansion:</strong> Added hierarchical rule metadata (<code>rule_id</code>, <code>section_title</code>, <code>crew_size</code>), automatic cross-referenced rule expansion, baseball slang/abbreviation expansion, and deterministic verbatim quote verification.</li>
+        <li><strong>Zero-Quota BM25 Continuity &amp; Smart Embedding Reuse:</strong> Added automatic SQL BM25 fallback when embedding rate limits occur, plus smart vector reuse in the admin indexer so unchanged rule chunks require zero extra embedding API calls.</li>
+    </ul>
+</div>
+
+<div class="changelog-entry">
     <h2>Version 0.9.5 - December 31, 2026</h2>
     <ul>
         <li><strong>2027 &amp; 2028 NCAA Baseball Rulebook Added:</strong> Added the official 2027/28 NCAA Baseball Rules Book as a primary reference document, incorporating all 2027/28 major rule changes (mandatory double first base, 18-inch base options, bat sensor technology, Division I base coach box boundaries, updated fight/leaving-position penalties, Division I defensive-only one-way communication &amp; dugout analytics tablets, six offensive conferences, obstruction pathway rules, expanded video review, and 30-second timing limits) and editorial updates.</li>

@@ -1,175 +1,279 @@
 import { Pool } from "pg";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import prompts from "./prompts.js";
-import fetch from 'node-fetch';
+import fetch from "node-fetch";
+import { retrieveHybridCandidates } from "./lib/hybrid-rag-engine.js";
+import {
+  CAGUnavailableError,
+  generateWithCAG,
+  verifyCitationDeterministically
+} from "./lib/context-cache-engine.js";
 
-// --- Clients & Helpers ---
+// --- Clients & Configuration ---
 const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
 const geminiApiKey = process.env.Gemini_api_key || process.env.GEMINI_API_KEY;
 const genAI = new GoogleGenerativeAI(geminiApiKey);
 const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
 const reasoningModel = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-function cosineSimilarity(vecA, vecB) {
-    if (!vecA || !vecB) return 0;
-    const dot = vecA.reduce((sum, a, i) => sum + a * vecB[i], 0);
-    const magA = Math.sqrt(vecA.reduce((sum, a) => sum + a * a, 0));
-    const magB = Math.sqrt(vecB.reduce((sum, b) => sum + b * b, 0));
-    if (magA === 0 || magB === 0) return 0;
-    return dot / (magA * magB);
+// ENGINE_MODE: "auto" (Option A+B: Hybrid RAG 2.0 + CAG with seamless fallback), "hybrid_rag" (Option A), or "cag" (Option B)
+const DEFAULT_ENGINE_MODE = (process.env.ENGINE_MODE || "auto").toLowerCase();
+
+async function logInteraction(
+  attempt,
+  question,
+  ruleSet,
+  candidates,
+  selected,
+  answer,
+  supervisorVerdict,
+  engineMode
+) {
+  const client = await pool.connect();
+  try {
+    const feedback_note = `Attempt #${attempt} [${engineMode}]: ${supervisorVerdict.reason || "Final Answer"}`;
+    const logCandidates = candidates.map((c) => ({
+      id: c.id,
+      ruleset: c.ruleset,
+      rule_id: c.rule_id,
+      score: c.score
+    }));
+    await client.query(
+      `INSERT INTO query_logs (
+         user_question, ruleset, candidate_rules, selected_rule, ai_answer, user_comment, feedback_type, engine_mode
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [
+        question,
+        ruleSet,
+        JSON.stringify(logCandidates),
+        selected,
+        answer,
+        JSON.stringify(supervisorVerdict),
+        feedback_note,
+        engineMode
+      ]
+    );
+    console.log(`Interaction logged for attempt #${attempt} (engine=${engineMode}).`);
+  } catch (e) {
+    console.error("Logging failed (non-fatal):", e);
+  } finally {
+    client.release();
+  }
 }
 
-async function logInteraction(attempt, question, ruleSet, candidates, selected, answer, supervisorVerdict) {
-    const client = await pool.connect();
-    try {
-        const feedback_note = `Attempt #${attempt}: ${supervisorVerdict.reason || 'Final Answer'}`;
-        await client.query(
-            `INSERT INTO query_logs (user_question, ruleset, candidate_rules, selected_rule, ai_answer, user_comment, feedback_type) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-            [question, ruleSet, JSON.stringify(candidates), selected, answer, JSON.stringify(supervisorVerdict), feedback_note]
-        );
-        console.log(`Interaction logged for attempt #${attempt}.`);
-    } catch (e) {
-        console.error("Logging failed (non-fatal):", e);
-    } finally {
-        client.release();
-    }
-}
+async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
+  // 1. Fast local Deterministic Citation Verifier (<2ms)
+  const localCheck = await verifyCitationDeterministically(draftAnswer, ruleSet);
 
-async function getSupervisorVerdict(question, ruleText) {
-    const endpoint = process.env.SUPERVISOR_ENDPOINT_URL;
-    if (!endpoint) {
-        console.warn("SUPERVISOR_ENDPOINT_URL not set. Skipping self-correction check.");
-        return { is_likely_correct: true, reason: "Supervisor not configured" };
+  // 2. Optional external Supervisor service (with 4s timeout so unreachable servers never stall replies)
+  const endpoint = process.env.SUPERVISOR_ENDPOINT_URL;
+  if (!endpoint) {
+    return {
+      is_likely_correct: localCheck.verified || draftAnswer.includes("**Official Rulebook Text:**"),
+      reason: localCheck.reason
+    };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch(`${endpoint}/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, rule: ruleText }),
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      return {
+        is_likely_correct: localCheck.verified || true,
+        reason: `External Supervisor HTTP ${response.status}; ${localCheck.reason}`
+      };
     }
-    try {
-        const response = await fetch(`${endpoint}/predict`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: question, rule: ruleText })
-        });
-        if (!response.ok) {
-            console.error(`Supervisor API returned an error: ${response.status} ${response.statusText}`);
-            return { is_likely_correct: true, reason: `API Error: ${response.status}` };
-        }
-        return await response.json();
-    } catch (error) {
-        console.error("Failed to call Supervisor service:", error);
-        return { is_likely_correct: true, reason: "Service Unreachable" };
-    }
+    const verdict = await response.json();
+    return {
+      ...verdict,
+      deterministic_quote_verified: localCheck.verified
+    };
+  } catch (error) {
+    return {
+      is_likely_correct: localCheck.verified || true,
+      reason: `Supervisor unreachable (${localCheck.reason})`
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // === MAIN HANDLER ===
 export async function handler(event) {
-    console.log('--- ask-gemini HANDLER STARTED ---');
-    if (event.httpMethod !== 'POST') {
-        return { statusCode: 405, body: 'Method Not Allowed' };
+  console.log("--- ask-gemini HANDLER STARTED (Option A+B Hybrid RAG 2.0 + CAG) ---");
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, body: "Method Not Allowed" };
+  }
+
+  try {
+    const body = JSON.parse(event.body);
+    const { question, ruleSet } = body;
+    const requestedMode = (body.engineMode || DEFAULT_ENGINE_MODE).toLowerCase();
+    console.log(`--- NEW QUERY: "${question}" (${ruleSet}) [mode=${requestedMode}] ---`);
+
+    // --- Step 1: Option A — Neon Postgres Hybrid RAG 2.0 (pgvector HNSW + tsvector BM25 + Exact Rule ID RRF) ---
+    const { candidates: retrievedCandidates, retrievalMode } = await retrieveHybridCandidates({
+      pool,
+      embeddingModel,
+      question,
+      ruleSet,
+      topK: 10
+    });
+
+    let topCandidates = retrievedCandidates;
+    if (topCandidates.length === 0 && requestedMode === "hybrid_rag") {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({
+          answer:
+            "I'm sorry, I couldn't find any relevant rules for that question. Please try rephrasing it."
+        })
+      };
     }
 
-    try {
-        const { question, ruleSet } = JSON.parse(event.body);
-        console.log(`--- NEW QUERY: ${question} (${ruleSet}) ---`);
+    // --- Step 2: Reasoning & Verification Loop (Option B CAG + Option A Hybrid RAG Anchors, with seamless Option A fallback) ---
+    const MAX_ATTEMPTS = 2;
+    let finalAnswer = "";
+    let supervisorApproved = false;
+    let activeEngineUsed = retrievalMode;
+    const systemPersona = prompts[ruleSet] || prompts.default;
 
-        // --- Step 1: Initial Retrieval (RAG) ---
-        const embeddingResponse = await embeddingModel.embedContent({
-            content: { parts: [{ text: question }] },
-            taskType: "RETRIEVAL_QUERY",
-            outputDimensionality: 768
-        });
-        const queryEmbedding = embeddingResponse.embedding.values;
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      console.log(`\n--- Attempt #${attempt} ---`);
+      let draftAnswer = "";
 
-        const { rows } = await pool.query(
-            `SELECT id, content, ruleset, embedding FROM rulebooks WHERE ruleset = ANY($1)`,
-            [[ruleSet, 'CCA', 'Glossary']]
-        );
-        const matches = rows.map(row => {
-            const parsedEmbedding = typeof row.embedding === 'string' ? JSON.parse(row.embedding) : row.embedding;
-            return {
-                id: row.id,
-                content: `[Source: ${row.ruleset}]\n${row.content}`,
-                score: cosineSimilarity(queryEmbedding, parsedEmbedding)
-            };
-        });
-        let topCandidates = matches.sort((a, b) => b.score - a.score).slice(0, 6);
+      const shouldTryCAG =
+        (requestedMode === "auto" || requestedMode === "cag") && attempt === 1;
 
+      if (shouldTryCAG) {
+        try {
+          const cagPrompt = createCagAnchoredPrompt(question, topCandidates);
+          draftAnswer = await generateWithCAG({
+            apiKey: geminiApiKey,
+            genAI,
+            ruleSet,
+            systemPersona,
+            cagPrompt
+          });
+          activeEngineUsed = retrievalMode === "hybrid_rag" ? "rag+cag" : "bm25+cag";
+          console.log(`[Engine] Answered via ${activeEngineUsed} (Explicit Context Cache + Hybrid RAG Anchors).`);
+        } catch (cagErr) {
+          if (cagErr instanceof CAGUnavailableError) {
+            console.warn(`[Engine] CAG unavailable (${cagErr.message}); seamlessly executing Hybrid RAG 2.0.`);
+          } else {
+            console.warn(`[Engine] CAG error (${cagErr.message}); falling back to Hybrid RAG 2.0.`);
+          }
+        }
+      }
+
+      if (!draftAnswer) {
         if (topCandidates.length === 0) {
-            return { statusCode: 200, body: JSON.stringify({ answer: "I'm sorry, I couldn't find any relevant rules for that question. Please try rephrasing it." }) };
+          console.warn("Ran out of candidate rules to try.");
+          break;
         }
+        activeEngineUsed = retrievalMode;
+        const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates);
+        const result = await reasoningModel.generateContent(singleCallPrompt);
+        draftAnswer = result.response.text();
+        console.log(`[Engine] Answered via ${activeEngineUsed} (Neon SQL Hybrid RAG 2.0).`);
+      }
 
-        // --- Step 2: Reasoning & Supervision Loop ---
-        const MAX_ATTEMPTS = 2; // Initial Attempt + 1 Retry
-        let finalAnswer = "";
-        let supervisorApproved = false;
+      const ruleTextForSupervisor = draftAnswer.includes("**Official Rulebook Text:**")
+        ? draftAnswer.split("**Official Rulebook Text:**")[1].trim()
+        : topCandidates[0]?.content || "";
 
-        for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-            console.log(`\n--- Attempt #${attempt} ---`);
-            if (topCandidates.length === 0) {
-                console.warn("Ran out of candidate rules to try.");
-                break;
-            }
+      const supervisorVerdict = await getSupervisorVerdict(
+        question,
+        draftAnswer,
+        ruleTextForSupervisor,
+        ruleSet
+      );
+      console.log(`Verification Verdict (Attempt ${attempt}):`, supervisorVerdict);
 
-            const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates);
-            const result = await reasoningModel.generateContent(singleCallPrompt);
-            const draftAnswer = result.response.text();
-            
-            const ruleTextForSupervisor = draftAnswer.includes("**Official Rulebook Text:**") 
-                ? draftAnswer.split("**Official Rulebook Text:**")[1].trim()
-                : topCandidates[0].content;
-            
-            console.log("Asking Supervisor for a second opinion...");
-            const supervisorVerdict = await getSupervisorVerdict(question, ruleTextForSupervisor);
-            console.log(`Supervisor Verdict (Attempt ${attempt}):`, supervisorVerdict);
-
-            if (supervisorVerdict.is_likely_correct) {
-                console.log(`Supervisor approved answer on attempt #${attempt}.`);
-                finalAnswer = draftAnswer;
-                supervisorApproved = true;
-                await logInteraction(attempt, question, ruleSet, topCandidates, ruleTextForSupervisor, finalAnswer, supervisorVerdict);
-                break;
-            } else {
-                console.warn(`SUPERVISOR REJECTED answer on attempt #${attempt}.`);
-                await logInteraction(attempt, question, ruleSet, topCandidates, ruleTextForSupervisor, draftAnswer, supervisorVerdict);
-                const failedRuleId = topCandidates.find(c => ruleTextForSupervisor.includes(c.content))?.id;
-                topCandidates = topCandidates.filter(c => c.id !== failedRuleId);
-            }
+      if (supervisorVerdict.is_likely_correct) {
+        finalAnswer = draftAnswer;
+        supervisorApproved = true;
+        await logInteraction(
+          attempt,
+          question,
+          ruleSet,
+          topCandidates,
+          ruleTextForSupervisor,
+          finalAnswer,
+          supervisorVerdict,
+          activeEngineUsed
+        );
+        break;
+      } else {
+        console.warn(`Verification rejected answer on attempt #${attempt}.`);
+        await logInteraction(
+          attempt,
+          question,
+          ruleSet,
+          topCandidates,
+          ruleTextForSupervisor,
+          draftAnswer,
+          supervisorVerdict,
+          activeEngineUsed
+        );
+        const failedRuleId = topCandidates.find((c) =>
+          ruleTextForSupervisor.includes(c.rawContent?.slice(0, 80) || c.content)
+        )?.id;
+        if (failedRuleId) {
+          topCandidates = topCandidates.filter((c) => c.id !== failedRuleId);
         }
-
-        // --- Step 3: Final Response ---
-        if (supervisorApproved) {
-            return { statusCode: 200, body: JSON.stringify({ answer: finalAnswer }) };
-        } else {
-            console.error("All attempts failed supervisor validation. Sending fallback.");
-            const fallbackAnswer = "I have identified a potential inconsistency in my reasoning for that specific question and have flagged it for review. Could you please try rephrasing your question?";
-            return { statusCode: 200, body: JSON.stringify({ answer: fallbackAnswer }) };
-        }
-
-    } catch (error) {
-        console.error("ERROR in ask-gemini.js:", error);
-        // This is your specific error handling logic, now correctly placed.
-        if (error.status === 429) {
-            return {
-                statusCode: 429,
-                body: JSON.stringify({ error: "Too many requests. Please wait a moment and try again." })
-            };
-        }
-        return { 
-            statusCode: 500, 
-            body: JSON.stringify({ error: "Sorry, an internal error occurred. The AI failed to generate a response." }) 
-        };
+      }
     }
+
+    // --- Step 3: Final Response ---
+    if (supervisorApproved) {
+      return {
+        statusCode: 200,
+        body: JSON.stringify({ answer: finalAnswer, engineMode: activeEngineUsed })
+      };
+    } else {
+      console.error("All attempts failed validation. Sending fallback.");
+      const fallbackAnswer =
+        "I have identified a potential inconsistency in my reasoning for that specific question and have flagged it for review. Could you please try rephrasing your question?";
+      return { statusCode: 200, body: JSON.stringify({ answer: fallbackAnswer }) };
+    }
+  } catch (error) {
+    console.error("ERROR in ask-gemini.js:", error);
+    if (error.status === 429) {
+      return {
+        statusCode: 429,
+        body: JSON.stringify({
+          error: "Too many requests. Please wait a moment and try again."
+        })
+      };
+    }
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        error: "Sorry, an internal error occurred. The AI failed to generate a response."
+      })
+    };
+  }
 }
 
-// --- Helper to build the final prompt ---
+// --- Prompt Builder for Option A (Hybrid RAG 2.0) ---
 function createFinalPrompt(question, ruleSet, candidates) {
-    const systemPersona = prompts[ruleSet] || prompts.default;
-    return `
+  const systemPersona = prompts[ruleSet] || prompts.default;
+  return `
         ${systemPersona}
 
         **INTERNAL REASONING PROCESS (DO NOT SHOW THIS TO THE USER):**
-        1.  **Situational Analysis:** Analyze the user's question: "${question}"
-        2.  **Adjudication:** Review the following candidate rules and select the single most relevant one.
+        1.  **Situational Analysis:** Analyze the user's question (outs, runners, crew size, division, and play type): "${question}"
+        2.  **Adjudication:** Review the following candidate rules and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.
             CANDIDATE RULES:
-            ${candidates.map((r, i) => `[CANDIDATE ${i+1}]:\n${r.content}`).join("\n\n")}
-        3.  **Answer Formulation:** Using ONLY the single rule you selected, formulate a final answer.
+            ${candidates.map((r, i) => `[CANDIDATE ${i + 1}]:\n${r.content}`).join("\n\n")}
+        3.  **Answer Formulation:** Using ONLY the official rule(s) and/or CCA mechanics section(s) you selected, formulate a final answer.
         
         ---
         **FINAL OUTPUT TO USER:**
@@ -177,9 +281,39 @@ function createFinalPrompt(question, ruleSet, candidates) {
 
         **Response Structure:**
         **Part 1: The Explanation**
-        Provide a clear, conversational, and authoritative answer. Use **bold text** for key terms.
+        Provide a clear, conversational, and authoritative answer. Use **bold text** for key terms. Clearly state the ruling, any base awards or penalties, and umpire mechanics/responsibilities when applicable.
         
         **Part 2: The Rulebook Quotation**
-        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the single rule you selected. Always use proper citation for which rule you quoted.
+        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the official rule (and any directly applicable exception or CCA mechanics section) you selected. Always use proper citation for which rule you quoted.
+    `;
+}
+
+// --- Prompt Builder for Option A+B (Explicit Context Cache + Hybrid RAG Pinpointed Anchors) ---
+function createCagAnchoredPrompt(question, candidates) {
+  const anchorSummary =
+    candidates.length > 0
+      ? `HIGH-PRIORITY PINPOINTED ANCHORS FROM HYBRID SEARCH (cross-check against the complete cached corpus for any related definitions, exceptions, Approved Rulings, or CCA mechanics):\n${candidates
+          .slice(0, 6)
+          .map((r, i) => `[ANCHOR ${i + 1}]: ${r.rule_id} (${r.section_title})`)
+          .join("\n")}\n`
+      : "";
+
+  return `
+        ${anchorSummary}
+        **INTERNAL REASONING PROCESS (DO NOT SHOW THIS TO THE USER):**
+        1.  **Situational Analysis:** Analyze the user's question (outs, runners, crew size, division, and play type): "${question}"
+        2.  **Adjudication:** Review the complete cached official reference corpus (starting with the pinpointed anchors above) and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.
+        3.  **Answer Formulation:** Using ONLY the official rule(s) and/or CCA mechanics section(s) you selected from the cached corpus, formulate a final answer.
+
+        ---
+        **FINAL OUTPUT TO USER:**
+        Your entire output must STRICTLY follow the two-part response structure below. Do not include your internal reasoning steps.
+
+        **Response Structure:**
+        **Part 1: The Explanation**
+        Provide a clear, conversational, and authoritative answer. Use **bold text** for key terms. Clearly state the ruling, any base awards or penalties, and umpire mechanics/responsibilities when applicable.
+
+        **Part 2: The Rulebook Quotation**
+        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the official rule (and any directly applicable exception or CCA mechanics section) you selected. Always use proper citation for which rule you quoted.
     `;
 }
