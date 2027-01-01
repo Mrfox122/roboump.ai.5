@@ -13,7 +13,7 @@ const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
 const geminiApiKey = process.env.Gemini_api_key || process.env.GEMINI_API_KEY;
 const genAI = new GoogleGenerativeAI(geminiApiKey);
 const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
-const REASONING_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const REASONING_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
 
 async function generateReasoningAnswer(promptText) {
   let lastErr;

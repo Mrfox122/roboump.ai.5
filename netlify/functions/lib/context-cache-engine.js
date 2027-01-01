@@ -17,11 +17,17 @@ export class CAGUnavailableError extends Error {
   }
 }
 
+const CAG_CANDIDATE_MODELS = [
+  "models/gemini-3.5-flash",
+  "models/gemini-3.5-flash-lite",
+  "models/gemini-2.5-flash"
+];
+
 /**
  * Finds or creates an On-Demand Sliding-TTL Gemini Explicit Context Cache
  * containing 100% of the active Rulebook + 2027/28 CCA Manual + Glossary.
  */
-async function getOrCreateRulesetCache({ apiKey, ruleSet, systemPersona, modelName = "models/gemini-2.5-flash" }) {
+async function getOrCreateRulesetCache({ apiKey, ruleSet, systemPersona }) {
   if (Date.now() < cagCooldownUntil) {
     throw new CAGUnavailableError("Context cache temporarily on Free-Tier cooldown.");
   }
@@ -72,30 +78,44 @@ async function getOrCreateRulesetCache({ apiKey, ruleSet, systemPersona, modelNa
 
     // 3. Create fresh 30-minute Context Cache with 100% of [ruleSet, 'CCA', 'Glossary']
     const corpus = await loadActiveCorpus(ruleSet);
-    const created = await cacheManager.create({
-      model: modelName,
-      displayName,
-      systemInstruction: systemPersona,
-      contents: [
-        {
-          role: "user",
-          parts: [
+    let created = null;
+    let lastCreateErr = null;
+    for (const candidateModel of CAG_CANDIDATE_MODELS) {
+      try {
+        created = await cacheManager.create({
+          model: candidateModel,
+          displayName,
+          systemInstruction: systemPersona,
+          contents: [
             {
-              text: `OFFICIAL COMPLETE REFERENCE CORPUS (${ruleSet} Official Rulebook + 2027/28 CCA Umpires Manual + Baseball Glossary):\n\n${corpus.fullFormattedCorpus}`
-            }
-          ]
-        },
-        {
-          role: "model",
-          parts: [
+              role: "user",
+              parts: [
+                {
+                  text: `OFFICIAL COMPLETE REFERENCE CORPUS (${ruleSet} Official Rulebook + 2027/28 CCA Umpires Manual + Baseball Glossary):\n\n${corpus.fullFormattedCorpus}`
+                }
+              ]
+            },
             {
-              text: `Understood. I have loaded the complete ${ruleSet} Rulebook, 2027/28 CCA Umpires Manual, and Baseball Glossary into memory and will adjudicate every question strictly from these official documents with verbatim citations.`
+              role: "model",
+              parts: [
+                {
+                  text: `Understood. I have loaded the complete ${ruleSet} Rulebook, 2027/28 CCA Umpires Manual, and Baseball Glossary into memory and will adjudicate every question strictly from these official documents with verbatim citations.`
+                }
+              ]
             }
-          ]
+          ],
+          ttlSeconds: CACHE_TTL_SECONDS
+        });
+        break;
+      } catch (modelErr) {
+        lastCreateErr = modelErr;
+        if (modelErr?.status === 404 || String(modelErr?.message || "").includes("404")) {
+          continue;
         }
-      ],
-      ttlSeconds: CACHE_TTL_SECONDS
-    });
+        throw modelErr;
+      }
+    }
+    if (!created) throw lastCreateErr;
 
     activeCaches.set(ruleSet, {
       cachedContent: created,
