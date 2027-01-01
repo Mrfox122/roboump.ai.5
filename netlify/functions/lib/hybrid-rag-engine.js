@@ -179,6 +179,7 @@ export async function retrieveHybridCandidates({
              r.crew_size,
              r.content,
              (sc.rrf_score
+               + CASE WHEN r.ruleset = $8::text THEN 0.008 ELSE 0 END
                + CASE WHEN $6::text IS NOT NULL AND r.crew_size IN ($6::text, 'all') THEN 0.012 ELSE 0 END
                - CASE WHEN r.section_title ILIKE '%Previous Points of Emphasis%' THEN 0.015 ELSE 0 END
              ) AS score
@@ -194,7 +195,8 @@ export async function retrieveHybridCandidates({
       question,
       broadOrQuery,
       crewSizeHint,
-      topK
+      topK,
+      ruleSet
     ]);
     rows = res.rows;
   } else {
@@ -255,6 +257,7 @@ export async function retrieveHybridCandidates({
              r.crew_size,
              r.content,
              (sc.rrf_score
+               + CASE WHEN r.ruleset = $7::text THEN 0.008 ELSE 0 END
                + CASE WHEN $5::text IS NOT NULL AND r.crew_size IN ($5::text, 'all') THEN 0.012 ELSE 0 END
                - CASE WHEN r.section_title ILIKE '%Previous Points of Emphasis%' THEN 0.015 ELSE 0 END
              ) AS score
@@ -269,7 +272,8 @@ export async function retrieveHybridCandidates({
       question,
       broadOrQuery,
       crewSizeHint,
-      topK
+      topK,
+      ruleSet
     ]);
     rows = res.rows;
   }

@@ -337,7 +337,7 @@ function createFinalPrompt(question, ruleSet, candidates, feedbackNotes = "") {
         2.  **Adjudication:** Review the following candidate rules and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.
             CANDIDATE RULES:
             ${candidates.map((r, i) => `[CANDIDATE ${i + 1}]:\n${r.content}`).join("\n\n")}
-        3.  **Answer Formulation:** Using ONLY the official rule(s) and/or CCA mechanics section(s) you selected, formulate a final answer.
+        3.  **Answer Formulation:** Using ONLY the official rule(s) and/or CCA mechanics section(s) you selected from the CANDIDATE RULES above (which reflect the latest 2027/28 rules—never override them with older pre-2027 memory and never invent rule text not present in the candidates), formulate a final answer.
         
         ---
         **FINAL OUTPUT TO USER:**
