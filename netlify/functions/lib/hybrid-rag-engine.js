@@ -79,11 +79,19 @@ export async function retrieveHybridCandidates({
   const crewSizeHint = detectCrewSize(question);
   const broadOrQuery = buildBroadOrTsQuery(question);
 
-  // 1. Try embedding the user query; fall back to $0 SQL BM25 if quota (429) is exhausted
+  // 1. Check whether the selected primary ruleset has vector embeddings populated;
+  //    if not (e.g. newly added ruleset awaiting daily Free-Tier vector backfill),
+  //    use equal-footing Neon SQL BM25 + Exact-ID RRF so secondary rulesets with vectors don't outscore it.
   let vectorLiteral = null;
   let usedVectorSearch = false;
 
-  if (embeddingModel) {
+  const vecCheck = await pool.query(
+    `SELECT EXISTS (SELECT 1 FROM rulebooks WHERE ruleset = $1 AND embedding IS NOT NULL) AS has_vectors`,
+    [ruleSet]
+  );
+  const primaryHasVectors = Boolean(vecCheck.rows[0]?.has_vectors);
+
+  if (embeddingModel && primaryHasVectors) {
     try {
       const embRes = await embeddingModel.embedContent({
         content: { parts: [{ text: question }] },
