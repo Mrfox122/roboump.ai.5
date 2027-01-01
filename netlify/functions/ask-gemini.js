@@ -70,7 +70,11 @@ export async function handler(event) {
         console.log(`--- NEW QUERY: ${question} (${ruleSet}) ---`);
 
         // --- Step 1: Initial Retrieval (RAG) ---
-        const embeddingResponse = await embeddingModel.embedContent({ content: { parts: [{ text: question }] } });
+        const embeddingResponse = await embeddingModel.embedContent({
+            content: { parts: [{ text: question }] },
+            taskType: "RETRIEVAL_QUERY",
+            outputDimensionality: 768
+        });
         const queryEmbedding = embeddingResponse.embedding.values;
 
         const { rows } = await pool.query(

@@ -56,7 +56,11 @@ export async function handler(event) {
             for (let attempt = 1; attempt <= 5; attempt++) {
                 try {
                     return await embeddingModel.batchEmbedContents({
-                        requests: batch.map(t => ({ content: { parts: [{ text: t }] }, taskType: "RETRIEVAL_DOCUMENT" }))
+                        requests: batch.map(t => ({
+                            content: { parts: [{ text: t }] },
+                            taskType: "RETRIEVAL_DOCUMENT",
+                            outputDimensionality: 768
+                        }))
                     });
                 } catch (err) {
                     const isRateLimit = err?.status === 429 || String(err?.message || '').includes('429');
