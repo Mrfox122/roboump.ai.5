@@ -16,30 +16,96 @@
         <option value="Glossary">glossary.txt</option>
     </select>
 
-    <button onclick="runIndexer()">Run Indexing Script</button>
+    <button id="runBtn" onclick="runIndexer()">Run Indexing Script</button>
+    <button id="runAllBtn" onclick="runAllIndexers()">Index All 4 Rulebooks</button>
 
     <pre id="response"></pre>
 
     <script>
+        const BATCH_SIZE = 40;
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+        async function indexRuleset(secret, fileKey, responseEl) {
+            responseEl.textContent += `\n=== Starting chunked indexing for ${fileKey} ===\n`;
+            let offset = 0;
+            let done = false;
+
+            while (!done) {
+                let retries = 0;
+                while (true) {
+                    const response = await fetch('/api/run-indexer', {
+                        method: 'POST',
+                        headers: {
+                            'x-secret-key': secret,
+                            'x-file-key': fileKey,
+                            'x-offset': String(offset),
+                            'x-limit': String(BATCH_SIZE)
+                        }
+                    });
+
+                    if (response.status === 429 && retries < 5) {
+                        retries++;
+                        const waitSec = retries * 15;
+                        responseEl.textContent += `Rate limit (429) hit at offset ${offset}. Waiting ${waitSec}s before retry #${retries}...\n`;
+                        await sleep(waitSec * 1000);
+                        continue;
+                    }
+
+                    const text = await response.text();
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${text}`);
+                    }
+
+                    const data = JSON.parse(text);
+                    responseEl.textContent += `${data.message}\n`;
+                    offset = data.nextOffset;
+                    done = data.done;
+                    break;
+                }
+            }
+        }
+
         async function runIndexer() {
             const secret = document.getElementById('secretKey').value;
             const fileKey = document.getElementById('fileSelect').value;
             const responseEl = document.getElementById('response');
-            responseEl.textContent = `Starting indexing for ${fileKey}... please wait.\n`;
+            const runBtn = document.getElementById('runBtn');
+            const runAllBtn = document.getElementById('runAllBtn');
+
+            responseEl.textContent = '';
+            runBtn.disabled = true;
+            runAllBtn.disabled = true;
 
             try {
-                const response = await fetch('/api/run-indexer', {
-                    method: 'POST',
-                    headers: {
-                        'x-secret-key': secret,
-                        'x-file-key': fileKey
-                    }
-                });
-
-                const result = await response.text();
-                responseEl.textContent += result;
+                await indexRuleset(secret, fileKey, responseEl);
             } catch (err) {
-                responseEl.textContent += `Error: ${err.message}`;
+                responseEl.textContent += `Error: ${err.message}\n`;
+            } finally {
+                runBtn.disabled = false;
+                runAllBtn.disabled = false;
+            }
+        }
+
+        async function runAllIndexers() {
+            const secret = document.getElementById('secretKey').value;
+            const responseEl = document.getElementById('response');
+            const runBtn = document.getElementById('runBtn');
+            const runAllBtn = document.getElementById('runAllBtn');
+
+            responseEl.textContent = 'Starting full re-index of all 4 rulebooks...\n';
+            runBtn.disabled = true;
+            runAllBtn.disabled = true;
+
+            try {
+                for (const key of ['NCAA', 'CCA', 'MLB', 'Glossary']) {
+                    await indexRuleset(secret, key, responseEl);
+                }
+                responseEl.textContent += '\nAll 4 rulebooks indexed successfully!\n';
+            } catch (err) {
+                responseEl.textContent += `Error: ${err.message}\n`;
+            } finally {
+                runBtn.disabled = false;
+                runAllBtn.disabled = false;
             }
         }
     </script>

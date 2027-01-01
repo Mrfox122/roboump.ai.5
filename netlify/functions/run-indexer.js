@@ -26,99 +26,111 @@ export async function handler(event) {
   const fileKey = event.headers['x-file-key'];
   if (!filesToIndex[fileKey]) return { statusCode: 400, body: `Invalid selection` };
 
+  const offset = Math.max(0, parseInt(event.headers['x-offset'] || '0', 10) || 0);
+  const limit = Math.min(50, Math.max(1, parseInt(event.headers['x-limit'] || '40', 10) || 40));
+
   try {
     // 1. Read and Chunk
     const filePath = filesToIndex[fileKey];
     const absolutePath = path.resolve(process.cwd(), filePath);
     const text = await fs.readFile(absolutePath, 'utf-8');
     const chunks = text.split('---').map(c => c.trim()).filter(c => c.length > 10);
-    
-    console.log(`Processing ${chunks.length} chunks for ${fileKey}...`);
 
-    const client = await pool.connect();
-    
-    try {
-        // 2. Prep Database (Create table if missing, Clear old rules)
-        await client.query(`
-            CREATE TABLE IF NOT EXISTS rulebooks (
-                id SERIAL PRIMARY KEY,
-                content TEXT NOT NULL,
-                ruleset TEXT NOT NULL,
-                embedding JSONB NOT NULL
-            );
-        `);
+    const total = chunks.length;
+    const batch = chunks.slice(offset, offset + limit);
 
-        await client.query('BEGIN');
-        await client.query('DELETE FROM rulebooks WHERE ruleset = $1', [fileKey]);
-        
-        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-        const embedBatchWithRetry = async (batch) => {
-            for (let attempt = 1; attempt <= 5; attempt++) {
-                try {
-                    return await embeddingModel.batchEmbedContents({
-                        requests: batch.map(t => ({
-                            content: { parts: [{ text: t }] },
-                            taskType: "RETRIEVAL_DOCUMENT",
-                            outputDimensionality: 768
-                        }))
-                    });
-                } catch (err) {
-                    const isRateLimit = err?.status === 429 || String(err?.message || '').includes('429');
-                    if (isRateLimit && attempt < 5) {
-                        const waitMs = attempt * 15000;
-                        console.warn(`Rate limit (429) hit on batch; waiting ${waitMs / 1000}s before retry #${attempt}...`);
-                        await sleep(waitMs);
-                        continue;
-                    }
-                    throw err;
-                }
-            }
-        };
-
-        // 3. Process in LARGER Batches (Speed Boost #1)
-        // We can do 100 at a time with Google, which is much faster than 20
-        const batchSize = 50; 
-        
-        for (let i = 0; i < chunks.length; i += batchSize) {
-            const batch = chunks.slice(i, i + batchSize);
-            
-            // A. Get Embeddings (One call to Google, with free-tier 429 retry backoff)
-            console.log(`Fetching embeddings for batch ${Math.floor(i / batchSize) + 1}...`);
-            const embeddingResult = await embedBatchWithRetry(batch);
-            const embeddings = embeddingResult.embeddings.map(e => e.values);
-
-            // B. SQL Bulk Insert (Speed Boost #2)
-            // Instead of looping await client.query(), we build ONE giant query.
-            
-            const values = [];
-            const placeholders = [];
-            
-            batch.forEach((chunk, index) => {
-                const offset = index * 3; // 3 parameters per row ($1, $2, $3)
-                placeholders.push(`($${offset + 1}, $${offset + 2}, $${offset + 3})`);
-                values.push(chunk, fileKey, JSON.stringify(embeddings[index]));
-            });
-
-            const queryText = `
-                INSERT INTO rulebooks (content, ruleset, embedding) 
-                VALUES ${placeholders.join(', ')}
-            `;
-
-            // ONE call to database per batch
-            await client.query(queryText, values);
-            console.log(`Saved batch ${Math.floor(i / batchSize) + 1} to DB.`);
-        }
-
-        await client.query('COMMIT');
-        return { statusCode: 200, body: `Success! Indexed ${chunks.length} rules.` };
-
-    } catch (dbErr) {
-        await client.query('ROLLBACK').catch(() => {});
-        throw dbErr;
-    } finally {
-        client.release();
+    if (batch.length === 0) {
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ruleset: fileKey,
+          offset,
+          indexed: 0,
+          nextOffset: total,
+          total,
+          done: true,
+          message: `Completed indexing ${total} rules for ${fileKey}.`
+        })
+      };
     }
 
+    console.log(`Processing ${fileKey} batch: offset=${offset}, count=${batch.length}, total=${total}`);
+
+    // 2. Get Embeddings for this single batch (stays well under Netlify's 10s timeout)
+    let embeddingResult;
+    try {
+      embeddingResult = await embeddingModel.batchEmbedContents({
+        requests: batch.map(t => ({
+          content: { parts: [{ text: t }] },
+          taskType: "RETRIEVAL_DOCUMENT",
+          outputDimensionality: 768
+        }))
+      });
+    } catch (err) {
+      const isRateLimit = err?.status === 429 || String(err?.message || '').includes('429');
+      if (isRateLimit) {
+        return {
+          statusCode: 429,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: 'Rate limit (429) hit. Please retry this batch after a short pause.', offset })
+        };
+      }
+      throw err;
+    }
+
+    const embeddings = embeddingResult.embeddings.map(e => e.values);
+
+    // 3. Save batch to Neon Postgres
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+
+      if (offset === 0) {
+        await client.query('DELETE FROM rulebooks WHERE ruleset = $1', [fileKey]);
+      }
+
+      const values = [];
+      const placeholders = [];
+
+      batch.forEach((chunk, index) => {
+        const paramOffset = index * 3;
+        placeholders.push(`($${paramOffset + 1}, $${paramOffset + 2}, $${paramOffset + 3})`);
+        values.push(chunk, fileKey, JSON.stringify(embeddings[index]));
+      });
+
+      const queryText = `
+        INSERT INTO rulebooks (content, ruleset, embedding)
+        VALUES ${placeholders.join(', ')}
+      `;
+
+      await client.query(queryText, values);
+      await client.query('COMMIT');
+
+      const nextOffset = offset + batch.length;
+      const done = nextOffset >= total;
+
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ruleset: fileKey,
+          offset,
+          indexed: batch.length,
+          nextOffset,
+          total,
+          done,
+          message: done
+            ? `Success! Indexed all ${total} rules for ${fileKey}.`
+            : `Indexed ${nextOffset} / ${total} rules for ${fileKey}...`
+        })
+      };
+    } catch (dbErr) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw dbErr;
+    } finally {
+      client.release();
+    }
   } catch (error) {
     console.error("Error:", error);
     return { statusCode: 500, body: error.message };
