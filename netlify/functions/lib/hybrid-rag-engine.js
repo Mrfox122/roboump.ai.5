@@ -11,7 +11,7 @@ const STOP_WORDS = new Set([
   "so", "than", "that", "the", "their", "them", "then", "there", "these",
   "they", "this", "to", "was", "we", "were", "what", "when", "where", "which",
   "while", "who", "with", "would", "you", "your", "rule", "rules", "ncaa",
-  "mlb", "obr", "baseball", "umpire", "umpires", "game", "play"
+  "nfhs", "mlb", "obr", "baseball", "umpire", "umpires", "game", "play"
 ]);
 
 const BASEBALL_ABBREV_EXPANSIONS = [
@@ -138,7 +138,7 @@ export async function retrieveHybridCandidates({
       fts_broad_hits AS (
         SELECT id,
                ROW_NUMBER() OVER (
-                 ORDER BY ts_rank_cd(search_tsv, to_tsquery('english', $5), 32) DESC
+                 ORDER BY ts_rank(search_tsv, to_tsquery('english', $5), 33) DESC
                ) AS broad_rank
         FROM rulebooks
         WHERE ruleset = ANY($1)
@@ -222,7 +222,7 @@ export async function retrieveHybridCandidates({
       fts_broad_hits AS (
         SELECT id,
                ROW_NUMBER() OVER (
-                 ORDER BY ts_rank_cd(search_tsv, to_tsquery('english', $4), 32) DESC
+                 ORDER BY ts_rank(search_tsv, to_tsquery('english', $4), 33) DESC
                ) AS broad_rank
         FROM rulebooks
         WHERE ruleset = ANY($1)
