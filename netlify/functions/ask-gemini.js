@@ -7,6 +7,7 @@ import {
   generateWithCAG,
   verifyCitationDeterministically
 } from "./lib/context-cache-engine.js";
+import { retrieveFeedbackMemory } from "./lib/feedback-memory.js";
 
 // --- Clients & Configuration ---
 const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
@@ -45,31 +46,48 @@ async function logInteraction(
 ) {
   const client = await pool.connect();
   try {
-    const feedback_note = `Attempt #${attempt} [${engineMode}]: ${supervisorVerdict.reason || "Final Answer"}`;
     const logCandidates = candidates.map((c) => ({
       id: c.id,
       ruleset: c.ruleset,
       rule_id: c.rule_id,
       score: c.score
     }));
-    await client.query(
+    const selectedRuleId =
+      supervisorVerdict?.matchedRuleId || candidates[0]?.rule_id || null;
+    const verdictPayload = {
+      attempt,
+      engineMode,
+      ...supervisorVerdict
+    };
+
+    // IMPORTANT: Keep feedback_type = 'NO_FEEDBACK' and user_comment = NULL until a human user
+    // rates the answer so train_supervisor.py and feedback_daemon.py never train on unrated rows!
+    const res = await client.query(
       `INSERT INTO query_logs (
-         user_question, ruleset, candidate_rules, selected_rule, ai_answer, user_comment, feedback_type, engine_mode
-       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+         user_question, ruleset, candidate_rules, selected_rule, selected_rule_id,
+         ai_answer, user_comment, feedback_type, engine_mode, supervisor_verdict, question_tsv
+       ) VALUES (
+         $1, $2, $3, $4, $5,
+         $6, NULL, 'NO_FEEDBACK', $7, $8, to_tsvector('english', coalesce($1, ''))
+       )
+       RETURNING id`,
       [
         question,
         ruleSet,
         JSON.stringify(logCandidates),
         selected,
+        selectedRuleId,
         answer,
-        JSON.stringify(supervisorVerdict),
-        feedback_note,
-        engineMode
+        engineMode,
+        JSON.stringify(verdictPayload)
       ]
     );
-    console.log(`Interaction logged for attempt #${attempt} (engine=${engineMode}).`);
+    const logId = res.rows[0]?.id || null;
+    console.log(`Interaction logged as id=${logId} for attempt #${attempt} (engine=${engineMode}).`);
+    return logId;
   } catch (e) {
     console.error("Logging failed (non-fatal):", e);
+    return null;
   } finally {
     client.release();
   }
@@ -84,6 +102,7 @@ async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
   if (!endpoint) {
     return {
       is_likely_correct: localCheck.verified || draftAnswer.includes("**Official Rulebook Text:**"),
+      matchedRuleId: localCheck.matchedRuleId || null,
       reason: localCheck.reason
     };
   }
@@ -94,23 +113,26 @@ async function getSupervisorVerdict(question, draftAnswer, ruleText, ruleSet) {
     const response = await fetch(`${endpoint}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, rule: ruleText }),
+      body: JSON.stringify({ question, rule: ruleText, ruleset: ruleSet }),
       signal: controller.signal
     });
     if (!response.ok) {
       return {
         is_likely_correct: localCheck.verified || true,
+        matchedRuleId: localCheck.matchedRuleId || null,
         reason: `External Supervisor HTTP ${response.status}; ${localCheck.reason}`
       };
     }
     const verdict = await response.json();
     return {
       ...verdict,
+      matchedRuleId: localCheck.matchedRuleId || null,
       deterministic_quote_verified: localCheck.verified
     };
   } catch (error) {
     return {
       is_likely_correct: localCheck.verified || true,
+      matchedRuleId: localCheck.matchedRuleId || null,
       reason: `Supervisor unreachable (${localCheck.reason})`
     };
   } finally {
@@ -131,14 +153,26 @@ export async function handler(event) {
     const requestedMode = (body.engineMode || DEFAULT_ENGINE_MODE).toLowerCase();
     console.log(`--- NEW QUERY: "${question}" (${ruleSet}) [mode=${requestedMode}] ---`);
 
-    // --- Step 1: Option A — Neon Postgres Hybrid RAG 2.0 (pgvector HNSW + tsvector BM25 + Exact Rule ID RRF) ---
-    const { candidates: retrievedCandidates, retrievalMode } = await retrieveHybridCandidates({
-      pool,
-      embeddingModel,
-      question,
-      ruleSet,
-      topK: 10
-    });
+    // --- Step 1: Option A Hybrid RAG 2.0 + Live Neon Feedback Memory (run in parallel!) ---
+    const [{ candidates: retrievedCandidates, retrievalMode }, feedbackMemory] = await Promise.all([
+      retrieveHybridCandidates({
+        pool,
+        embeddingModel,
+        question,
+        ruleSet,
+        topK: 10
+      }),
+      retrieveFeedbackMemory({
+        pool,
+        question,
+        ruleSet,
+        limit: 3
+      })
+    ]);
+
+    if (feedbackMemory.lessons.length > 0) {
+      console.log(`[FeedbackMemory] Applying ${feedbackMemory.lessons.length} past human feedback lesson(s).`);
+    }
 
     let topCandidates = retrievedCandidates;
     if (topCandidates.length === 0 && requestedMode === "hybrid_rag") {
@@ -154,6 +188,7 @@ export async function handler(event) {
     // --- Step 2: Reasoning & Verification Loop (Option B CAG + Option A Hybrid RAG Anchors, with seamless Option A fallback) ---
     const MAX_ATTEMPTS = 2;
     let finalAnswer = "";
+    let finalLogId = null;
     let supervisorApproved = false;
     let activeEngineUsed = retrievalMode;
     const systemPersona = prompts[ruleSet] || prompts.default;
@@ -167,7 +202,7 @@ export async function handler(event) {
 
       if (shouldTryCAG) {
         try {
-          const cagPrompt = createCagAnchoredPrompt(question, topCandidates);
+          const cagPrompt = createCagAnchoredPrompt(question, topCandidates, feedbackMemory.formattedNotes);
           draftAnswer = await generateWithCAG({
             apiKey: geminiApiKey,
             genAI,
@@ -192,7 +227,7 @@ export async function handler(event) {
           break;
         }
         activeEngineUsed = retrievalMode;
-        const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates);
+        const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates, feedbackMemory.formattedNotes);
         const genRes = await generateReasoningAnswer(singleCallPrompt);
         draftAnswer = genRes.text;
         console.log(`[Engine] Answered via ${activeEngineUsed} using ${genRes.modelId} (Neon SQL Hybrid RAG 2.0).`);
@@ -213,7 +248,7 @@ export async function handler(event) {
       if (supervisorVerdict.is_likely_correct) {
         finalAnswer = draftAnswer;
         supervisorApproved = true;
-        await logInteraction(
+        finalLogId = await logInteraction(
           attempt,
           question,
           ruleSet,
@@ -249,7 +284,11 @@ export async function handler(event) {
     if (supervisorApproved) {
       return {
         statusCode: 200,
-        body: JSON.stringify({ answer: finalAnswer, engineMode: activeEngineUsed })
+        body: JSON.stringify({
+          answer: finalAnswer,
+          engineMode: activeEngineUsed,
+          logId: finalLogId
+        })
       };
     } else {
       console.error("All attempts failed validation. Sending fallback.");
@@ -282,11 +321,11 @@ export async function handler(event) {
 }
 
 // --- Prompt Builder for Option A (Hybrid RAG 2.0) ---
-function createFinalPrompt(question, ruleSet, candidates) {
+function createFinalPrompt(question, ruleSet, candidates, feedbackNotes = "") {
   const systemPersona = prompts[ruleSet] || prompts.default;
   return `
         ${systemPersona}
-
+        ${feedbackNotes}
         **INTERNAL REASONING PROCESS (DO NOT SHOW THIS TO THE USER):**
         1.  **Situational Analysis:** Analyze the user's question (outs, runners, crew size, division, and play type): "${question}"
         2.  **Adjudication:** Review the following candidate rules and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.
@@ -308,7 +347,7 @@ function createFinalPrompt(question, ruleSet, candidates) {
 }
 
 // --- Prompt Builder for Option A+B (Explicit Context Cache + Hybrid RAG Pinpointed Anchors) ---
-function createCagAnchoredPrompt(question, candidates) {
+function createCagAnchoredPrompt(question, candidates, feedbackNotes = "") {
   const anchorSummary =
     candidates.length > 0
       ? `HIGH-PRIORITY PINPOINTED ANCHORS FROM HYBRID SEARCH (cross-check against the complete cached corpus for any related definitions, exceptions, Approved Rulings, or CCA mechanics):\n${candidates
@@ -319,6 +358,7 @@ function createCagAnchoredPrompt(question, candidates) {
 
   return `
         ${anchorSummary}
+        ${feedbackNotes}
         **INTERNAL REASONING PROCESS (DO NOT SHOW THIS TO THE USER):**
         1.  **Situational Analysis:** Analyze the user's question (outs, runners, crew size, division, and play type): "${question}"
         2.  **Adjudication:** Review the complete cached official reference corpus (starting with the pinpointed anchors above) and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.

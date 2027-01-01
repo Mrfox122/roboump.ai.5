@@ -1,62 +1,99 @@
 import os
+from pathlib import Path
+import threading
 import torch
 from flask import Flask, request, jsonify
 from transformers import BertTokenizer
-from model import MetaCognitiveSupervisor # Import the class from model.py
+from model import MetaCognitiveSupervisor
 
-# --- 1. Initialize App and Load Models (Done once on startup) ---
-print("Initializing Flask app and loading models...")
+print("Initializing RoboUmp Supervisor Flask app...")
 app = Flask(__name__)
 
-# Load the tokenizer
-tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
-
-# Load the model architecture and then load the saved weights
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / os.environ.get("SUPERVISOR_MODEL_FILE", "supervisor_model.pth")
 device = torch.device("cpu")
-model = MetaCognitiveSupervisor()
-model.load_state_dict(torch.load("supervisor_model.pth", map_location=device))
-model.to(device)
-model.eval() # Set the model to evaluation mode
-print("Models loaded successfully.")
 
-# --- 2. Define the Prediction Endpoint ---
+tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
+model = MetaCognitiveSupervisor().to(device)
+model.eval()
+
+_model_lock = threading.Lock()
+_loaded_mtime = None
+
+
+def maybe_reload_weights():
+    """Hot-reloads supervisor_model.pth automatically whenever NSSM feedback_daemon finishes retraining."""
+    global _loaded_mtime
+    if not MODEL_PATH.exists():
+        return False
+
+    mtime = MODEL_PATH.stat().st_mtime
+    if _loaded_mtime == mtime:
+        return True
+
+    with _model_lock:
+        mtime = MODEL_PATH.stat().st_mtime
+        if _loaded_mtime != mtime:
+            state = torch.load(MODEL_PATH, map_location=device)
+            model.load_state_dict(state)
+            model.eval()
+            _loaded_mtime = mtime
+            print(f"[Supervisor] Loaded weights from {MODEL_PATH} (mtime={mtime}).")
+    return True
+
+
+maybe_reload_weights()
+
+
+@app.route("/health", methods=["GET"])
+def health():
+    has_weights = maybe_reload_weights()
+    return jsonify({
+        "status": "ok",
+        "weights_loaded": has_weights,
+        "weights_mtime": _loaded_mtime,
+    })
+
+
 @app.route("/predict", methods=["POST"])
 def predict():
-    data = request.get_json()
-    if not data or 'question' not in data or 'rule' not in data:
+    data = request.get_json(silent=True)
+    if not data or "question" not in data or "rule" not in data:
         return jsonify({"error": "Missing 'question' or 'rule' in request body"}), 400
 
-    # Combine the inputs into a single "reasoning chain" string
-    reasoning_chain = data['question'] + " [SEP] " + data['rule']
-    
-    # Prepare the text for the model
-    encoded_review = tokenizer.encode_plus(
+    if not maybe_reload_weights():
+        return jsonify({
+            "is_likely_correct": True,
+            "correctness_probability": 0.75,
+            "reason": "Untrained bootstrap mode (waiting for first supervisor_model.pth checkpoint)"
+        })
+
+    ruleset = data.get("ruleset", "NCAA")
+    reasoning_chain = f"[{ruleset}] Question: {data['question']} [SEP] Rule: {data['rule']}"
+
+    encoded = tokenizer(
         reasoning_chain,
         add_special_tokens=True,
         max_length=512,
         return_token_type_ids=False,
-        padding='max_length',
+        padding="max_length",
         truncation=True,
         return_attention_mask=True,
-        return_tensors='pt',
+        return_tensors="pt",
     )
 
-    input_ids = encoded_review['input_ids'].to(device)
-    attention_mask = encoded_review['attention_mask'].to(device)
+    input_ids = encoded["input_ids"].to(device)
+    attention_mask = encoded["attention_mask"].to(device)
 
-    # Get the prediction
-    with torch.no_grad():
+    with _model_lock, torch.no_grad():
         probability = model(input_ids, attention_mask)
 
-    # Extract the single probability value
-    score = probability.item()
-
+    score = float(probability.item())
     return jsonify({
-        "is_likely_correct": score > 0.5, # A simple boolean for easy use
-        "correctness_probability": score
+        "is_likely_correct": score > 0.5,
+        "correctness_probability": score,
     })
 
-# --- 3. Run the Server ---
+
 if __name__ == "__main__":
-    # Gunicorn will use this port. Cloud Run will manage it automatically.
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))

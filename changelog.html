@@ -10,10 +10,10 @@
 <div><a href="index.html" class="homepage-button">Homepage</a> <div class="input-area"></div></div>
 
 <div class="changelog-entry" style="background-color: #fff3cd; border-left: 5px solid #ffc107;">
-    <h2>🎉 Happy New Year 2027! — Scheduled Maintenance Notice (January 1, 2027)</h2>
+    <h2>🎉 Happy New Year 2027! — 2027 Rulebook Rollout &amp; Maintenance Status (January 1, 2027)</h2>
     <ul>
-        <li><strong>2027 Manual Updates Underway:</strong> Happy New Year to all our umpires and users! RoboUmp AI is currently undergoing active maintenance to update and re-index all rulebooks and umpire manuals for the 2027 season.</li>
-        <li><strong>Expected Outages:</strong> Users may experience intermittent outages or slower responses while database and AI upgrades are completed. Thank you for your patience—service will be fully stabilized once this notice is removed.</li>
+        <li><strong>NCAA &amp; CCA 2027/28 Live:</strong> Happy New Year to all our umpires and users! The 2027 &amp; 2028 NCAA Baseball Rulebook and 2027/28 CCA Umpires Manual are now active.</li>
+        <li><strong>Pending 2027 MLB &amp; NFHS Editions:</strong> Ongoing maintenance continues as we await publication of the <strong>2027 MLB (OBR) rule changes</strong> (2025/26 OBR remains active in the meantime) and continue working on acquiring and integrating the <strong>NFHS (High School) rulebook</strong>. Brief intermittent updates may occur until this notice is removed.</li>
     </ul>
 </div>
 
@@ -28,6 +28,14 @@
         <li>Add additional glossary terms.</li>
         <li>Add NFHS ruleset</li>
     
+    </ul>
+</div>
+
+<div class="changelog-entry">
+    <h2>Version 0.9.7 - January 1, 2027</h2>
+    <ul>
+        <li><strong>Live Self-Improvement &amp; Feedback Memory Loop:</strong> Repaired historical feedback log tracking, linked feedback submissions by exact <code>logId</code>, and wired real-time Neon Postgres <code>feedback_lessons</code> retrieval directly into Q&amp;A reasoning so umpire corrections take effect immediately.</li>
+        <li><strong>Durable Database Savepoints &amp; NSSM Daemon:</strong> Added <code>supervisor_checkpoints</code> savepoints in Neon Postgres (persisting cursor progress after every feedback item and training epoch so service restarts or PC shutdowns never lose progress), plus an always-on NSSM Windows background service daemon and hot-reloading BERT supervisor API.</li>
     </ul>
 </div>
 

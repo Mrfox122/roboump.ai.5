@@ -1,5 +1,6 @@
-// Global variable to track the current question for feedback
+// Global variables to track the current question and exact database logId for feedback
 let currentQuestionText = "";
+let currentLogId = null;
 
 document.getElementById('askButton').addEventListener('click', askQuestion);
 document.getElementById('questionInput').addEventListener('keyup', (event) => {
@@ -72,6 +73,7 @@ async function askQuestion() {
 
                 currentQuestionText = question;
                 const data = await response.json();
+                currentLogId = data.logId || null;
                 answerEl.innerHTML = marked.parse(data.answer);
 
                 if (feedbackArea) {
@@ -142,7 +144,7 @@ async function sendFeedbackAPI(feedback_type, comment = null) {
         await fetch('/api/submit-feedback', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: currentQuestionText, feedback_type, comment })
+            body: JSON.stringify({ logId: currentLogId, question: currentQuestionText, feedback_type, comment })
         });
         msg.textContent = "Thank you for the feedback!";
     } catch (err) {
