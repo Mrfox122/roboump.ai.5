@@ -1,7 +1,6 @@
 import { Pool } from "pg";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import prompts from "./prompts.js";
-import fetch from "node-fetch";
 import { retrieveHybridCandidates } from "./lib/hybrid-rag-engine.js";
 import {
   CAGUnavailableError,
@@ -14,7 +13,22 @@ const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
 const geminiApiKey = process.env.Gemini_api_key || process.env.GEMINI_API_KEY;
 const genAI = new GoogleGenerativeAI(geminiApiKey);
 const embeddingModel = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
-const reasoningModel = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+const REASONING_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+
+async function generateReasoningAnswer(promptText) {
+  let lastErr;
+  for (const modelId of REASONING_MODELS) {
+    try {
+      const model = genAI.getGenerativeModel({ model: modelId });
+      const result = await model.generateContent(promptText);
+      return { text: result.response.text(), modelId };
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[Engine] Model ${modelId} failed (${err?.status || err?.message}); trying fallback if available...`);
+    }
+  }
+  throw lastErr;
+}
 
 // ENGINE_MODE: "auto" (Option A+B: Hybrid RAG 2.0 + CAG with seamless fallback), "hybrid_rag" (Option A), or "cag" (Option B)
 const DEFAULT_ENGINE_MODE = (process.env.ENGINE_MODE || "auto").toLowerCase();
@@ -179,9 +193,9 @@ export async function handler(event) {
         }
         activeEngineUsed = retrievalMode;
         const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates);
-        const result = await reasoningModel.generateContent(singleCallPrompt);
-        draftAnswer = result.response.text();
-        console.log(`[Engine] Answered via ${activeEngineUsed} (Neon SQL Hybrid RAG 2.0).`);
+        const genRes = await generateReasoningAnswer(singleCallPrompt);
+        draftAnswer = genRes.text;
+        console.log(`[Engine] Answered via ${activeEngineUsed} using ${genRes.modelId} (Neon SQL Hybrid RAG 2.0).`);
       }
 
       const ruleTextForSupervisor = draftAnswer.includes("**Official Rulebook Text:**")
@@ -245,18 +259,23 @@ export async function handler(event) {
     }
   } catch (error) {
     console.error("ERROR in ask-gemini.js:", error);
-    if (error.status === 429) {
+    const adminSecret = process.env.RUN_INDEXER_SECRET;
+    const isAdminDebug = adminSecret && event.headers?.["x-admin-secret"] === adminSecret;
+    const is429 = error?.status === 429 || String(error?.message || "").includes("429");
+    if (is429) {
       return {
         statusCode: 429,
         body: JSON.stringify({
-          error: "Too many requests. Please wait a moment and try again."
+          error: "Too many requests. Please wait a moment and try again.",
+          ...(isAdminDebug ? { debugError: String(error?.message || error) } : {})
         })
       };
     }
     return {
       statusCode: 500,
       body: JSON.stringify({
-        error: "Sorry, an internal error occurred. The AI failed to generate a response."
+        error: "Sorry, an internal error occurred. The AI failed to generate a response.",
+        ...(isAdminDebug ? { debugError: String(error?.message || error) } : {})
       })
     };
   }
