@@ -33,7 +33,8 @@ Keep this one-page checklist on your phone or tucked inside your gear bag. Run s
 - [ ] Program **20s / 30s / 120s / 150s** presets on your vibrating ref smart timing device.
 
 ## 4. Crew Signals & 2027/28 CCA Rotations
-- [ ] Confirm **Infield Fly** pre-pitch signal (index finger up, discreet, acknowledged every pitch).
+- [ ] **Signal timing:** Give pre-pitch signals **before the pitch of each new batter or any new situation** (steal, pickoff, runner advancing, new out count). Acknowledge every signal back to your partner.
+- [ ] Confirm **Infield Fly** pre-pitch signal (index finger up, discreet).
 - [ ] Confirm **2027/28 CCA Rotation-Off signal** (**Sections 1.1 & 2.1**): exact hand signal for **R1 only, 2 outs** when PU stays home.
 - [ ] **Two-Umpire:** Lock in **R1/R3 PU stays home** on clean outfield hits (**CCA 1.2**, mandatory).
 - [ ] **Three-Umpire:** Confirm U3 regular "C" start on **2 outs, R1 only, 3-2 count** only after rotation-off signal (**CCA 1.3**).
@@ -42,7 +43,7 @@ Keep this one-page checklist on your phone or tucked inside your gear bag. Run s
 
 ## 5. Calls, Conferences & Ejections
 - [ ] **Check swings:** Appeals only on called balls; discreet signal back to PU.
-- [ ] **Reversed calls / getting help:** Conference away from all players and coaches (**NCAA Rule 3-6-i**). Never undermine a partner publicly.
+- [ ] **Reversed calls / crew conferences:** When a coach asks for a conference, keep it to **the calling umpire and the crew chief (or PU)** whenever possible, while any remaining umpires keep an eye on the field and players. Conference away from all players and coaches (**NCAA Rule 3-6-i**). Remind the coach calmly that **once a final decision is made, they cannot come out and argue that decision or it will result in an ejection** (**NCAA Rule 3-6-e**). Never undermine a partner publicly.
 - [ ] **Double first base out:** Use the **wrong-base mechanic** (single hand wiping horizontally from midline to outside of body).
 - [ ] **Warnings & ejections:** Record every verbal warning, written warning, and charged conference on the lineup card (**NFHS Rule 10-2-3j**).
 - [ ] **Postgame exit:** Meet at the foul line or dugout end and walk off the field **together as a crew**.
