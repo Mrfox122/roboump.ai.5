@@ -16,6 +16,117 @@ const readerMeta = document.getElementById("reader-meta");
 const readerContent = document.getElementById("reader-content");
 const backToDirectoryBtn = document.getElementById("backToDirectoryBtn");
 const askRoboUmpLink = document.getElementById("askRoboUmpLink");
+const relatedSection = document.getElementById("related-articles-section");
+
+const STOP_WORDS = new Set([
+  "the", "and", "for", "with", "from", "into", "that", "this", "across", "under",
+  "your", "rules", "rule", "guide", "overview", "complete", "modern", "how", "when",
+  "why", "part", "case", "study", "essay", "ncaa", "nfhs", "obr", "cca", "2027", "2028"
+]);
+
+function extractTopicWords(art) {
+  return new Set(
+    `${art.title} ${art.description || ""} ${art.category}`
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !STOP_WORDS.has(w))
+  );
+}
+
+function getRelatedArticles(currentArt, maxCount = 3) {
+  const currentWords = extractTopicWords(currentArt);
+  return publishedArticles
+    .filter((a) => a.slug !== currentArt.slug)
+    .map((candidate) => {
+      let score = 0;
+      if (candidate.category === currentArt.category) score += 5;
+      if (candidate.needs2027Update && currentArt.needs2027Update) score += 1;
+      const candWords = extractTopicWords(candidate);
+      for (const w of candWords) {
+        if (currentWords.has(w)) score += 2;
+      }
+      return { article: candidate, score };
+    })
+    .sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title))
+    .slice(0, maxCount)
+    .map((x) => x.article);
+}
+
+function createInlineAdBox(label = "Advertisement") {
+  const wrapper = document.createElement("div");
+  wrapper.className = "ad-container ad-inline";
+  wrapper.setAttribute("aria-label", label);
+  wrapper.innerHTML = `
+    <span class="ad-label">${label}</span>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7152143375492065"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+  `;
+  return wrapper;
+}
+
+function initAdSenseUnit(containerEl) {
+  if (!containerEl) return;
+  const ins = containerEl.querySelector("ins.adsbygoogle");
+  if (!ins || ins.dataset.adInitialized === "true") return;
+  try {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+    ins.dataset.adInitialized = "true";
+  } catch (e) {
+    // Gracefully ignore when ad blockers are active or AdSense script hasn't loaded yet
+  }
+}
+
+function injectInArticleAd(articleEl) {
+  const headings = articleEl.querySelectorAll("h2");
+  if (headings.length < 3) return;
+  const targetHeading = headings[Math.floor(headings.length / 2)];
+  const adBox = createInlineAdBox("Advertisement");
+  targetHeading.parentNode.insertBefore(adBox, targetHeading);
+  initAdSenseUnit(adBox);
+}
+
+function renderRelatedArticles(currentArt) {
+  const related = getRelatedArticles(currentArt, 3);
+  if (related.length === 0) {
+    relatedSection.classList.add("hidden");
+    relatedSection.innerHTML = "";
+    return;
+  }
+
+  relatedSection.classList.remove("hidden");
+  relatedSection.innerHTML = `
+    <div class="related-header">
+      <h3>Related Topics</h3>
+      <span class="related-sub">Keep reading on RoboUmp AI</span>
+    </div>
+    <div class="related-grid">
+      ${related
+        .map(
+          (art) => `
+        <a href="articles.html?article=${encodeURIComponent(art.slug)}" class="related-card" data-slug="${art.slug}">
+          <span class="ub-card-cat">${art.categoryLabel}</span>
+          <span class="related-card-title">${art.title}</span>
+          <span class="related-card-cta">Read Article →</span>
+        </a>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+
+  relatedSection.querySelectorAll(".related-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      e.preventDefault();
+      openArticle(card.dataset.slug, true);
+    });
+  });
+}
 
 function stripFrontmatter(mdText) {
   return mdText.replace(/^---[\s\S]*?---\s*/, "");
@@ -133,6 +244,8 @@ async function openArticle(slug, pushHistory = false) {
   `;
   askRoboUmpLink.href = `index.html`;
   readerContent.innerHTML = "<p>Loading article...</p>";
+  relatedSection.classList.add("hidden");
+  relatedSection.innerHTML = "";
 
   try {
     const res = await fetch(`/${art.mdPath}`);
@@ -140,6 +253,8 @@ async function openArticle(slug, pushHistory = false) {
     const mdRaw = await res.text();
     const bodyMd = stripFrontmatter(mdRaw);
     readerContent.innerHTML = window.marked ? window.marked.parse(bodyMd) : `<pre>${bodyMd}</pre>`;
+    injectInArticleAd(readerContent);
+    renderRelatedArticles(art);
   } catch (err) {
     readerContent.innerHTML = `<p>Could not load this article (${err.message}).</p>`;
   }
@@ -149,6 +264,7 @@ async function openArticle(slug, pushHistory = false) {
 
 function closeArticle(pushHistory = false) {
   readerView.classList.add("hidden");
+  relatedSection.classList.add("hidden");
   directorySection.classList.remove("hidden");
   if (pushHistory) {
     const url = new URL(window.location.href);
@@ -178,7 +294,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("/content/articles-manifest.json?v=1.0.3");
+    const res = await fetch("/content/articles-manifest.json?v=1.0.4");
     manifestData = await res.json();
     publishedArticles = (manifestData.articles || []).filter((a) => a.status === "published");
     renderCategories();
