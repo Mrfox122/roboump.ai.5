@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T01:58:58.268Z",
+  "generatedAt": "2027-01-02T02:12:45.535Z",
   "totalArticles": 93,
   "categories": [
     {
@@ -184,7 +184,7 @@
       "title": "Basepaths, the Running Lane & 2027 Double First Base Enforcement",
       "category": "base-running-rules",
       "categoryLabel": "Base Running Rules",
-      "status": "todo",
+      "status": "published",
       "description": "Summary of baseball rules governing the base path and running lane",
       "needs2027Update": true,
       "update2027Note": "2027 NCAA & NFHS mandatory double first base (or 18-inch square first base in NFHS Rule 1-2-9) + updated running-lane / first-base collision mechanics.",

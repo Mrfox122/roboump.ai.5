@@ -3,7 +3,7 @@
 Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/articles.html`). Every article has a fresh original title, clean slug, dedicated `.md` draft file, and SillyTavern rewrite workflow integration.
 
 - **Total Articles:** 93
-- **Published:** 0 / 93
+- **Published:** 1 / 93
 - **High-Priority 2027/28 Update Flags:** 15
 - **SillyTavern Prompt Helper:** `node sillytavern/prepare_article_prompt.mjs <slug>`
 - **Publish Helper:** `node sillytavern/publish_article.mjs <slug>`
@@ -44,7 +44,7 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 ## <a id="base-running-rules"></a>2. Base Running Rules (7)
 
 - [ ] **[Base Awards Master Guide: Overthrows, Ground-Rule Doubles & Time-of-Pitch vs. Throw](articles/base-running-rules/base-awards-and-dead-ball-placement.md)** (`base-awards-and-dead-ball-placement`)
-- [ ] **[Basepaths, the Running Lane & 2027 Double First Base Enforcement](articles/base-running-rules/basepaths-running-lane-and-double-first-base.md)** (`basepaths-running-lane-and-double-first-base`) `⚠️ 2027/28 Priority`
+- [x] **[Basepaths, the Running Lane & 2027 Double First Base Enforcement](articles/base-running-rules/basepaths-running-lane-and-double-first-base.md)** (`basepaths-running-lane-and-double-first-base`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027 NCAA & NFHS mandatory double first base (or 18-inch square first base in NFHS Rule 1-2-9) + updated running-lane / first-base collision mechanics.
 - [ ] **[Baserunner Responsibilities: Passing Runners, Abandonment & Overrunning First](articles/base-running-rules/runner-rights-and-abandonment.md)** (`runner-rights-and-abandonment`)
 - [ ] **[Baserunning Fundamentals: Touching Bases, Retouching & Legal Advancement](articles/base-running-rules/baserunning-rules-overview.md)** (`baserunning-rules-overview`)
