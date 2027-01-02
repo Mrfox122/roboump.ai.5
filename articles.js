@@ -135,7 +135,7 @@ async function openArticle(slug, pushHistory = false) {
   readerContent.innerHTML = "<p>Loading article...</p>";
 
   try {
-    const res = await fetch(art.mdPath);
+    const res = await fetch(`/${art.mdPath}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const mdRaw = await res.text();
     const bodyMd = stripFrontmatter(mdRaw);
@@ -178,7 +178,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("content/articles-manifest.json");
+    const res = await fetch("/content/articles-manifest.json?v=1.0.2");
     manifestData = await res.json();
     publishedArticles = (manifestData.articles || []).filter((a) => a.status === "published");
     renderCategories();
