@@ -102,6 +102,10 @@ With the bases empty and two outs, the batter swings and misses strike three. Th
 With one out and no runners on base, the batter hits a sharp ground ball down the first-base line. It hits directly on top of the colored foul-territory portion of the double first base without ever touching the white portion, then bounces high into right field.
 - **Ruling:** Foul ball. Signal foul loudly and kill the play immediately. Only the white portion is in fair territory.
 
+### Play 4: Infield Single With No Play at First Base (Touching White Only)
+With two outs and no runners on base, the batter chops a slow ground ball down the third-base line. The third baseman fields the ball barehanded, realizes there is no chance to throw out the batter-runner, and holds the ball. The batter-runner touches only the white portion while rounding first base and returns to the white portion. The defense appeals that the runner touched the wrong base.
+- **Ruling:** Safe, appeal denied. When there is no initial play being made on the batter-runner at first base, including on an infield single with no throw or play attempted, the batter-runner may legally touch either the white or colored portion (**NCAA 2027/28, Rule 1-7-b-4**; **NFHS 2027, Rule 1-2-9 and Rule 8-2**). Once the runner goes beyond first base, only the white portion may be used to return.
+
 ## Key Takeaways for Your Next Game
 
 1. Check the base configuration before first pitch, and confirm there is no gap between the white and colored sections.
