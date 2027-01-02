@@ -15,14 +15,14 @@ Equipment rules change more frequently than almost any other section of the base
 
 ## 1. Side-by-Side 2027 Equipment Matrix
 
-| Equipment Item | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Equipment Item | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Bat Material & Certification** | Wood or approved non-wood on NCAA Approved Bat List (must pass visual, ring & compression test under **Appendix G**) | Single-piece wood or non-wood labeled **"USA Baseball BBCOR or BBCOR .50"** (**Rule 1-3-2d**; -4/-5/-6 USA Bat class added **Jan 1, 2028**) | One-piece solid wood only (**Rule 3.02(a)**); max 2.61" diameter, 42" length |
-| **Bat Sensors** | **Permitted in-game** for swing data collection (**2027/28 Rule 1-12**) | Not permitted on game bats | Check league/MLB approval |
-| **Pine Tar / Grip Substances** | Max **18 inches** from end of handle (Appendix G I-a-5) | Non-wood bats: resin, pine tar, or drying agent permitted **up to 18 inches** from base of knob (**Rule 1-3-2c1**); wood bats max 18" (**Rule 1-3-3**) | Max **18 inches** from end of handle (**Rule 3.02(c)**); remove excess without calling batter out |
-| **Eye Shade / Eye Black** | No distracting glare/unapproved markings | **NEW 2027 Rule 1-5-12:** One solid stroke only; **no words, numbers, logos, or symbols**; cannot extend wider than eye socket or below cheekbone | No specific high-school-style single-stroke restriction |
-| **Pitcher's Glove Color** | No white or gray (distracting colors prohibited) | No white and/or gray (**Rule 1-3-6**); remove upon discovery | No white, gray, or distracting colors |
-| **Pitcher's Sleeves** | Exposed undershirt sleeves must be solid dark, not white/gray | Exposed sleeves cannot be white or gray; compression sleeves below elbow must be solid black or solid dark (**Rule 1-4-2**) | Sleeves cannot be white/gray or ragged/distracting |
+| **Bat Material & Certification** | Single-piece wood or non-wood labeled **"USA Baseball BBCOR or BBCOR .50"** (**Rule 1-3-2d**; -4/-5/-6 USA Bat class added **Jan 1, 2028**) | Wood or approved non-wood on NCAA Approved Bat List (must pass visual, ring & compression test under **Appendix G**) | One-piece solid wood only (**Rule 3.02(a)**); max 2.61" diameter, 42" length |
+| **Bat Sensors** | Not permitted on game bats | **Permitted in-game** for swing data collection (**2027/28 Rule 1-12**) | Check league/MLB approval |
+| **Pine Tar / Grip Substances** | Non-wood bats: resin, pine tar, or drying agent permitted **up to 18 inches** from base of knob (**Rule 1-3-2c1**); wood bats max 18" (**Rule 1-3-3**) | Max **18 inches** from end of handle (Appendix G I-a-5) | Max **18 inches** from end of handle (**Rule 3.02(c)**); remove excess without calling batter out |
+| **Eye Shade / Eye Black** | **NEW 2027 Rule 1-5-12:** One solid stroke only; **no words, numbers, logos, or symbols**; cannot extend wider than eye socket or below cheekbone | No distracting glare/unapproved markings | No specific high-school-style single-stroke restriction |
+| **Pitcher's Glove Color** | No white and/or gray (**Rule 1-3-6**); remove upon discovery | No white or gray (distracting colors prohibited) | No white, gray, or distracting colors |
+| **Pitcher's Sleeves** | Exposed sleeves cannot be white or gray; compression sleeves below elbow must be solid black or solid dark (**Rule 1-4-2**) | Exposed undershirt sleeves must be solid dark, not white/gray | Sleeves cannot be white/gray or ragged/distracting |
 
 ## 2. NFHS 2027 Eye Shade Enforcement (Rule 1-5-12)
 

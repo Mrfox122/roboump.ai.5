@@ -15,15 +15,15 @@ Great games are won on rules knowledge, yet weird administrative endings happen 
 
 ## 1. Core Game Administration Comparison
 
-| Rule Area | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Rule Area | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Regulation Length** | 9 innings (7-inning doubleheaders per conference rule) | **7 innings** (**Rule 4-2-1**) | 9 innings |
-| **Extra-Inning Tiebreaker** | Standard extra innings unless conference/tournament rule applies | **2027 Rule 4-2-2 (by state adoption):** Runner placed on 2B is the player scheduled to bat last in that half-inning | Runner placed on 2B (MLB regular season) |
-| **10-Run Mercy Rule** | Conference / institutional policy | **By state adoption (Rule 4-2-2):** 10+ runs after 4.5 innings (V behind) or 5 innings | Not used in MLB |
-| **Regulation Called Game** | 5 innings (4.5 if home leads) unless suspended-game rule applies | 5 full innings (4.5 if home leads) (**Rule 4-2-3**) | 5 innings (4.5 if home leads) |
-| **Forfeit Score** | 9 to 0 | **7 to 0** (or recorded score if after regulation & offending team trails, **Rule 4-4-2**) | 9 to 0 |
-| **Protests** | Per NCAA / conference rules | **Optional by state adoption (Rule 4-5)**; Rules 1 through 9 only | Prohibited in MLB |
-| **Video Review** | **Expanded 2027/28 Appendix E:** Any fair-to-foul play & any tag play regardless of location (incl. slapping ball out) | Not used in standard NFHS rules | MLB Replay Review |
+| **Regulation Length** | **7 innings** (**Rule 4-2-1**) | 9 innings (7-inning doubleheaders per conference rule) | 9 innings |
+| **Extra-Inning Tiebreaker** | **2027 Rule 4-2-2 (by state adoption):** Runner placed on 2B is the player scheduled to bat last in that half-inning | Standard extra innings unless conference/tournament rule applies | Runner placed on 2B (MLB regular season) |
+| **10-Run Mercy Rule** | **By state adoption (Rule 4-2-2):** 10+ runs after 4.5 innings (V behind) or 5 innings | Conference / institutional policy | Not used in MLB |
+| **Regulation Called Game** | 5 full innings (4.5 if home leads) (**Rule 4-2-3**) | 5 innings (4.5 if home leads) unless suspended-game rule applies | 5 innings (4.5 if home leads) |
+| **Forfeit Score** | **7 to 0** (or recorded score if after regulation & offending team trails, **Rule 4-4-2**) | 9 to 0 | 9 to 0 |
+| **Protests** | **Optional by state adoption (Rule 4-5)**; Rules 1 through 9 only | Per NCAA / conference rules | Prohibited in MLB |
+| **Video Review** | Not used in standard NFHS rules | **Expanded 2027/28 Appendix E:** Any fair-to-foul play & any tag play regardless of location (incl. slapping ball out) | MLB Replay Review |
 
 ## 2. NFHS Forfeits for Refusing to Remove Ejected Personnel (Rule 4-4-1c)
 

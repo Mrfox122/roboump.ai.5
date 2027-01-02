@@ -15,13 +15,13 @@ Technology used to stay strictly in the clubhouse. Today, one-way pitch-calling 
 
 ## 1. Electronic Devices & Communication Across All Three Codes
 
-| Area | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Area | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **One-Way Pitch Calling** | **DI (Rule 5-16-b):** Allowed for **defensive purposes only** (offense prohibited) | **Rule 1-6-2:** Allowed from dugout to **pitcher AND/OR catcher** while on defense; **coach must stay inside dugout/bench area** | PitchCom permitted per MLB protocol |
-| **Wearable Audio / Video** | Strictly restricted per NCAA rules | **Rule 1-6-3:** No player may wear audio (mic) or video (camera) devices; **medical devices are exempt** | Restricted by MLB ops |
-| **Non-Electronic Wristbands** | Permitted | **Rule 1-6-1:** Allowed (pitcher must wear on **non-throwing arm**, single solid color other than white/gray) | Permitted |
-| **Dugout Tablets / Data** | **DI (Rule 5-16-c):** Standard dugout tablets permitted for scouting, preloaded video, and current-game video delayed **at least a half-inning**; pitch-location data restricted | Check state association policy (Rule 1-6-3 Note 2) | MLB-approved iPads in dugout |
-| **Coach's Box Items** | Standard non-electronic / approved tools | **Rule 3-3-1h (2027):** Stopwatch, hard-copy rules book, scorebook, and **handheld electronic scoring devices** permitted to record score | Standard base-coach tools |
+| **One-Way Pitch Calling** | **Rule 1-6-2:** Allowed from dugout to **pitcher AND/OR catcher** while on defense; **coach must stay inside dugout/bench area** | **DI (Rule 5-16-b):** Allowed for **defensive purposes only** (offense prohibited) | PitchCom permitted per MLB protocol |
+| **Wearable Audio / Video** | **Rule 1-6-3:** No player may wear audio (mic) or video (camera) devices; **medical devices are exempt** | Strictly restricted per NCAA rules | Restricted by MLB ops |
+| **Non-Electronic Wristbands** | **Rule 1-6-1:** Allowed (pitcher must wear on **non-throwing arm**, single solid color other than white/gray) | Permitted | Permitted |
+| **Dugout Tablets / Data** | Check state association policy (Rule 1-6-3 Note 2) | **DI (Rule 5-16-c):** Standard dugout tablets permitted for scouting, preloaded video, and current-game video delayed **at least a half-inning**; pitch-location data restricted | MLB-approved iPads in dugout |
+| **Coach's Box Items** | **Rule 3-3-1h (2027):** Stopwatch, hard-copy rules book, scorebook, and **handheld electronic scoring devices** permitted to record score | Standard non-electronic / approved tools | Standard base-coach tools |
 
 ## 2. Base Coach Box Boundaries (NCAA DI 2027/28)
 

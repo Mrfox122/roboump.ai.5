@@ -60,14 +60,14 @@ This is the one spot where NCAA and NFHS wording splits slightly, and experience
 
 ## 5. Code-by-Code Quick Comparison
 
-| Rule Area | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Rule Area | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Requirement** | Mandatory double first base (Rule 1-7-b); 18" bags optional at campus fields if double base is used | Mandatory double first base **or** single 18" white square first base (Rule 1-2-9) | Single 18" square white bags at all 3 bases (Rule 2.03) |
-| **2nd & 3rd Base Size** | 15" standard (18" optional if all match) | 15" white square | 18" white square |
-| **Fair / Foul on Bag** | White = fair; colored (orange/green) only = foul | White = fair (2-5-1h); colored only = foul (2-16-1h) | Standard white bag = fair |
+| **Requirement** | Mandatory double first base **or** single 18" white square first base (Rule 1-2-9) | Mandatory double first base (Rule 1-7-b); 18" bags optional at campus fields if double base is used | Single 18" square white bags at all 3 bases (Rule 2.03) |
+| **2nd & 3rd Base Size** | 15" white square | 15" standard (18" optional if all match) | 18" white square |
+| **Fair / Foul on Bag** | White = fair (2-5-1h); colored only = foul (2-16-1h) | White = fair; colored (orange/green) only = foul | Standard white bag = fair |
 | **Initial Force Play** | Defense: white; BR: colored | Defense: white; BR: colored | Both share white 18" bag |
 | **Uncaught 3rd Strike** | Either side may use white or colored | Either side may use white or colored | Single white bag |
-| **Errant Throw Into Foul Ground** | BR may use either; **defense still must use white** | **Defense may use colored**; BR may use white | Single white bag |
+| **Errant Throw Into Foul Ground** | **Defense may use colored**; BR may use white | BR may use either; **defense still must use white** | Single white bag |
 | **After Reaching 1st** | White portion only | White portion only | Single white bag |
 
 ## 6. Missed Base & Appeal Mechanics (NCAA Rule 1-7-b-3)

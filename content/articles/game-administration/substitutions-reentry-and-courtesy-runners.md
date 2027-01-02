@@ -15,12 +15,12 @@ Managing lineup cards rarely makes highlight reels, yet a single sloppy substitu
 
 ## 1. Code-by-Code Substitution Matrix
 
-| Rule Area | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Rule Area | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Re-Entry** | Not permitted for standard starters/subs | **Every starter (and starting DH) may re-enter ONCE** in the same batting order spot | Not permitted |
-| **Courtesy Runners (Pitcher / Catcher)** | Not used | **Permitted by state association adoption** (Rule 2-33-1, Suggested Speed-Up Rules) | Not used |
-| **Same-Slot Rule** | Substitute must take the replaced player's exact spot in the batting order | Substitute (and re-entering starter) must stay locked in the exact same batting order spot | Same exact batting order spot |
-| **Unannounced Substitute** | Treated as legally in the game once they enter the box, take the field, or occupy a base (check penalty notes) | Treated as legally in the game (and starter is removed) once action occurs; illegal sub penalties apply if re-entering improperly | Legally in the game once taking position / batter's box / base |
+| **Re-Entry** | **Every starter (and starting DH) may re-enter ONCE** in the same batting order spot | Not permitted for standard starters/subs | Not permitted |
+| **Courtesy Runners (Pitcher / Catcher)** | **Permitted by state association adoption** (Rule 2-33-1, Suggested Speed-Up Rules) | Not used | Not used |
+| **Same-Slot Rule** | Substitute (and re-entering starter) must stay locked in the exact same batting order spot | Substitute must take the replaced player's exact spot in the batting order | Same exact batting order spot |
+| **Unannounced Substitute** | Treated as legally in the game (and starter is removed) once action occurs; illegal sub penalties apply if re-entering improperly | Treated as legally in the game once they enter the box, take the field, or occupy a base (check penalty notes) | Legally in the game once taking position / batter's box / base |
 
 ## 2. NFHS Re-Entry Rules Made Simple
 

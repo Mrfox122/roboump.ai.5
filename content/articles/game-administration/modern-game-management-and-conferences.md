@@ -17,11 +17,11 @@ Here is how modern crews manage conferences, player meetings, and pace-of-play r
 
 ## 1. Charged Conferences Across All Three Codes
 
-| Conference Type | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Conference Type | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Defensive Coach Conferences** | Strictly limited; **30-second mound visit clock** in DI (Appendix F III-9B) | **3 per 7-inning game**, plus 1 per extra inning (non-cumulative). On the 4th, pitcher must be removed (Rule 3-4-1) | 5 mound visits per 9-inning game (plus 1 per extra inning) |
-| **Offensive Charged Conferences** | **6 total per game (Rule 6-5-f)** allowing batter clock resets; max **3 coach offensive conferences** in regulation (+1 in extras) | **1 per inning**; deny subsequent requests in that inning (Rule 3-4-2) | Regulated by pitch timer / timeout limits |
-| **Defensive Player-to-Player Meetings** | Regulated by pace-of-play / visit limits | **1 per inning max without a coach (Rules 2-10-3 & 3-4-6)**. Deny subsequent requests; **never** charge as a coach conference | Counts as mound visit unless injury/defensive signal exception applies |
+| **Defensive Coach Conferences** | **3 per 7-inning game**, plus 1 per extra inning (non-cumulative). On the 4th, pitcher must be removed (Rule 3-4-1) | Strictly limited; **30-second mound visit clock** in DI (Appendix F III-9B) | 5 mound visits per 9-inning game (plus 1 per extra inning) |
+| **Offensive Charged Conferences** | **1 per inning**; deny subsequent requests in that inning (Rule 3-4-2) | **6 total per game (Rule 6-5-f)** allowing batter clock resets; max **3 coach offensive conferences** in regulation (+1 in extras) | Regulated by pitch timer / timeout limits |
+| **Defensive Player-to-Player Meetings** | **1 per inning max without a coach (Rules 2-10-3 & 3-4-6)**. Deny subsequent requests; **never** charge as a coach conference | Regulated by pace-of-play / visit limits | Counts as mound visit unless injury/defensive signal exception applies |
 
 ## 2. NFHS Player-to-Player Defensive Meetings (Rules 2-10-3 & 3-4-6)
 

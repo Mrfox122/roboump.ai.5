@@ -536,6 +536,101 @@ button { padding: 10px 20px; margin: 5px; cursor: pointer; }
     background-color: #f8fafc;
 }
 
+/* --- Responsive Mobile-Friendly Tables (Stacked Cards on Phones) --- */
+.table-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0;
+    border-radius: 10px;
+}
+
+.reader-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.reader-markdown th {
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.reader-markdown td {
+    padding: 10px 12px;
+    border-top: 1px solid #e2e8f0;
+    vertical-align: top;
+    line-height: 1.45;
+}
+
+.reader-markdown tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+@media (max-width: 640px) {
+    .article-reader {
+        padding: 16px;
+    }
+
+    .table-scroll-wrap {
+        overflow-x: visible;
+    }
+
+    .reader-markdown table,
+    .reader-markdown thead,
+    .reader-markdown tbody,
+    .reader-markdown th,
+    .reader-markdown td,
+    .reader-markdown tr {
+        display: block;
+    }
+
+    .reader-markdown thead {
+        display: none;
+    }
+
+    .reader-markdown tr {
+        margin-bottom: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #ffffff !important;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .reader-markdown td {
+        border-top: 1px solid #e2e8f0;
+        padding: 9px 12px;
+    }
+
+    .reader-markdown td:first-child {
+        background-color: #0f172a;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 13.5px;
+        border-top: none;
+    }
+
+    .reader-markdown td:not(:first-child)::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #1d4ed8;
+        margin-bottom: 3px;
+    }
+}
+
 .ub-empty {
     grid-column: 1 / -1;
     padding: 24px;

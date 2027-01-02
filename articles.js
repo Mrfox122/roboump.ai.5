@@ -82,6 +82,29 @@ function initAdSenseUnit(containerEl) {
   }
 }
 
+function enhanceTablesForMobile(articleEl) {
+  articleEl.querySelectorAll("table").forEach((table) => {
+    const headerCells = [...table.querySelectorAll("thead th")];
+    const headers = headerCells.map((th) => th.textContent.trim());
+
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      const cells = [...tr.querySelectorAll("td")];
+      cells.forEach((td, idx) => {
+        if (headers[idx]) {
+          td.setAttribute("data-label", headers[idx]);
+        }
+      });
+    });
+
+    if (!table.parentElement.classList.contains("table-scroll-wrap")) {
+      const wrap = document.createElement("div");
+      wrap.className = "table-scroll-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    }
+  });
+}
+
 function injectInArticleAd(articleEl) {
   const headings = articleEl.querySelectorAll("h2");
   if (headings.length < 3) return;
@@ -253,6 +276,7 @@ async function openArticle(slug, pushHistory = false) {
     const mdRaw = await res.text();
     const bodyMd = stripFrontmatter(mdRaw);
     readerContent.innerHTML = window.marked ? window.marked.parse(bodyMd) : `<pre>${bodyMd}</pre>`;
+    enhanceTablesForMobile(readerContent);
     injectInArticleAd(readerContent);
     renderRelatedArticles(art);
   } catch (err) {
@@ -294,7 +318,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("/content/articles-manifest.json?v=1.0.5");
+    const res = await fetch("/content/articles-manifest.json?v=1.0.6");
     manifestData = await res.json();
     publishedArticles = (manifestData.articles || []).filter((a) => a.status === "published");
     renderCategories();

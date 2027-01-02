@@ -21,13 +21,13 @@ In all three codes, the DH is an optional offensive slot listed on the starting 
 
 ## 2. How Each Code Handles the DH & P/DH
 
-| Feature | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| Feature | NFHS (2027) | NCAA (2027/28) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Who can the DH hit for?** | Pitcher only (or start as P/DH) | **Any one defensive player** (not just the pitcher) | Pitcher only |
-| **P/DH (Two-Way Starting Rule)** | Allowed: starting pitcher may bat for themselves as P/DH; if removed as pitcher, they may stay in the game as DH (and vice versa) | Allowed under modern NFHS P/DH rule: starter may bat for themselves; losing one role does not automatically end the other | Shohei Ohtani rule allows starting pitcher to stay as DH after leaving the mound |
-| **If the DH enters on defense** | The DH role is terminated for the rest of the game; the pitcher must hit in the vacated defensive player's spot (unless replaced by a P/DH rule) | If the DH enters on defense, the role of the DH is terminated and the player for whom the DH batted may re-enter under NFHS re-entry rules | DH role is terminated; pitcher must bat in the vacated spot |
-| **Re-entry for DH** | No general re-entry (NCAA allows limited exceptions only) | Starter and substitute re-entry applies once per player | No re-entry |
-| **Extra Hitter (EH)** | Not used in NCAA | Not used in NFHS (check local summer leagues) | Not used in OBR |
+| **Who can the DH hit for?** | **Any one defensive player** (not just the pitcher) | Pitcher only (or start as P/DH) | Pitcher only |
+| **P/DH (Two-Way Starting Rule)** | Allowed under modern NFHS P/DH rule: starter may bat for themselves; losing one role does not automatically end the other | Allowed: starting pitcher may bat for themselves as P/DH; if removed as pitcher, they may stay in the game as DH (and vice versa) | Shohei Ohtani rule allows starting pitcher to stay as DH after leaving the mound |
+| **If the DH enters on defense** | If the DH enters on defense, the role of the DH is terminated and the player for whom the DH batted may re-enter under NFHS re-entry rules | The DH role is terminated for the rest of the game; the pitcher must hit in the vacated defensive player's spot (unless replaced by a P/DH rule) | DH role is terminated; pitcher must bat in the vacated spot |
+| **Re-entry for DH** | Starter and substitute re-entry applies once per player | No general re-entry (NCAA allows limited exceptions only) | No re-entry |
+| **Extra Hitter (EH)** | Not used in NFHS (check local summer leagues) | Not used in NCAA | Not used in OBR |
 
 ## 3. Keeping Your Lineup Card Bulletproof
 

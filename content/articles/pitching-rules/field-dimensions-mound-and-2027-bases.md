@@ -29,13 +29,13 @@ All three rulebooks share the classic 90-foot diamond core measurements:
 
 ## 2. 2027 Base Standards: Where the Three Codes Differ
 
-| Measurement / Item | NCAA (2027/28, Rule 1-7) | NFHS (2027, Rule 1-2-9) | MLB / OBR (Rule 2.01 & 2.03) |
+| Measurement / Item | NFHS (2027, Rule 1-2-9) | NCAA (2027/28, Rule 1-7) | MLB / OBR (Rule 2.01 & 2.03) |
 | :--- | :--- | :--- | :--- |
-| **First Base Requirement** | **Mandatory double first base** at campus facilities (non-campus may use 18" single bag) | **Mandatory double first base OR 18" single white square bag** (effective Jan 1, 2027) | Single **18-inch** white square bag |
-| **2nd & 3rd Base Size** | 15" standard (18" permitted if all match & double 1B used) | 15" white square bags | 18" white square bags |
-| **Base Thickness** | 3 to 5 inches | 2 to 5 inches (for 18" 1B) | 3 to 5 inches |
-| **Recommended Outfield Fences** | Varies by division; minimum specs under Rule 1 | New fields: 300' lines, 350' center | 320'+ lines, 400'+ center (325'/400' min pro post-1958) |
-| **Three-Foot Running Lane** | Begins 45' from home plate toward 1B | Begins 45' from home plate toward 1B (3' wide) | Begins 45' from home plate toward 1B |
+| **First Base Requirement** | **Mandatory double first base OR 18" single white square bag** (effective Jan 1, 2027) | **Mandatory double first base** at campus facilities (non-campus may use 18" single bag) | Single **18-inch** white square bag |
+| **2nd & 3rd Base Size** | 15" white square bags | 15" standard (18" permitted if all match & double 1B used) | 18" white square bags |
+| **Base Thickness** | 2 to 5 inches (for 18" 1B) | 3 to 5 inches | 3 to 5 inches |
+| **Recommended Outfield Fences** | New fields: 300' lines, 350' center | Varies by division; minimum specs under Rule 1 | 320'+ lines, 400'+ center (325'/400' min pro post-1958) |
+| **Three-Foot Running Lane** | Begins 45' from home plate toward 1B (3' wide) | Begins 45' from home plate toward 1B | Begins 45' from home plate toward 1B |
 
 ## 3. NFHS School Colors & Logos on the Double First Base
 

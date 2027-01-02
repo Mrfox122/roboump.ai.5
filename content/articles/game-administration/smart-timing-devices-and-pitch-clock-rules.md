@@ -17,13 +17,13 @@ A dedicated **referee smart timing device** (such as a compact wrist chronograph
 
 ## 1. Pitch Clock & Timer Rules Across All Three Codes
 
-| Timing Limit | NCAA (2027/28, Appendix F) | NFHS (2027, Rule 6-2-2c) | MLB / OBR (Rule 5.07(c) / MLB Timer) |
+| Timing Limit | NFHS (2027, Rule 6-2-2c) | NCAA (2027/28, Appendix F) | MLB / OBR (Rule 5.07(c) / MLB Timer) |
 | :--- | :--- | :--- | :--- |
-| **Between Pitches (Action Clock)** | **20 seconds** to begin delivery motion (**no warnings**; violation = **ball**). Batter must be ready with **8+ seconds left** (violation = **strike**). | **20 seconds** after pitcher receives the ball (**Rule 6-2-2c**; delay = ball to batter, or strike if batter delays). | Classic OBR 5.07(c) bases-empty 12-second limit; modern MLB/MiLB uses visible **pitch timer** (stricter bases-empty vs. runners-on intervals). |
-| **Between Innings** | **120 seconds** (continuing pitcher) / **150 seconds** (new/relief pitcher). Visual 30-second cue from base umpire to PU (**Appendix F III-4**). | Managed by umpire between half-innings (warm-up limit per **Rule 6-2-2**). | Managed by visible field clock / MLB ops. |
-| **Between Batters** | **30 seconds** (DI required; DII/DIII permissive, **Appendix F III-9A**). | Prompt entry required (no visible clock mandate). | Managed by visible pitch timer. |
-| **Mound Visit / Offensive Timeout** | **30 seconds** (DI required; DII/DIII permissive, **Appendix F III-9B/C**). PU moves to break it up at **9 seconds left**. | Reasonable time managed by PU (track charged conferences). | 30-second visit timer. |
-| **Visible Clock Malfunction** | Time kept on the field by **U3** (3/4/6-umpire crew) or **U1** (2-umpire crew) (**Appendix F VII**). | Not applicable unless state/event adopts a clock. | Umpire crew manages timing on the field until restored. |
+| **Between Pitches (Action Clock)** | **20 seconds** after pitcher receives the ball (**Rule 6-2-2c**; delay = ball to batter, or strike if batter delays). | **20 seconds** to begin delivery motion (**no warnings**; violation = **ball**). Batter must be ready with **8+ seconds left** (violation = **strike**). | Classic OBR 5.07(c) bases-empty 12-second limit; modern MLB/MiLB uses visible **pitch timer** (stricter bases-empty vs. runners-on intervals). |
+| **Between Innings** | Managed by umpire between half-innings (warm-up limit per **Rule 6-2-2**). | **120 seconds** (continuing pitcher) / **150 seconds** (new/relief pitcher). Visual 30-second cue from base umpire to PU (**Appendix F III-4**). | Managed by visible field clock / MLB ops. |
+| **Between Batters** | Prompt entry required (no visible clock mandate). | **30 seconds** (DI required; DII/DIII permissive, **Appendix F III-9A**). | Managed by visible pitch timer. |
+| **Mound Visit / Offensive Timeout** | Reasonable time managed by PU (track charged conferences). | **30 seconds** (DI required; DII/DIII permissive, **Appendix F III-9B/C**). PU moves to break it up at **9 seconds left**. | 30-second visit timer. |
+| **Visible Clock Malfunction** | Not applicable unless state/event adopts a clock. | Time kept on the field by **U3** (3/4/6-umpire crew) or **U1** (2-umpire crew) (**Appendix F VII**). | Umpire crew manages timing on the field until restored. |
 
 ## 2. Using a Referee Smart Timing Device on the Field
 

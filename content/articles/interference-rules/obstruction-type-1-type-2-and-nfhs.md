@@ -25,12 +25,12 @@ One key point is identical across modern rules: **physical contact is not always
 
 ## 2. How the Three Codes Differ
 
-| Feature | NCAA (2027/28, Rule 8-3-e) | NFHS (2027, Rule 8-3-2) | MLB / OBR |
+| Feature | NFHS (2027, Rule 8-3-2) | NCAA (2027/28, Rule 8-3-e) | MLB / OBR |
 | :--- | :--- | :--- | :--- |
-| **Classification** | Type 1 (play being made on runner) vs. Type 2 (no play on runner) | **One unified rule** (no Type 1 / Type 2 split) | Type 1 (6.01(h)(1)) vs. Type 2 (6.01(h)(2)) |
-| **Signal & Dead Ball** | **Type 1:** Immediate dead ball. **Type 2:** Delayed dead ball | **Always delayed dead ball** (point and call "Obstruction!") | **Type 1:** Immediate dead ball. **Type 2:** Delayed dead ball |
-| **Minimum Award** | **Type 1:** At least one base beyond last legally touched base. **Type 2:** Award bases to nullify the obstruction | **Minimum one base** beyond the last base legally touched at the time of obstruction | **Type 1:** At least one base beyond last legally touched base. **Type 2:** Award bases to nullify the obstruction |
-| **2027/28 Pathway Rule** | **Rule 8-3-e explicitly bars blocking the pathway** prior to possession or immediate act of fielding | Fielder without the ball may not block the base or path (Rule 2-22, 8-3-2) | Protected lane / plate collision rules apply |
+| **Classification** | **One unified rule** (no Type 1 / Type 2 split) | Type 1 (play being made on runner) vs. Type 2 (no play on runner) | Type 1 (6.01(h)(1)) vs. Type 2 (6.01(h)(2)) |
+| **Signal & Dead Ball** | **Always delayed dead ball** (point and call "Obstruction!") | **Type 1:** Immediate dead ball. **Type 2:** Delayed dead ball | **Type 1:** Immediate dead ball. **Type 2:** Delayed dead ball |
+| **Minimum Award** | **Minimum one base** beyond the last base legally touched at the time of obstruction | **Type 1:** At least one base beyond last legally touched base. **Type 2:** Award bases to nullify the obstruction | **Type 1:** At least one base beyond last legally touched base. **Type 2:** Award bases to nullify the obstruction |
+| **2027/28 Pathway Rule** | Fielder without the ball may not block the base or path (Rule 2-22, 8-3-2) | **Rule 8-3-e explicitly bars blocking the pathway** prior to possession or immediate act of fielding | Protected lane / plate collision rules apply |
 
 ## 3. Clean Obstruction Signals & Crew Mechanics
 
