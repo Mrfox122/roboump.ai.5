@@ -87,6 +87,7 @@ Working a double first base cleanly comes down to angle, timing, and pregame cla
 - **Stay square to the throw and keep your angle wide enough.** Because the runner is aiming for the foul-side bag and the first baseman is anchored inside on the white bag, a shallow angle toward fair territory makes it harder to separate the runner's feet from the white portion. Read the throw first, find the foot on the bag, and then watch the touch.
 - **Watch the three-foot running lane together with the colored bag.** On plays in front of home plate, the plate umpire owns the running lane line down the last 45 feet. With the double first base in play, the batter-runner's natural path runs straight down the foul-side lane into the colored portion. Remember that the runner is outside the lane if either foot is outside either line (NFHS Rule 8-4-1g-2), unless an exception applies.
 - **Use a brief pause before selling the call.** When a runner beats a throw by half a step but might have clipped only the white bag, slow down your mechanic. If your eyes confirm they missed the colored portion completely, hold your call and wait for the appeal rather than snapping out a hasty "Safe!"
+- **Use the wrong-base mechanic when calling an out on the wrong portion:** Take a single hand and wipe it horizontally from the middle of your body to the outside of your body (mirroring the "off the bag" mechanic) to signal **wrong base**. This tells both dugouts and your partner immediately why the out was called.
 
 ## 8. Common On-Field Case Plays
 
