@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UmpireBible Reboot — Articles &amp; Guides | RoboUmp AI</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="description" content="The official reboot of UmpireBible on RoboUmp AI — plainspoken baseball rules, mechanics, case plays, and umpire guides updated for 2027/28 NCAA, NFHS, OBR, and CCA.">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K393VRGP52"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K393VRGP52');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7152143375492065"
+     crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav class="site-nav" aria-label="Main Navigation">
+        <a href="index.html" class="site-nav-brand">⚾ RoboUmp AI</a>
+        <div class="site-nav-links">
+            <a href="index.html" class="nav-pill">🤖 AI Assistant</a>
+            <a href="articles.html" class="nav-pill active">📖 UmpireBible Articles</a>
+            <a href="changelog.html" class="nav-pill">📋 Changelog</a>
+            <a href="contact.html" class="nav-pill">✉️ Contact</a>
+        </div>
+    </nav>
+
+    <div class="articles-shell">
+        <header class="ub-hero">
+            <span class="ub-badge">Official Reboot on RoboUmp AI</span>
+            <h1>UmpireBible — Rules, Mechanics &amp; Articles</h1>
+            <p>
+                Plainspoken baseball officiating guides, mechanics breakdowns, and umpire essays—rebuilt and modernized
+                for <strong>2027/28 NCAA</strong>, <strong>2027 NFHS</strong>, <strong>OBR</strong>, and the
+                <strong>2027/28 CCA Manual</strong>.
+            </p>
+            <div class="ub-hero-actions">
+                <a href="index.html" class="ub-cta-primary">🤖 Ask RoboUmp AI a Question</a>
+                <a href="#article-directory" class="ub-cta-secondary">Browse All Articles ↓</a>
+            </div>
+        </header>
+
+        <!-- Single Article Reader View (shown when ?article=<slug> is active) -->
+        <section id="article-reader-view" class="article-reader hidden">
+            <div class="reader-topbar">
+                <button id="backToDirectoryBtn" class="reader-back-btn">← Back to All Articles</button>
+                <a id="askRoboUmpLink" href="index.html" class="reader-ask-btn">🤖 Ask RoboUmp AI About This Topic</a>
+            </div>
+            <div id="reader-meta" class="reader-meta"></div>
+            <article id="reader-content" class="reader-markdown"></article>
+        </section>
+
+        <!-- Directory View -->
+        <section id="article-directory">
+            <div class="ub-controls">
+                <input
+                    type="search"
+                    id="articleSearchInput"
+                    class="ub-search-input"
+                    placeholder="Search 95+ UmpireBible topics (e.g., balk, infield fly, obstruction, two-man rotations)..."
+                />
+                <label class="ub-toggle-label">
+                    <input type="checkbox" id="filter2027Only" />
+                    <span>2027/28 Updates Only</span>
+                </label>
+            </div>
+
+            <div id="categoryFilterBar" class="ub-category-bar"></div>
+            <div id="articleStatsBar" class="ub-stats-bar">Loading UmpireBible catalog...</div>
+            <div id="articlesGrid" class="ub-articles-grid"></div>
+        </section>
+    </div>
+
+    <div class="ad-container" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-box">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-7152143375492065"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+        </div>
+    </div>
+
+    <div class="version">
+        <span>Version 1.0.0 | <a href="changelog.html">Changelog</a></span>
+    </div>
+
+    <script src="articles.js"></script>
+</body>
+
+</html>

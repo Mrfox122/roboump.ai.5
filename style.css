@@ -214,6 +214,337 @@ button { padding: 10px 20px; margin: 5px; cursor: pointer; }
     line-height: 1.4;
 }
 
+/* --- Unified Site Navigation Bar --- */
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 1080px;
+    margin: 0 auto 18px auto;
+    padding: 12px 18px;
+    background-color: #0f172a;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    text-align: left;
+}
+
+.site-nav-brand {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+}
+
+.site-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-pill {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-pill:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.nav-pill.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* --- UmpireBible Reboot Articles Hub --- */
+.articles-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 12px 40px 12px;
+    text-align: left;
+}
+
+.ub-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 28px 24px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.ub-hero h1 {
+    margin: 10px 0 8px 0;
+    font-size: 28px;
+}
+
+.ub-hero p {
+    max-width: 720px;
+    margin: 0 auto 18px auto;
+    color: #dbeafe;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+.ub-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.ub-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ub-cta-primary,
+.ub-cta-secondary {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.ub-cta-primary {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.ub-cta-secondary {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ub-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ub-search-input {
+    flex: 1 1 280px;
+    padding: 10px 14px;
+    font-size: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.ub-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+
+.ub-category-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ub-cat-pill {
+    padding: 6px 12px;
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ub-cat-pill.active {
+    background-color: #1e3a8a;
+    border-color: #1e3a8a;
+    color: #ffffff;
+}
+
+.ub-stats-bar {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 14px;
+}
+
+.ub-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+}
+
+.ub-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.ub-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.ub-card-cat {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #1d4ed8;
+}
+
+.ub-card-badges {
+    display: flex;
+    gap: 6px;
+}
+
+.ub-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.ub-status.published {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.ub-status.draft {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.ub-status.update2027 {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.ub-card-title {
+    margin: 4px 0 8px 0;
+    font-size: 17px;
+    color: #0f172a;
+}
+
+.ub-card-desc {
+    margin: 0 0 12px 0;
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.ub-read-link {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.ub-read-link:hover {
+    text-decoration: underline;
+}
+
+.article-reader {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.reader-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.reader-back-btn {
+    padding: 7px 14px;
+    margin: 0;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.reader-ask-btn {
+    padding: 7px 14px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.reader-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.reader-markdown {
+    line-height: 1.65;
+    color: #1e293b;
+}
+
+.reader-markdown blockquote {
+    border-left: 4px solid #2563eb;
+    margin: 14px 0;
+    padding: 8px 14px;
+    background-color: #f8fafc;
+}
+
+.ub-empty {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    color: #475569;
+}
+
 /* --- Taste-First Google AdSense Containers --- */
 .ad-container {
     max-width: 728px;
