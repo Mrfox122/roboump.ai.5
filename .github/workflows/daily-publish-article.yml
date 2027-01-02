@@ -32,6 +32,6 @@ jobs:
           fi
           git config user.name "RoboUmp Publisher Bot"
           git config user.email "actions@roboump.app"
-          git add content/
+          git add content/ guides/ sitemap.xml
           git commit -m "Auto-publish daily RoboUmp AI article"
           git push origin master

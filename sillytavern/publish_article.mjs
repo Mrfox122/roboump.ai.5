@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import { execFileSync } from "child_process";
 
 const slug = process.argv[2];
 if (!slug) {
@@ -61,6 +62,13 @@ const pubCount = manifest.articles.filter((a) => a.status === "published").lengt
 masterMd = masterMd.replace(/\*\*Published:\*\* \d+ \/ \d+/, `**Published:** ${pubCount} / ${manifest.totalArticles}`);
 await fs.writeFile(masterPath, masterMd, "utf-8");
 
+// Automatically rebuild static SEO pages (guides/*.html) and sitemap.xml
+try {
+  execFileSync("node", ["sillytavern/build_seo.mjs"], { stdio: "inherit" });
+} catch (seoErr) {
+  console.warn("Warning: SEO build failed:", seoErr.message);
+}
+
 console.log(`PUBLISHED: "${art.title}" (${wordCount} words)`);
-console.log(`Live URL once pushed: https://roboump.app/articles.html?article=${art.slug}`);
-console.log(`Next step: git add content/ && git commit -m "Publish article: ${art.slug}" && git push origin master`);
+console.log(`Live URL once pushed: https://roboump.app/guides/${art.slug}.html`);
+console.log(`Next step: git add content/ guides/ sitemap.xml && git commit -m "Publish article: ${art.slug}" && git push origin master`);

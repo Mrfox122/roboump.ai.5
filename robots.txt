@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /.netlify/
+Disallow: /netlify/
+Disallow: /sillytavern/
+Disallow: /training_lab/
+Disallow: /supervisor_service/
+Disallow: /scratch/
+
+Sitemap: https://roboump.app/sitemap.xml

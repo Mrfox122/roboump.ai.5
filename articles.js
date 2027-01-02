@@ -265,7 +265,7 @@ function renderArticles() {
           <h3 class="ub-card-title">${art.title}</h3>
           <p class="ub-card-desc">${summary}</p>
           <div class="ub-card-footer">
-            <a href="articles.html?article=${encodeURIComponent(art.slug)}" class="ub-read-link" data-slug="${art.slug}">
+            <a href="/guides/${encodeURIComponent(art.slug)}.html" class="ub-read-link">
               Read Article →
             </a>
             ${dateBadge}
@@ -274,13 +274,6 @@ function renderArticles() {
       `;
     })
     .join("");
-
-  articlesGrid.querySelectorAll(".ub-read-link").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      openArticle(link.dataset.slug, true);
-    });
-  });
 }
 
 async function openArticle(slug, pushHistory = false) {
@@ -382,7 +375,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("/content/articles-manifest.json?v=1.0.8");
+    const res = await fetch("/content/articles-manifest.json?v=1.0.9");
     manifestData = await res.json();
     publishedArticles = (manifestData.articles || []).filter((a) => a.status === "published");
     renderCategories();
@@ -390,8 +383,10 @@ async function init() {
 
     const params = new URLSearchParams(window.location.search);
     const initialSlug = params.get("article");
-    if (initialSlug) {
-      openArticle(initialSlug, false);
+    if (initialSlug && publishedArticles.some((a) => a.slug === initialSlug)) {
+      // Redirect legacy ?article=<slug> URLs cleanly to the static SEO HTML page
+      window.location.replace(`/guides/${encodeURIComponent(initialSlug)}.html`);
+      return;
     }
   } catch (err) {
     articleStatsBar.textContent = "Unable to load articles.";
