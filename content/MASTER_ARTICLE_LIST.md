@@ -2,8 +2,8 @@
 
 Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/articles.html`). Every article has a fresh original title, clean slug, dedicated `.md` draft file, and SillyTavern rewrite workflow integration.
 
-- **Total Articles:** 93
-- **Published:** 1 / 93
+- **Total Articles:** 94
+- **Published:** 16 / 94
 - **High-Priority 2027/28 Update Flags:** 15
 - **SillyTavern Prompt Helper:** `node sillytavern/prepare_article_prompt.mjs <slug>`
 - **Publish Helper:** `node sillytavern/publish_article.mjs <slug>`
@@ -35,7 +35,7 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 - [ ] **[Batting Rules Overview: The Box, At-Bats & Legal Contact](articles/batting-rules/batting-fundamentals-and-plate-rules.md)** (`batting-fundamentals-and-plate-rules`)
 - [ ] **[Fair vs. Foul & Foul Tip Mechanics: Signals, Positioning & Live-Ball Calls](articles/batting-rules/fair-foul-and-foul-tip-mechanics.md)** (`fair-foul-and-foul-tip-mechanics`)
 - [ ] **[Foul Ball vs. Foul Tip: Sharp and Direct, Catcher Control & Dead-Ball Triggers](articles/batting-rules/foul-ball-vs-foul-tip-rules.md)** (`foul-ball-vs-foul-tip-rules`)
-- [ ] **[The Designated Hitter, P/DH & Extra Hitter Across NCAA, NFHS & OBR](articles/batting-rules/designated-hitter-and-pdh-rules.md)** (`designated-hitter-and-pdh-rules`) `⚠️ 2027/28 Priority`
+- [x] **[The Designated Hitter, P/DH & Extra Hitter Across NCAA, NFHS & OBR](articles/batting-rules/designated-hitter-and-pdh-rules.md)** (`designated-hitter-and-pdh-rules`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Expand to include modern NCAA P/DH rule alongside NFHS DH/P-DH and MLB universal DH.
 - [ ] **[The Infield Fly Rule: Ordinary Effort, Caught vs. Dropped Tag-Ups & Mechanics](articles/batting-rules/infield-fly-complete-guide.md)** (`infield-fly-complete-guide`)
 - [ ] **[The Strike Zone & Pitch Calling: Consistency, Check Swings & Timing](articles/batting-rules/strike-zone-and-calling-pitches.md)** (`strike-zone-and-calling-pitches`)
@@ -55,7 +55,7 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 ## <a id="pitching-rules"></a>3. Pitching Rules (6)
 
 - [ ] **[Balks & Illegal Pitches: Modern Enforcement Across NCAA, NFHS & OBR](articles/pitching-rules/balks-and-illegal-pitches-guide.md)** (`balks-and-illegal-pitches-guide`)
-- [ ] **[Field Dimensions, Pitcher's Mound Specs & 2027 First Base Standards](articles/pitching-rules/field-dimensions-mound-and-2027-bases.md)** (`field-dimensions-mound-and-2027-bases`) `⚠️ 2027/28 Priority`
+- [x] **[Field Dimensions, Pitcher's Mound Specs & 2027 First Base Standards](articles/pitching-rules/field-dimensions-mound-and-2027-bases.md)** (`field-dimensions-mound-and-2027-bases`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027/28 NCAA & NFHS mandatory double first base / 18-inch base options (NCAA Rule 1-7, NFHS Rule 1-2-9).
 - [ ] **[Illegal Pitches with Bases Empty: Quick Pitches, Foreign Substances & Penalties](articles/pitching-rules/illegal-pitches-bases-empty.md)** (`illegal-pitches-bases-empty`)
 - [ ] **[Pitching Rules Overview: Legal Deliveries, Pickoffs & Pitch-Clock Tempo](articles/pitching-rules/pitching-regulations-overview.md)** (`pitching-regulations-overview`)
@@ -73,20 +73,23 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 
 - [ ] **[Batter's Interference: Backswing Contact, Throw-Downs & Squeeze Plays](articles/interference-rules/batter-interference-at-home-plate.md)** (`batter-interference-at-home-plate`)
 - [ ] **[Catcher's Interference & Obstruction: Delayed Dead Ball & Offensive Options](articles/interference-rules/catcher-interference-and-obstruction.md)** (`catcher-interference-and-obstruction`)
-- [ ] **[Obstruction Master Guide: Type 1, Type 2, NCAA Pathways & NFHS Delayed Dead Ball](articles/interference-rules/obstruction-type-1-type-2-and-nfhs.md)** (`obstruction-type-1-type-2-and-nfhs`) `⚠️ 2027/28 Priority`
+- [x] **[Obstruction Master Guide: Type 1, Type 2, NCAA Pathways & NFHS Delayed Dead Ball](articles/interference-rules/obstruction-type-1-type-2-and-nfhs.md)** (`obstruction-type-1-type-2-and-nfhs`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027/28 NCAA obstruction pathway wording + NFHS delayed dead-ball minimum one-base award vs. OBR Type 1/Type 2 distinctions.
 - [ ] **[Offensive & Runner Interference: Hindered Fielders, Intentional Drops & Double Plays](articles/interference-rules/offensive-and-runner-interference.md)** (`offensive-and-runner-interference`)
 - [ ] **[Spectator & Non-Game Personnel Interference: Reach-Overs & Equitable Awards](articles/interference-rules/spectator-and-nongame-personnel-interference.md)** (`spectator-and-nongame-personnel-interference`)
 - [ ] **[The Five Types of Interference: Quick Identification & Penalty Matrix](articles/interference-rules/five-types-of-interference-overview.md)** (`five-types-of-interference-overview`)
 - [ ] **[Umpire Interference: Batted Balls, Catcher Throws & Positioning Fixes](articles/interference-rules/umpire-interference-rules-and-prevention.md)** (`umpire-interference-rules-and-prevention`)
 
-## <a id="game-administration"></a>6. Game Administration & Rules Basics (7)
+## <a id="game-administration"></a>6. Game Administration & Rules Basics (8)
+
+- [x] **[Smart Timing Devices & Pitch Clock Rules Across NCAA, NFHS & OBR](articles/game-administration/smart-timing-devices-and-pitch-clock-rules.md)** (`smart-timing-devices-and-pitch-clock-rules`) `⚠️ 2027/28 Priority`
+  - *2027/28 Focus:* Includes 2027/28 NCAA Appendix F 20s/30s/120s/150s clocks, NFHS 6-2-2c, OBR timer, and crew-operated stadium reset timers.
 
 - [ ] **[CCA Crew Pregame Checklist: Rotations, Signals & Coverage Agreements](articles/game-administration/crew-pregame-checklist-cca.md)** (`crew-pregame-checklist-cca`)
 - [ ] **[How to Read the Rulebook: Definitions, Exceptions & Intent](articles/game-administration/reading-and-applying-baseball-rules.md)** (`reading-and-applying-baseball-rules`)
-- [ ] **[Lineup Management: Substitutions, NFHS Re-Entry & Courtesy Runners](articles/game-administration/substitutions-reentry-and-courtesy-runners.md)** (`substitutions-reentry-and-courtesy-runners`) `⚠️ 2027/28 Priority`
+- [x] **[Lineup Management: Substitutions, NFHS Re-Entry & Courtesy Runners](articles/game-administration/substitutions-reentry-and-courtesy-runners.md)** (`substitutions-reentry-and-courtesy-runners`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Include NFHS re-entry & courtesy runner rules alongside NCAA and OBR substitution rules.
-- [ ] **[Modern Game Management: Charged Conferences, Player Meetings & Pace of Play](articles/game-administration/modern-game-management-and-conferences.md)** (`modern-game-management-and-conferences`) `⚠️ 2027/28 Priority`
+- [x] **[Modern Game Management: Charged Conferences, Player Meetings & Pace of Play](articles/game-administration/modern-game-management-and-conferences.md)** (`modern-game-management-and-conferences`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027 NFHS Rule 2-10-3 / 3-4-6 (1 player-to-player defensive meeting per inning), NFHS Rule 1-6-2/3 & NCAA D1 one-way electronic pitch comms, NCAA 6 offensive conferences.
 - [ ] **[Navigating the Three Codes: How NCAA, NFHS & OBR Fit Together](articles/game-administration/comparing-ncaa-nfhs-and-obr-codes.md)** (`comparing-ncaa-nfhs-and-obr-codes`)
 - [ ] **[Running an Effective Umpire Crew Pregame Meeting (2, 3 & 4-Umpire Systems)](articles/game-administration/pregame-crew-conference-guide.md)** (`pregame-crew-conference-guide`)
@@ -95,37 +98,37 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 ## <a id="umpire-mechanics"></a>7. Umpire Mechanics & Systems (9)
 
 - [ ] **[Covering Rundowns: Angle, Distance, Obstruction & Crew Communication](articles/umpire-mechanics/rundown-mechanics-and-communication.md)** (`rundown-mechanics-and-communication`)
-- [ ] **[Going Out on Trouble Balls: 2027/28 CCA Outfield Coverage & Secondary Reads](articles/umpire-mechanics/outfield-coverage-and-going-out-cca.md)** (`outfield-coverage-and-going-out-cca`) `⚠️ 2027/28 Priority`
+- [x] **[Going Out on Trouble Balls: 2027/28 CCA Outfield Coverage & Secondary Reads](articles/umpire-mechanics/outfield-coverage-and-going-out-cca.md)** (`outfield-coverage-and-going-out-cca`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027/28 CCA Section 1.4–1.8 & Section 2.2–2.3 outfield coverage & secondary base responsibilities.
 - [ ] **[Modern CCA Umpire Mechanics: Angle Over Distance, Pause-Read-React & Teamwork](articles/umpire-mechanics/cca-umpire-mechanics-overview.md)** (`cca-umpire-mechanics-overview`)
-- [ ] **[Official Umpire Signals & Pre-Pitch Crew Communication (Including Rotation-Off)](articles/umpire-mechanics/official-umpire-signals-and-crew-comms.md)** (`official-umpire-signals-and-crew-comms`) `⚠️ 2027/28 Priority`
+- [x] **[Official Umpire Signals & Pre-Pitch Crew Communication (Including Rotation-Off)](articles/umpire-mechanics/official-umpire-signals-and-crew-comms.md)** (`official-umpire-signals-and-crew-comms`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Add 2027/28 CCA rotation-off pre-pitch signal communication guidance.
 - [ ] **[Plate Mechanics: Finding the Slot, Head Height, Tracking & Timing](articles/umpire-mechanics/plate-mechanics-stance-slot-and-tracking.md)** (`plate-mechanics-stance-slot-and-tracking`)
 - [ ] **[The Base Umpire Working Area: Inside Pivots, Rim Mechanics & Angle Reads](articles/umpire-mechanics/base-umpire-working-area-and-pivots.md)** (`base-umpire-working-area-and-pivots`)
-- [ ] **[Two-Umpire Crew Responsibilities: Plate vs. Base Coverage Under 2027/28 CCA](articles/umpire-mechanics/two-umpire-responsibilities-and-coverage.md)** (`two-umpire-responsibilities-and-coverage`) `⚠️ 2027/28 Priority`
+- [x] **[Two-Umpire Crew Responsibilities: Plate vs. Base Coverage Under 2027/28 CCA](articles/umpire-mechanics/two-umpire-responsibilities-and-coverage.md)** (`two-umpire-responsibilities-and-coverage`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027/28 CCA Section 1.1 & 1.2 updates for PU staying home with R1/R3 and rotation-off communication.
-- [ ] **[Two-Umpire System Rotations: 2027/28 CCA R1/R3 Stay-Home & Rotation-Off Mechanics](articles/umpire-mechanics/two-umpire-rotations-2027-cca.md)** (`two-umpire-rotations-2027-cca`) `⚠️ 2027/28 Priority`
+- [x] **[Two-Umpire System Rotations: 2027/28 CCA R1/R3 Stay-Home & Rotation-Off Mechanics](articles/umpire-mechanics/two-umpire-rotations-2027-cca.md)** (`two-umpire-rotations-2027-cca`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027/28 CCA Section 1.1 & 1.2: R1/R3 PU no longer rotates to 3rd on clean outfield hits (stays home); R1-only 2-outs optional rotation-off.
-- [ ] **[Two-Umpire System: A, B & C Starting Positions & Pre-Pitch Setup](articles/umpire-mechanics/two-umpire-starting-positions-cca.md)** (`two-umpire-starting-positions-cca`) `⚠️ 2027/28 Priority`
+- [x] **[Two-Umpire System: A, B & C Starting Positions & Pre-Pitch Setup](articles/umpire-mechanics/two-umpire-starting-positions-cca.md)** (`two-umpire-starting-positions-cca`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Verify against 2027/28 CCA Two-Umpire starting positions and pre-pitch rotation-off signals.
 
 ## <a id="rule-differences"></a>8. Rule Differences (OBR / NFHS / NCAA) (8)
 
 - [ ] **[Master Comparison Chart: Key Rule Differences Across NCAA, NFHS & OBR](articles/rule-differences/master-chart-ncaa-nfhs-obr-differences.md)** (`master-chart-ncaa-nfhs-obr-differences`)
-- [ ] **[NCAA vs. NFHS vs. OBR: 2027 Bats, Pine Tar, Eye Shade & Equipment Rules](articles/rule-differences/code-differences-bats-helmets-and-eye-shade.md)** (`code-differences-bats-helmets-and-eye-shade`) `⚠️ 2027/28 Priority`
+- [x] **[NCAA vs. NFHS vs. OBR: 2027 Bats, Pine Tar, Eye Shade & Equipment Rules](articles/rule-differences/code-differences-bats-helmets-and-eye-shade.md)** (`code-differences-bats-helmets-and-eye-shade`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027 NFHS Rule 1-5-12 eye shade, Rule 1-3-2c1 18-inch pine tar on non-wood bats, Rule 1-3-2d USA Baseball BBCOR & 2028 -4/-5/-6 transition, Rule 1-6-2/3 electronic comms; NCAA bat sensors.
 - [ ] **[NCAA vs. NFHS vs. OBR: Balks, Fake-to-Third & Mound Visit Differences](articles/rule-differences/code-differences-pitching-and-balks.md)** (`code-differences-pitching-and-balks`)
 - [ ] **[NCAA vs. NFHS vs. OBR: Batting, Strike Zone & Designated Hitter Differences](articles/rule-differences/code-differences-batting-and-dh.md)** (`code-differences-batting-and-dh`)
-- [ ] **[NCAA vs. NFHS vs. OBR: Coach's Box, Electronic Comms & Dugout Conduct](articles/rule-differences/code-differences-coaches-and-dugout-tech.md)** (`code-differences-coaches-and-dugout-tech`) `⚠️ 2027/28 Priority`
+- [x] **[NCAA vs. NFHS vs. OBR: Coach's Box, Electronic Comms & Dugout Conduct](articles/rule-differences/code-differences-coaches-and-dugout-tech.md)** (`code-differences-coaches-and-dugout-tech`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027 NFHS Rule 3-3-1h handheld electronic scoring devices in coach's box; NCAA D1 coach's box boundaries & dugout tablets.
 - [ ] **[NCAA vs. NFHS vs. OBR: Fielding, Detached Equipment & Appeal Differences](articles/rule-differences/code-differences-fielding-and-appeals.md)** (`code-differences-fielding-and-appeals`)
-- [ ] **[NCAA vs. NFHS vs. OBR: Game Administration, Tiebreakers & Forfeits](articles/rule-differences/code-differences-game-administration.md)** (`code-differences-game-administration`) `⚠️ 2027/28 Priority`
+- [x] **[NCAA vs. NFHS vs. OBR: Game Administration, Tiebreakers & Forfeits](articles/rule-differences/code-differences-game-administration.md)** (`code-differences-game-administration`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027 NFHS Rule 4-2-2 suggested tiebreaker runner placement & Rule 4-4-1c forfeit for ejected personnel delay; NCAA 30-second timing & expanded video review.
 - [ ] **[NCAA vs. NFHS vs. OBR: Obstruction, Slides & Double First Base Differences](articles/rule-differences/code-differences-baserunning-and-obstruction.md)** (`code-differences-baserunning-and-obstruction`)
 
 ## <a id="feature-articles"></a>9. Feature Articles, Myths & Training (9)
 
-- [ ] **[2027/28 Major Rule & Mechanics Changes: NCAA, NFHS & CCA Complete Breakdown](articles/feature-articles/2027-28-major-rule-changes-ncaa-nfhs-cca.md)** (`2027-28-major-rule-changes-ncaa-nfhs-cca`) `⚠️ 2027/28 Priority`
+- [x] **[2027/28 Major Rule & Mechanics Changes: NCAA, NFHS & CCA Complete Breakdown](articles/feature-articles/2027-28-major-rule-changes-ncaa-nfhs-cca.md)** (`2027-28-major-rule-changes-ncaa-nfhs-cca`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Reboot/supersede with a dedicated 2027/28 NCAA, NFHS & CCA Rule Changes overview article.
 - [ ] **[Baseball Rule Myths Debunked, Part 1: Tie Goes to the Runner & Foul-Pole Myths](articles/feature-articles/baseball-rule-myths-debunked-part-1.md)** (`baseball-rule-myths-debunked-part-1`)
 - [ ] **[Baseball Rule Myths Debunked, Part 2: Hands Are Part of the Bat & Tag-Up Traps](articles/feature-articles/baseball-rule-myths-debunked-part-2.md)** (`baseball-rule-myths-debunked-part-2`)

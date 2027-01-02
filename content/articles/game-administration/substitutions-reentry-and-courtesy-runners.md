@@ -3,7 +3,7 @@ title: "Lineup Management: Substitutions, NFHS Re-Entry & Courtesy Runners"
 slug: "substitutions-reentry-and-courtesy-runners"
 category: "game-administration"
 category_label: "Game Administration & Rules Basics"
-status: "todo"
+status: "published"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true
@@ -11,45 +11,46 @@ needs_2027_update: true
 
 # Lineup Management: Substitutions, NFHS Re-Entry & Courtesy Runners
 
-> **Status:** Draft Pending (RoboUmp AI Articles)  
-> **Category:** Game Administration & Rules Basics
+Managing lineup cards rarely makes highlight reels, yet a single sloppy substitution mistake can end up on a protest sheet. The rules are simple once you separate the three codes cleanly: **NFHS** gives coaches **re-entry** and **courtesy runners**, while **NCAA** and **OBR** keep strict one-way substitutions.
 
-> [!IMPORTANT]
-> **2027/28 Rule & Mechanics Update Required:** Include NFHS re-entry & courtesy runner rules alongside NCAA and OBR substitution rules.
+## 1. Code-by-Code Substitution Matrix
 
-## Summary / Goal
-Baseball rules for legal substitutions
+| Rule Area | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| :--- | :--- | :--- | :--- |
+| **Re-Entry** | Not permitted for standard starters/subs | **Every starter (and starting DH) may re-enter ONCE** in the same batting order spot | Not permitted |
+| **Courtesy Runners (Pitcher / Catcher)** | Not used | **Permitted by state association adoption** (Rule 2-33-1, Suggested Speed-Up Rules) | Not used |
+| **Same-Slot Rule** | Substitute must take the replaced player's exact spot in the batting order | Substitute (and re-entering starter) must stay locked in the exact same batting order spot | Same exact batting order spot |
+| **Unannounced Substitute** | Treated as legally in the game once they enter the box, take the field, or occupy a base (check penalty notes) | Treated as legally in the game (and starter is removed) once action occurs; illegal sub penalties apply if re-entering improperly | Legally in the game once taking position / batter's box / base |
 
-## Planned Section Outline
-- Rules Reference
-- 1 Starting lineup & substitution basics
-- 2 Offensive & defensive substitutions
-- 3 Pitching substitutions
-- 4 Unannounced substitutions
-- 5 Illegal substitutions
-- Rules by topic
-- At your fingertips
-- Umpire extras
+## 2. NFHS Re-Entry Rules Made Simple
 
----
+High school coaches love re-entry, and it is easy to track if you draw one clean slash on your card:
 
-## Article Draft
+- Any **starter** (including the DH) may be withdrawn and **re-enter the game one time**.
+- They must return to the **exact same spot** in the batting order.
+- A **substitute** who leaves the game may **not** re-enter (unless permitted under an emergency blood/injury rule or specific state rule).
+- If a starting pitcher is removed from the mound and later re-enters **in the same inning**, check NFHS Rule 3-1-2: a player may be removed as pitcher and returned as pitcher only once per inning, provided it does not violate pitching, substitution, or charged conference limits.
 
-### 1. Overview & Plainspoken Explanation
-<!-- Write the core explanation in clear, authoritative umpire language. -->
+## 3. NFHS Courtesy Runner Rules (State Association Adoption)
 
-### 2. Rulebook Breakdown (NCAA / NFHS / OBR)
-<!-- Highlight exact rule numbers and key differences across all three codes. -->
+When your state adopts NFHS Speed-Up Rules, courtesy runners keep games moving for the pitcher and catcher:
 
-- **NCAA (2027/28):** 
-- **NFHS (2027):** 
-- **MLB / OBR:** 
+1. **Who can run?** A player who has **not participated** in the game in any other role (check your state's exact wording).
+2. **Same runner rule:** The same courtesy runner may **not** run for both the pitcher and the catcher in the same game.
+3. **Timing:** A courtesy runner enters only for the pitcher or catcher of record **after** they reach base safely (including at the conclusion of the half-inning only where defined; track who was on defense in the prior half-inning).
+4. **Always record courtesy runner participation** directly on your lineup card (**NFHS Rule 10-2-3j**).
 
-### 3. Umpire Mechanics & Game Management (CCA 2027/28)
-<!-- Note positioning, signals, responsibilities, and crew communication if applicable. -->
+## 4. Clean Lineup Card Habits for Every Level
 
-### 4. Common Situations & Case Plays
-<!-- Add 2–3 real-world play scenarios and rulings. -->
+- **Write every change in the same format:** Inning, new uniform number, position, and check whether it is a re-entry (`RE`) or courtesy runner (`CR`).
+- **Announce every substitution** to the opposing coach and official scorer before calling "Play."
+- **Never stop play solely to chase an unannounced legal substitute:** Handle the notification calmly at the next natural pause.
 
-### 5. Ask RoboUmp AI
-- Try asking RoboUmp: *"Explain Substitutions under NCAA vs. NFHS rules."*
+## Key Takeaways for Your Next Game
+
+1. In **NFHS**, track every starter's single re-entry and log every courtesy runner on your card (**Rule 10-2-3j**).
+2. Never allow a courtesy runner to run for both the pitcher and the catcher in the same game.
+3. Keep every substitute locked in the **same batting order spot**.
+4. Confirm defensive changes clearly with the plate umpire before restarting play.
+
+Need to untangle a messy substitution? Ask the [RoboUmp AI Assistant](index.html) anytime.

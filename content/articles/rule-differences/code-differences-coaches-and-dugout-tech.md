@@ -3,7 +3,7 @@ title: "NCAA vs. NFHS vs. OBR: Coach's Box, Electronic Comms & Dugout Conduct"
 slug: "code-differences-coaches-and-dugout-tech"
 category: "rule-differences"
 category_label: "Rule Differences (OBR / NFHS / NCAA)"
-status: "todo"
+status: "published"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true
@@ -11,40 +11,46 @@ needs_2027_update: true
 
 # NCAA vs. NFHS vs. OBR: Coach's Box, Electronic Comms & Dugout Conduct
 
-> **Status:** Draft Pending (RoboUmp AI Articles)  
-> **Category:** Rule Differences (OBR / NFHS / NCAA)
+Technology used to stay strictly in the clubhouse. Today, one-way pitch-calling devices, dugout tablets, handheld scoring apps, and wristband cards are part of everyday baseball. Both **NCAA (2027/28)** and **NFHS (2027)** just rolled out major updates on who can wear electronic gear and what coaches may carry into the coach's box.
 
-> [!IMPORTANT]
-> **2027/28 Rule & Mechanics Update Required:** 2027 NFHS Rule 3-3-1h handheld electronic scoring devices in coach's box; NCAA D1 coach's box boundaries & dugout tablets.
+## 1. Electronic Devices & Communication Across All Three Codes
 
-## Summary / Goal
-Write a clear, modern, plainspoken umpiring guide covering **OBR / FED Rules Differences**, updated for 2027/28 NCAA, 2027 NFHS, OBR, and 2027/28 CCA mechanics.
+| Area | NCAA (2027/28) | NFHS (2027) | MLB / OBR |
+| :--- | :--- | :--- | :--- |
+| **One-Way Pitch Calling** | **DI (Rule 5-16-b):** Allowed for **defensive purposes only** (offense prohibited) | **Rule 1-6-2:** Allowed from dugout to **pitcher AND/OR catcher** while on defense; **coach must stay inside dugout/bench area** | PitchCom permitted per MLB protocol |
+| **Wearable Audio / Video** | Strictly restricted per NCAA rules | **Rule 1-6-3:** No player may wear audio (mic) or video (camera) devices; **medical devices are exempt** | Restricted by MLB ops |
+| **Non-Electronic Wristbands** | Permitted | **Rule 1-6-1:** Allowed (pitcher must wear on **non-throwing arm**, single solid color other than white/gray) | Permitted |
+| **Dugout Tablets / Data** | **DI (Rule 5-16-c):** Standard dugout tablets permitted for scouting, preloaded video, and current-game video delayed **at least a half-inning**; pitch-location data restricted | Check state association policy (Rule 1-6-3 Note 2) | MLB-approved iPads in dugout |
+| **Coach's Box Items** | Standard non-electronic / approved tools | **Rule 3-3-1h (2027):** Stopwatch, hard-copy rules book, scorebook, and **handheld electronic scoring devices** permitted to record score | Standard base-coach tools |
 
-## Planned Section Outline
-- Coaching Rules
-- Rules by topic
-- At your fingertips
-- Umpire extras
+## 2. Base Coach Box Boundaries (NCAA DI 2027/28)
 
----
+Under **NCAA 2027/28 Rule 3-3 and Rule 1-3-c (Division I)**, once the pitcher engages the pitcher's plate, a base coach may **not**:
 
-## Article Draft
+- Stand closer to the foul line than the **inside edge** of the coach's box.
+- Stand closer to home plate than the **front edge** of the box.
+- Stand further down the line than the **back edge** of the box.
 
-### 1. Overview & Plainspoken Explanation
-<!-- Write the core explanation in clear, authoritative umpire language. -->
+Keep enforcement preventive early in the game. A quick, polite reminder between batters ("Coach, stay inside the box once he toes the rubber") fixes most drift without creating unnecessary friction.
 
-### 2. Rulebook Breakdown (NCAA / NFHS / OBR)
-<!-- Highlight exact rule numbers and key differences across all three codes. -->
+## 3. NFHS Penalties for Electronic Communication Violations (Rule 1-6-2)
 
-- **NCAA (2027/28):** 
-- **NFHS (2027):** 
-- **MLB / OBR:** 
+If a defensive coach steps **outside the dugout/bench area** while using a one-way electronic communication device to call pitches:
 
-### 3. Umpire Mechanics & Game Management (CCA 2027/28)
-<!-- Note positioning, signals, responsibilities, and crew communication if applicable. -->
+1. **First offense:** Team warning issued to the coach of the offending team.
+2. **Subsequent violation:** Ejection of both the offending personnel **and** the head coach.
 
-### 4. Common Situations & Case Plays
-<!-- Add 2–3 real-world play scenarios and rulings. -->
+Always remember **Note 1 to NFHS Rule 1-6-3**: medical appliances and medical devices (such as insulin pumps or hearing aids) are **not** considered prohibited wearable technology.
 
-### 5. Ask RoboUmp AI
-- Try asking RoboUmp: *"Explain OBR / FED Rules Differences under NCAA vs. NFHS rules."*
+## 4. Fight & Leaving-Position Penalties (NCAA 2027/28 Rule 5-15-c-3)
+
+When benches clear or an altercation sparks, know the updated **NCAA 2027/28 Rule 5-15-c-3** penalty structure: players and team personnel who leave their position at the time of a potential altercation or fight **and do not participate** no longer receive an automatic immediate ejection, though they remain subject to a **one-game suspension**. In **NFHS (Rule 3-3-1p)**, leaving a position or bench area during a fight results in ejection (coaches attempting to break up the fight or restore order are exempt).
+
+## Key Takeaways for Your Next Game
+
+1. In **NFHS 2027**, one-way pitch comms work for **both pitcher and catcher**, but the coach using the device **must stay inside the dugout**.
+2. Handheld electronic scoring devices are now legal in the **NFHS coach's box (Rule 3-3-1h)**.
+3. In **NCAA DI 2027/28**, one-way comms are **defensive only**, and dugout tablets cannot show live pitch-location data or current-inning video.
+4. Always exempt legitimate **medical devices** under NFHS Rule 1-6-3 Note 1.
+
+Want to double-check a tech or coach's box rule? Ask the [RoboUmp AI Assistant](index.html) anytime.
