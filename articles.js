@@ -56,7 +56,7 @@ function renderArticles() {
   });
 
   const publishedCount = manifestData.articles.filter((a) => a.status === "published").length;
-  articleStatsBar.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${manifestData.totalArticles}</strong> UmpireBible Reboot articles &bull; <strong>${publishedCount}</strong> published, <strong>${manifestData.totalArticles - publishedCount}</strong> queued for authoring`;
+  articleStatsBar.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${manifestData.totalArticles}</strong> articles &bull; <strong>${publishedCount}</strong> published, <strong>${manifestData.totalArticles - publishedCount}</strong> queued for authoring`;
 
   if (filtered.length === 0) {
     articlesGrid.innerHTML = `<div class="ub-empty">No articles matched your filter. Try clearing the search or ask <a href="index.html">RoboUmp AI</a> directly!</div>`;
@@ -169,7 +169,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("umpirebible/articles-manifest.json");
+    const res = await fetch("content/articles-manifest.json");
     manifestData = await res.json();
     renderCategories();
     renderArticles();
@@ -180,7 +180,7 @@ async function init() {
       openArticle(initialSlug, false);
     }
   } catch (err) {
-    articleStatsBar.textContent = "Unable to load UmpireBible article catalog.";
+    articleStatsBar.textContent = "Unable to load article catalog.";
     console.error(err);
   }
 }
