@@ -85,15 +85,15 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 - [x] **[Smart Timing Devices & Pitch Clock Rules Across NCAA, NFHS & OBR](articles/game-administration/smart-timing-devices-and-pitch-clock-rules.md)** (`smart-timing-devices-and-pitch-clock-rules`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Includes 2027/28 NCAA Appendix F 20s/30s/120s/150s clocks, NFHS 6-2-2c, OBR timer, and crew-operated stadium reset timers.
 
-- [ ] **[CCA Crew Pregame Checklist: Rotations, Signals & Coverage Agreements](articles/game-administration/crew-pregame-checklist-cca.md)** (`crew-pregame-checklist-cca`)
-- [ ] **[How to Read the Rulebook: Definitions, Exceptions & Intent](articles/game-administration/reading-and-applying-baseball-rules.md)** (`reading-and-applying-baseball-rules`)
+- [ ] **[CCA Crew Pregame Checklist: Rotations, Signals & Coverage Agreements](articles/game-administration/crew-pregame-checklist-cca.md)** (`crew-pregame-checklist-cca`) `⏳ Queued (Day 3)`
+- [ ] **[How to Read the Rulebook: Definitions, Exceptions & Intent](articles/game-administration/reading-and-applying-baseball-rules.md)** (`reading-and-applying-baseball-rules`) `⏳ Queued (Day 5)`
 - [x] **[Lineup Management: Substitutions, NFHS Re-Entry & Courtesy Runners](articles/game-administration/substitutions-reentry-and-courtesy-runners.md)** (`substitutions-reentry-and-courtesy-runners`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Include NFHS re-entry & courtesy runner rules alongside NCAA and OBR substitution rules.
 - [x] **[Modern Game Management: Charged Conferences, Player Meetings & Pace of Play](articles/game-administration/modern-game-management-and-conferences.md)** (`modern-game-management-and-conferences`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* 2027 NFHS Rule 2-10-3 / 3-4-6 (1 player-to-player defensive meeting per inning), NFHS Rule 1-6-2/3 & NCAA D1 one-way electronic pitch comms, NCAA 6 offensive conferences.
-- [ ] **[Navigating the Three Codes: How NCAA, NFHS & OBR Fit Together](articles/game-administration/comparing-ncaa-nfhs-and-obr-codes.md)** (`comparing-ncaa-nfhs-and-obr-codes`)
-- [ ] **[Running an Effective Umpire Crew Pregame Meeting (2, 3 & 4-Umpire Systems)](articles/game-administration/pregame-crew-conference-guide.md)** (`pregame-crew-conference-guide`)
-- [ ] **[The Plate Meeting: Ground Rules, Lineup Verification & Setting the Tone](articles/game-administration/plate-meeting-mechanics-and-script.md)** (`plate-meeting-mechanics-and-script`)
+- [ ] **[Navigating the Three Codes: How NCAA, NFHS & OBR Fit Together](articles/game-administration/comparing-ncaa-nfhs-and-obr-codes.md)** (`comparing-ncaa-nfhs-and-obr-codes`) `⏳ Queued (Day 4)`
+- [ ] **[Running an Effective Umpire Crew Pregame Meeting (2, 3 & 4-Umpire Systems)](articles/game-administration/pregame-crew-conference-guide.md)** (`pregame-crew-conference-guide`) `⏳ Queued (Day 2)`
+- [ ] **[The Plate Meeting: Ground Rules, Lineup Verification & Setting the Tone](articles/game-administration/plate-meeting-mechanics-and-script.md)** (`plate-meeting-mechanics-and-script`) `⏳ Queued (Day 1)`
 
 ## <a id="umpire-mechanics"></a>7. Umpire Mechanics & Systems (9)
 
@@ -134,7 +134,7 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
   - *2027/28 Focus:* Reboot/supersede with a dedicated 2027/28 NCAA, NFHS & CCA Rule Changes overview article.
 - [ ] **[Baseball Rule Myths Debunked, Part 1: Tie Goes to the Runner & Foul-Pole Myths](articles/feature-articles/baseball-rule-myths-debunked-part-1.md)** (`baseball-rule-myths-debunked-part-1`)
 - [ ] **[Baseball Rule Myths Debunked, Part 2: Hands Are Part of the Bat & Tag-Up Traps](articles/feature-articles/baseball-rule-myths-debunked-part-2.md)** (`baseball-rule-myths-debunked-part-2`)
-- [ ] **[Managing Dugout Heat: De-Escalation, Warnings, Restrictions & Ejections](articles/feature-articles/handling-sportsmanship-and-umpire-abuse.md)** (`handling-sportsmanship-and-umpire-abuse`)
+- [ ] **[Managing Dugout Heat: De-Escalation, Warnings, Restrictions & Ejections](articles/feature-articles/handling-sportsmanship-and-umpire-abuse.md)** (`handling-sportsmanship-and-umpire-abuse`) `⏳ Queued (Day 6)`
 - [ ] **[New Umpire Quickstart: Gear, First-Game Mechanics & Building Confidence](articles/feature-articles/new-umpire-quickstart-guide.md)** (`new-umpire-quickstart-guide`)
 - [ ] **[Pace of Play & Clock Mechanics: Pitch Clocks, Disengagements & Tempo](articles/feature-articles/pace-of-play-and-pitch-clock-evolution.md)** (`pace-of-play-and-pitch-clock-evolution`)
 - [ ] **[The Top Baseball Rule Misconceptions Coaches & Fans Still Believe](articles/feature-articles/top-baseball-rule-misconceptions.md)** (`top-baseball-rule-misconceptions`)
@@ -152,10 +152,10 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
 - [ ] **[Case Study: Tough Batter's Interference Plays at Home Plate](articles/blog-essays/case-study-batter-interference-edge-cases.md)** (`case-study-batter-interference-edge-cases`)
 - [ ] **[Case Study: Untangling Batting Out of Order Without Losing Control](articles/blog-essays/case-study-untangling-batting-out-of-order.md)** (`case-study-untangling-batting-out-of-order`)
 - [ ] **[Case Study: Walking Coaches Through Catcher's Interference Options](articles/blog-essays/case-study-catcher-interference-play-options.md)** (`case-study-catcher-interference-play-options`)
-- [ ] **[Getting the Call Right: When and How to Get Help From Your Partner](articles/blog-essays/essay-getting-help-and-fixing-missed-calls.md)** (`essay-getting-help-and-fixing-missed-calls`)
+- [ ] **[Getting the Call Right: When and How to Get Help From Your Partner](articles/blog-essays/essay-getting-help-and-fixing-missed-calls.md)** (`essay-getting-help-and-fixing-missed-calls`) `⏳ Queued (Day 7)`
 - [ ] **[Lessons From Your First Plate Game: What Every New Official Learns Fast](articles/blog-essays/essay-lessons-from-your-first-plate-game.md)** (`essay-lessons-from-your-first-plate-game`)
 - [ ] **[Making In-Game Adjustments: Staying Sharp When the Game Speeds Up](articles/blog-essays/essay-making-in-game-adjustments.md)** (`essay-making-in-game-adjustments`)
-- [ ] **[Mud, Coaches & Ejections: Keeping Your Cool When Conditions Turn Ugly](articles/blog-essays/essay-weather-delays-and-heated-ejections.md)** (`essay-weather-delays-and-heated-ejections`)
+- [ ] **[Mud, Coaches & Ejections: Keeping Your Cool When Conditions Turn Ugly](articles/blog-essays/essay-weather-delays-and-heated-ejections.md)** (`essay-weather-delays-and-heated-ejections`) `⏳ Queued (Day 8)`
 - [ ] **[No More Neighborhood Play: Modern Double-Play Pivots & Slide Enforcement](articles/blog-essays/essay-modern-double-play-pivot-and-slide-rules.md)** (`essay-modern-double-play-pivot-and-slide-rules`)
 - [ ] **[Officiating Mentorship: Passing Down Mechanics, Composure & Pride](articles/blog-essays/essay-officiating-mentorship-and-lineage.md)** (`essay-officiating-mentorship-and-lineage`)
 - [ ] **[Preseason Clinic Prep: Drills That Actually Transfer to Live Games](articles/blog-essays/essay-clinic-drills-and-preseason-prep.md)** (`essay-clinic-drills-and-preseason-prep`)

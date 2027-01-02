@@ -3,48 +3,48 @@ title: "Managing Dugout Heat: De-Escalation, Warnings, Restrictions & Ejections"
 slug: "handling-sportsmanship-and-umpire-abuse"
 category: "feature-articles"
 category_label: "Feature Articles, Myths & Training"
-status: "todo"
+status: "queued"
 author: "RoboUmp AI"
-rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
+rulesets: ["NFHS 2027", "NCAA 2027/28", "OBR", "CCA 2027/28"]
 needs_2027_update: false
 ---
 
 # Managing Dugout Heat: De-Escalation, Warnings, Restrictions & Ejections
 
-> **Status:** Draft Pending (RoboUmp AI Articles)  
-> **Category:** Feature Articles, Myths & Training
+Anybody can signal safe and out when the score is 2 to 1 and the sun is shining. Real game management shows up in the sixth inning when a close call goes against a frustrated dugout, the volume jumps, and every eye in the ballpark turns to you.
 
-## Summary / Goal
-Modern officiating guide covering Managing Dugout Heat: De-Escalation, Warnings, Restrictions & Ejections under 2027/28 NCAA, 2027 NFHS, OBR, and 2027/28 CCA mechanics.
+Great officials do not look for ejections, and they do not run from them either. They use calm body language, smart prevention, and the exact escalation ladder written into the rulebook.
 
-## Planned Section Outline
-- Trickle-down hostility
-- So what about robot umpires?
-- Be careful what you wish for
-- Postscript: Let's unpack what we see on TV
-- Rules by topic
-- At your fingertips
-- Umpire extras
+## 1. The Escalation Ladder Across All Three Codes
 
----
+| Stage | NFHS (2027, Rule 3-3-1 & 3-3-2) | NCAA (2027/28, Rule 3-6-d/e/f) | MLB / OBR |
+| :--- | :--- | :--- | :--- |
+| **Step 1: Ignore / Acknowledge** | Minor, non-personal frustration; stay focused on the next pitch | Quick calm boundary; keep coaches out of home-plate dirt circle (**Rule 3-6-e**) | Brief acknowledgment without escalating |
+| **Step 2: Warning** | **Verbal warning** (first step for minor bench/conduct issues) | **Warning** (mandatory ejection if continuing to argue balls/strikes/half-swings/HBP, **Rule 3-6-f**) | Warning issued cleanly |
+| **Step 3: Written Warning / Restriction** | **Written warning** recorded on lineup card; **restricted to bench/dugout** for remainder of game | Not used as a separate restriction tier; proceed directly to ejection | Not used |
+| **Step 4: Ejection** | Subsequent offense after written warning, OR **immediate ejection** for major offenses (profanity, charging, malicious contact, physical action) | Immediate ejection; removed from **sight and sound** (3-game suspension penalty if returning early, **Rule 3-6-d Notes 2 & 3**) | Ejected; must leave field and dugout |
 
-## Article Draft
+## 2. Four De-Escalation Habits That Save Games
 
-### 1. Overview & Plainspoken Explanation
-<!-- Write the core explanation in clear, authoritative umpire language. -->
+1. **Lower your voice when theirs goes up:** Matching a shouting coach guarantees a screaming match. Dropping your volume forces them to listen and visually shows the whole ballpark who is in control.
+2. **Use short, respectful boundary lines:** *"Coach, that pitch is judged at the plate and we're done talking about it."* Avoid lecturing, lecturing invites debate.
+3. **Never give a coach an audience at the plate:** In **NCAA (Rule 3-6-e)**, coaches may not enter the dirt circle around home plate on a call dispute. Step out calmly to the foul line midpoint, listen briefly, answer cleanly, and step back.
+4. **Separate the person from the frustration:** Acknowledge the heat of the game without absorbing personal insults, profanity, or gestures aimed at your crew.
 
-### 2. Rulebook Breakdown (NCAA / NFHS / OBR)
-<!-- Highlight exact rule numbers and key differences across all three codes. -->
+## 3. When You Must Eject: Do It Cleanly
 
-- **NCAA (2027/28):** 
-- **NFHS (2027):** 
-- **MLB / OBR:** 
+When a line is crossed (profanity directed at an official, making it personal, arguing balls and strikes after a warning, or refusing to leave), **do not hesitate**:
 
-### 3. Umpire Mechanics & Game Management (CCA 2027/28)
-<!-- Note positioning, signals, responsibilities, and crew communication if applicable. -->
+1. **Signal cleanly and speak clearly:** One firm ejection signal toward the dugout/offender. *"Coach, you're ejected."*
+2. **Record the exact details:** Write down the inning, score, outs, uniform number or name, and exact words or action for your postgame report.
+3. **Enforce removal properly:** In **NFHS**, ejected coaches must leave the vicinity immediately with no direct or indirect contact (**Rule 3-3-2**); refusing to comply leads to a forfeit (**Rule 4-4-1c**). In **NCAA**, the ejected person must leave **sight and sound** of the contest (**Rule 3-6-d Notes 2 & 3**).
+4. **Reset emotionally before calling "Play":** Take one slow breath, brush the plate if needed, check your partner, and lock right back in on the very next pitch.
 
-### 4. Common Situations & Case Plays
-<!-- Add 2–3 real-world play scenarios and rulings. -->
+## Key Takeaways for Your Next Game
 
-### 5. Ask RoboUmp AI
-- Try asking RoboUmp: *"Explain Umpires in the Crosshairs under NCAA vs. NFHS rules."*
+1. Prevent problems early with calm, consistent, polite boundaries.
+2. Know your **NFHS** ladder cold: **verbal warning -> written warning (restricted) -> ejection**, and immediate ejection for major offenses.
+3. Remember **NCAA Rule 3-6-d** sight-and-sound rules and **Rule 5-15-c-3** leaving-position penalties on altercations.
+4. Never make an ejection personal, and always write a factual, emotion-free report afterward.
+
+Have a tough sportsmanship or ejection scenario? Ask the [RoboUmp AI Assistant](index.html) anytime.
