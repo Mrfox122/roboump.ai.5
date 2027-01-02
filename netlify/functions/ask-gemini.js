@@ -8,6 +8,7 @@ import {
   verifyCitationDeterministically
 } from "./lib/context-cache-engine.js";
 import { retrieveFeedbackMemory } from "./lib/feedback-memory.js";
+import { enforceVerbatimSection2 } from "./lib/verbatim-quoter.js";
 
 // --- Clients & Configuration ---
 const pool = new Pool({ connectionString: process.env.NETLIFY_DATABASE_URL });
@@ -159,8 +160,8 @@ export async function handler(event) {
     const requestedMode = (body.engineMode || DEFAULT_ENGINE_MODE).toLowerCase();
     console.log(`--- NEW QUERY: "${question}" (${ruleSet}) [mode=${requestedMode}] ---`);
 
-    // --- Step 1: Option A Hybrid RAG 2.0 + Live Neon Feedback Memory (run in parallel!) ---
-    const [{ candidates: retrievedCandidates, retrievalMode }, feedbackMemory] = await Promise.all([
+    // --- Step 1: Option A Hybrid RAG 2.0 + Stage-0 Glossary Accelerator + Live Neon Feedback Memory (run in parallel!) ---
+    const [{ candidates: retrievedCandidates, retrievalMode, slangHints, matchedSlang }, feedbackMemory] = await Promise.all([
       retrieveHybridCandidates({
         pool,
         embeddingModel,
@@ -176,9 +177,13 @@ export async function handler(event) {
       })
     ]);
 
+    if (matchedSlang?.length > 0) {
+      console.log(`[GlossaryAccelerator] Expanded slang terms: ${matchedSlang.map((m) => m.term).join(", ")}`);
+    }
     if (feedbackMemory.lessons.length > 0) {
       console.log(`[FeedbackMemory] Applying ${feedbackMemory.lessons.length} past human feedback lesson(s).`);
     }
+    const auxiliaryContextNotes = `${feedbackMemory.formattedNotes || ""}${slangHints || ""}`;
 
     let topCandidates = retrievedCandidates;
     if (topCandidates.length === 0 && requestedMode === "hybrid_rag") {
@@ -208,7 +213,7 @@ export async function handler(event) {
 
       if (shouldTryCAG) {
         try {
-          const cagPrompt = createCagAnchoredPrompt(question, topCandidates, feedbackMemory.formattedNotes);
+          const cagPrompt = createCagAnchoredPrompt(question, topCandidates, auxiliaryContextNotes);
           draftAnswer = await generateWithCAG({
             apiKey: geminiApiKey,
             genAI,
@@ -233,11 +238,15 @@ export async function handler(event) {
           break;
         }
         activeEngineUsed = retrievalMode;
-        const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates, feedbackMemory.formattedNotes);
+        const singleCallPrompt = createFinalPrompt(question, ruleSet, topCandidates, auxiliaryContextNotes);
         const genRes = await generateReasoningAnswer(singleCallPrompt);
         draftAnswer = genRes.text;
         console.log(`[Engine] Answered via ${activeEngineUsed} using ${genRes.modelId} (Neon SQL Hybrid RAG 2.0).`);
       }
+
+      // Deterministic Section 2 Verbatim Rulebook Quoter: replaces Part 2 with byte-for-byte
+      // verbatim official text from disk so the LLM never paraphrases or truncates with "...".
+      draftAnswer = await enforceVerbatimSection2(draftAnswer, ruleSet, topCandidates);
 
       const ruleTextForSupervisor = draftAnswer.includes("**Official Rulebook Text:**")
         ? draftAnswer.split("**Official Rulebook Text:**")[1].trim()
@@ -334,7 +343,7 @@ function createFinalPrompt(question, ruleSet, candidates, feedbackNotes = "") {
         ${feedbackNotes}
         **INTERNAL REASONING PROCESS (DO NOT SHOW THIS TO THE USER):**
         1.  **Situational Analysis:** Analyze the user's question (outs, runners, crew size, division, and play type): "${question}"
-        2.  **Adjudication:** Review the following candidate rules and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.
+        2.  **Adjudication:** Review the following candidate rules and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). If a Glossary Slang Decoder note is provided above, use it strictly to understand informal baseball slang in the user's question—never cite the Glossary as an official rule, and always cite the actual numbered rule rather than an overview "Rules Changes" summary list.
             CANDIDATE RULES:
             ${candidates.map((r, i) => `[CANDIDATE ${i + 1}]:\n${r.content}`).join("\n\n")}
         3.  **Answer Formulation:** Using ONLY the official rule(s) and/or CCA mechanics section(s) you selected from the CANDIDATE RULES above (which reflect the latest 2027/28 rules—never override them with older pre-2027 memory and never invent rule text not present in the candidates), formulate a final answer.
@@ -348,7 +357,7 @@ function createFinalPrompt(question, ruleSet, candidates, feedbackNotes = "") {
         Provide a clear, conversational, and authoritative answer. Use **bold text** for key terms. Clearly state the ruling, any base awards or penalties, and umpire mechanics/responsibilities when applicable.
         
         **Part 2: The Rulebook Quotation**
-        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the official rule (and any directly applicable exception or CCA mechanics section) you selected. Always use proper citation for which rule you quoted.
+        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the official rule (and any directly applicable exception or CCA mechanics section) you selected without paraphrasing or inserting "..." ellipses. Always use proper citation for which rule you quoted. At the very end of your response on a new line, output the exact rule/article/section ID(s) you cited inside double brackets in this format: [[CITED_RULES: Rule X-Y]] (separate up to 3 IDs with " | ", e.g., [[CITED_RULES: Rule 2-19 | Rule 8-4-1j]] or [[CITED_RULES: Rule 8-2-f | CCA 1.3]]).
     `;
 }
 
@@ -367,7 +376,7 @@ function createCagAnchoredPrompt(question, candidates, feedbackNotes = "") {
         ${feedbackNotes}
         **INTERNAL REASONING PROCESS (DO NOT SHOW THIS TO THE USER):**
         1.  **Situational Analysis:** Analyze the user's question (outs, runners, crew size, division, and play type): "${question}"
-        2.  **Adjudication:** Review the complete cached official reference corpus (starting with the pinpointed anchors above) and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). Use any Glossary entries strictly to interpret informal baseball slang—never cite the Glossary as an official rule.
+        2.  **Adjudication:** Review the complete cached official reference corpus (starting with the pinpointed anchors above) and select the primary governing rule (and, only when the play directly involves an exception, Approved Ruling, definition, or 2027/28 CCA mechanics section, include that supporting rule/section as well). If a Glossary Slang Decoder note is provided above, use it strictly to understand informal baseball slang in the user's question—never cite the Glossary as an official rule, and always cite the actual numbered rule rather than an overview "Rules Changes" summary list.
         3.  **Answer Formulation:** Using ONLY the official rule(s) and/or CCA mechanics section(s) you selected from the cached corpus, formulate a final answer.
 
         ---
@@ -379,6 +388,6 @@ function createCagAnchoredPrompt(question, candidates, feedbackNotes = "") {
         Provide a clear, conversational, and authoritative answer. Use **bold text** for key terms. Clearly state the ruling, any base awards or penalties, and umpire mechanics/responsibilities when applicable.
 
         **Part 2: The Rulebook Quotation**
-        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the official rule (and any directly applicable exception or CCA mechanics section) you selected. Always use proper citation for which rule you quoted.
+        Provide a section titled "**Official Rulebook Text:**". Quote word-for-word the official rule (and any directly applicable exception or CCA mechanics section) you selected without paraphrasing or inserting "..." ellipses. Always use proper citation for which rule you quoted. At the very end of your response on a new line, output the exact rule/article/section ID(s) you cited inside double brackets in this format: [[CITED_RULES: Rule X-Y]] (separate up to 3 IDs with " | ", e.g., [[CITED_RULES: Rule 2-19 | Rule 8-4-1j]] or [[CITED_RULES: Rule 8-2-f | CCA 1.3]]).
     `;
 }

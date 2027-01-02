@@ -91,7 +91,7 @@ async function getOrCreateRulesetCache({ apiKey, ruleSet, systemPersona }) {
               role: "user",
               parts: [
                 {
-                  text: `OFFICIAL COMPLETE REFERENCE CORPUS (${ruleSet} Official Rulebook + 2027/28 CCA Umpires Manual + Baseball Glossary):\n\n${corpus.fullFormattedCorpus}`
+                  text: `OFFICIAL COMPLETE REFERENCE CORPUS (${ruleSet} Official Rulebook + 2027/28 CCA Umpires Manual):\n\n${corpus.fullFormattedCorpus}`
                 }
               ]
             },
@@ -99,7 +99,7 @@ async function getOrCreateRulesetCache({ apiKey, ruleSet, systemPersona }) {
               role: "model",
               parts: [
                 {
-                  text: `Understood. I have loaded the complete ${ruleSet} Rulebook, 2027/28 CCA Umpires Manual, and Baseball Glossary into memory and will adjudicate every question strictly from these official documents with verbatim citations.`
+                  text: `Understood. I have loaded the complete ${ruleSet} Rulebook and 2027/28 CCA Umpires Manual into memory and will adjudicate every question strictly from these official documents with verbatim citations.`
                 }
               ]
             }

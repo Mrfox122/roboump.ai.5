@@ -13,8 +13,9 @@ pinecone.io
 /supervisor_training/venv
 /training_lab/venv
 
-# Ignore large trained model files & NSSM service logs
+# Ignore large trained model files, local scratch PDFs, & NSSM service logs
 *.pth
 *.pt
 *.tmp
 /training_lab/logs
+/scratch/

@@ -1,596 +1,406 @@
 ---
 1-2-3 inning
-An inning in which a pitcher faces only three batters and none safely reaches a base. "Three up, three down."
+An inning in which a pitcher faces only three batters and none safely reaches a base ("three up, three down").
 ---
 1-2-3 double play
-A double play in which the pitcher (1) fields a batted ball and throws home to the catcher (2), who retires a runner advancing from third. The catcher then throws to the first baseman (3) to force out the batter. These almost always happen with the bases loaded.
+A double play in which the pitcher (1) fields a batted ball and throws home to the catcher (2) to retire a runner advancing from third, and the catcher throws to the first baseman (3) to retire the batter-runner.
 ---
-20–80 scale
-MLB scouts use a 20-80 scale to grade players: 50 is average (MLB level), with 20 being very low and 80 elite. Applies to overall ability & specific skills like hitting or pitching speed.
+3-1 move (spaghetti move)
+AKA 31 move or spaghetti move: a pickoff move where the pitcher steps or feints toward third base and then turns or throws to first base. Consult the active ruleset's balk and pitching regulations regarding feinting to third base and throwing to first base.
 ---
-31 move - AKA: 3-1 move or speghetti move, this is a pickoff move where the pitcher steps directly to third base, feints and then throws to first base. It is illegal in all rulebooks where you must throw to third base when stepping directly to third.
----
-45-foot line
-The 45-foot line in baseball marks the area a batter-runner must stay in to avoid being called out for interfering when running to first base.
----
-5-tool player
-A position player (non-pitcher) who excels at: hitting for average, hitting for power, base running, throwing, and fielding.
----
-A-Ball or Class A
-As of the 2022 season, "Class A" is the lowest grouping of modern affiliated minor league baseball, with sub-categories of "High-A" and "Single-A".
----
-AA
-"Double-A" (AA) is the second-highest level of minor league baseball (below AAA).
----
-AAA
-"Triple-A" is the highest level of minor league baseball.
----
-AAAA player
-"Four-A player" is a term for a minor-league player who is consistently successful in the high minor leagues (AAA), but cannot translate that into success at the major-league level.
+45-foot running lane
+The three-foot running lane along the last half of the distance between home plate and first base used to judge batter-runner interference with a fielder taking a throw at first base. Specific foot-placement rules vary by ruleset (NCAA, NFHS, OBR).
 ---
 aboard
-When a runner is on base. When there are runners safely on base, there are "runners aboard".
----
-ace
-The best starting pitcher on the team, who is usually first on a pitching rotation.
+When one or more baserunners are safely on base ("runners aboard").
 ---
 ahead in the count
-A term that signifies whether the batter or pitcher possesses the advantage in an at-bat. If a pitcher has thrown more strikes than balls to a batter, the pitcher is ahead in the count; conversely, if the pitcher has thrown more balls than strikes, the batter is ahead.
+When the pitcher has more strikes than balls on the batter (pitcher ahead), or the batter has more balls than strikes (batter ahead).
 ---
 alley
-Also "gap" or "power alley", the space between the leftfielder and the centerfielder, or the rightfielder and centerfielder.
+Also called the "gap": the outfield area between the left fielder and center fielder, or between the center fielder and right fielder.
 ---
 appeal play
-A play in which the defense has an opportunity to gain a favorable ruling from an umpire by addressing a mistake by the offense or seeking the input of another umpire.
+A play in which the defense calls an offensive baserunning or batting infraction to the umpire's attention before the next pitch/play (live-ball or dead-ball rules vary by ruleset), or asks the plate umpire to check a half-swing with a base umpire.
 ---
 around the horn
-The infielders' practice of throwing the ball to each other after recording an out, provided there are no runners on base.
+Infielders throwing the ball around the bases after recording an out with no runners on base.
 ---
 assist
-The official scorer awards an assist to every defensive player who fields or touches the ball prior to a putout, even if the contact was unintentional.
+Official scoring credit awarded to a defensive player who fields or deflects a ball prior to a putout.
 ---
 at bat
-A completed plate appearance by a batter which results in a base hit or a non-sacrifice out.
----
-B
+A plate appearance charged as an official time at bat (excluding walks, hit-by-pitch, sacrifices, or catcher's interference/obstruction).
 ---
 backdoor breaking ball
-A breaking pitch, usually a slider, curveball, or cut fastball that, due to its lateral motion, passes through a small part of the strike zone on the outside edge of the plate after seeming as if it would miss the plate entirely.
+A breaking pitch (slider, curveball, or cutter) that starts outside and curves laterally back through the outside edge of the strike zone.
 ---
 backstop
-The fence behind home plate, designed to protect spectators from wild pitches or foul balls.
+The fence, wall, or net behind home plate separating live-ball territory from dead-ball spectator territory.
 ---
 bad hop
-A ball that bounces in front of an infielder in an unexpected way, often as a result of imperfections in the playing surface or the spin on the ball.
+A ground ball that bounces erratically in front of a fielder due to spin or surface irregularity.
 ---
 bag
-A base. Also, a two-bagger is a double; a three-bagger is a triple; a four-bagger is a home run.
+Informal term for a base (first, second, or third base). A two-bagger is a double, three-bagger is a triple, and four-bagger is a home run.
 ---
 balk
-An illegal action by the pitcher when there is a runner (or runners) on base. The penalty is that each runner is awarded one base.
+An illegal act by the pitcher when one or more runners are on base. Whether the ball is immediately dead (NFHS) or delayed dead on certain plays (NCAA/OBR) is governed by the active official rulebook.
 ---
 Baltimore chop
-A ball hit forcefully into the ground near home plate, producing a bounce high above the head of a fielder.
+A batted ball driven forcefully into the ground near home plate so that it bounces high over an infielder's head.
 ---
-bandbox
-A ballpark with small dimensions that encourages offense, especially home runs.
----
-bang bang play
-A play in which the runner is barely thrown out, a very close call, typically at first base.
+bang-bang play
+A very close play at a base where the ball and runner arrive almost simultaneously.
 ---
 base hit
-A statistic credited to a batter when such batter reaches base safely on a fair ball that is not the result of an error or fielder's choice.
+Official scoring credit when a batter reaches base safely on a fair ball without the aid of a fielding error or fielder's choice.
 ---
 bases loaded
-Runners on first, second, and third bases. Also known as "bases full", "bases packed", "bases jammed", or "bases juiced".
+Runners occupying first, second, and third base simultaneously ("bases full" or "bases juiced").
 ---
 baserunner
-A player on the offensive team who has safely reached base.
+An offensive player who has legally become a runner and has not yet scored or been put out.
 ---
 basket catch
-Catching a fly ball with the glove situated about the waistline, as opposed to the hands being situated above the shoulders.
+Catching a fly ball with the glove palm-up near waist level.
 ---
 bat flip
-A celebration in which a batter who just hit a home run flips/tosses the bat in a dramatic way.
----
-batter's eye
-A solid-colored, usually dark area beyond the center field wall that is the visual backdrop for the batter looking out at the pitcher.
+Tossing or flipping the bat after hitting a ball; umpires judge under the active ruleset whether a bat was thrown carelessly or unsportsmanlike conduct/taunting occurred.
 ---
 battery
-The pitcher and catcher considered as a single unit.
+The pitcher and catcher together as a defensive unit.
 ---
 beanball
-A pitch intentionally thrown to hit the batter if he does not move out of the way, especially when directed at the head.
+A pitch intentionally thrown at a batter, particularly near the head; governed by each ruleset's intentional-pitch, warning, and ejection rules.
 ---
 benches clear
-When a large number of players from both teams leave their respective dugouts to confront each other on the field, usually after a player has been hit by a pitch or a similar provocation.
----
-bleachers
-Uncovered seats that are typically tiered benches or other inexpensive seats located in the outfield.
+Bench personnel or fielders leaving the dugout or defensive positions during an altercation or physical confrontation; strictly penalized by ejection and game suspensions under NCAA, NFHS, and OBR rules.
 ---
 blooper
-A weakly hit fly ball that drops in for a single between an infielder and an outfielder. Also known as a "bloop single", a dying quail, or a duck snort.
----
-blow a save
-When a relief pitcher enters a game in a save situation but allows the tying run to score.
+A softly hit fly ball dropping between an infielder and an outfielder (also called a "bloop single", "Texas Leaguer", "dying quail", or "duck snort").
 ---
 booted
-Made an error, kicked it – typically referring to a misplay on a ground ball.
+Slang for a fielder misplaying or kicking a ground ball (an error).
 ---
 breaking ball
-Any pitch that markedly deviates from a "straight" or expected path due to a spin used by the pitcher. Examples are the curveball, the slider and the screwball.
+A pitch (such as a curveball, slider, or slurve) that deviates sharply from a straight path due to spin.
 ---
 brushback pitch
-A pitch intentionally thrown close to a batter to intimidate him, i.e., to "brush him back" from the plate.
+An inside pitch thrown close to the batter to move the batter back off the plate (also called "chin music" or a "purpose pitch").
 ---
 bullpen
-The area used by pitchers and catchers to warm up. It can also refer to a team's relief pitching corps.
+The warm-up mound area for relief pitchers, or a team's relief pitching staff.
 ---
 bunt
-To deliberately bat the ball weakly to a particular spot on the infield by holding the bat nearly still and letting the ball hit it.
----
-C
+A batted ball not swung at, but intentionally met with the bat and tapped slowly within the infield.
 ---
 can of corn
-A high, easy-to-catch, fly ball hit to the outfield.
+A routine, easy-to-catch fly ball.
 ---
 caught looking
-A term used when the third strike is called on a batter without the batter attempting to swing at the pitch.
----
-cellar
-Last place, bottom of the standings. Also basement.
+A batter called out on a third strike without swinging at the pitch.
 ---
 changeup
-A pitch meant to look like a fastball but with less velocity, short for change of pace.
+An off-speed pitch thrown with fastball arm action to disrupt the batter's timing.
+---
+check swing (half swing)
+When a batter starts a forward swing and attempts to hold up before striking at the pitch. Check-swing criteria and base-umpire appeal mechanics are governed by the active rulebook and CCA manual.
 ---
 cheese
-A fastball, particularly one that is difficult to hit.
+Slang for a high-velocity fastball ("heat" or "heater").
 ---
 chin music
-A high and tight, up and in pitch meant to knock a batter back from home plate.
----
-chopper
-A batted ball that immediately strikes the hardened area of dirt directly in front of home plate, causing it to bounce high into the infield.
+A high-and-inside pitch near the batter's chin ("brushback pitch").
 ---
 choke up
-When a batter slides his hands up from the knob end of the bat to give him more control.
+Gripping the bat higher up the handle away from the knob for better bat control.
 ---
-clean inning
-When a pitcher allows zero hits, walks or runs and the defense does not commit an error in an inning.
----
-cleanup hitter
-The fourth batter in the lineup, usually a power hitter.
----
-closer
-A relief pitcher who is consistently used to "close" or finish a game by getting the final outs.
----
-clutch
-Good performance under pressure when good performance really matters.
----
-complete game
-The act of a pitcher pitching an entire game himself, without the benefit of a relief pitcher.
----
-contact hitter
-A hitter who does not strike out often and is usually able to make contact with the ball and put it in play.
+chopper
+A batted ball struck downward into the dirt near home plate that bounces high into the infield.
 ---
 count
-The number of balls and strikes a batter has in his current at-bat.
+The current number of balls and strikes on the batter (stated balls first, then strikes, e.g., 3-2).
 ---
 curveball
-A pitch that curves or breaks from a straight or expected flight path toward home plate.
+A breaking pitch thrown with topspin so it drops downward and laterally toward home plate.
 ---
 cutter
-A cut fastball or cutter is a fastball that has lateral movement, similar to a slider but with more speed.
+A cut fastball with late lateral movement toward the pitcher's glove side.
 ---
-cycle
-When a given player hits a single, double, triple and home run in the same game.
----
-D
----
-dead-ball era
-The period between 1903 and 1918, when the composition of the baseball tended to limit offense.
----
-designated hitter
-A player who permanently hits in the place of a defensive player (typically the pitcher). Abbreviated as DH.
+designated hitter (DH)
+An offensive player designated in the lineup to bat for a defensive player; specific DH lineup options (such as P/DH rules) vary significantly across NCAA, NFHS, and OBR.
 ---
 dinger
-A home run.
+Informal slang for an over-the-fence home run (also "homer", "tater", or "four-bagger").
 ---
 double
-A hit where the batter makes it safely to second base.
+A two-base hit on which the batter-runner safely reaches second base.
 ---
 double play
-A play by the defense where two offensive players are put out as a result of continuous action.
+A defensive play that puts out two offensive players during continuous action without an intervening error.
 ---
 drag bunt
-A bunt in which a left-handed hitter lays down a bunt out of the reach of the pitcher and toward the right side of the infield.
+A bunt tapped past the pitcher toward the right side of the infield, typically by a left-handed batter already moving toward first base.
 ---
 dugout
-The area where a team's bench is located, typically slightly depressed below field level.
----
-E
+The bench area in dead-ball territory designated for players, substitutes, coaches, and authorized team personnel.
 ---
 earned run
-Any run for which the pitcher is held accountable (i.e., the run did not score as a result of a fielding error or a passed ball).
+Official scoring charge against a pitcher for a run that scores without the aid of errors or passed balls.
 ---
 Eephus pitch
-A very slow pitch with a high arcing trajectory, intended to fool a hitter's timing.
+An unusually slow, high-arcing lob pitch thrown to disrupt a hitter's timing.
 ---
 error
-A fielder's misplay which allows a batter or baserunner to reach one or more additional bases when that advance could have been prevented by ordinary effort.
----
-F
+A fielder's misplay (fumble, wild throw, or dropped catch with ordinary effort) that prolongs an at-bat or allows a runner to advance.
 ---
 fan
-To strike out a batter, especially on a swinging third strike.
----
-farm system
-A team's network of affiliated minor league teams for the purpose of player development.
+Slang for striking out a batter.
 ---
 fastball
-A pitch that is thrown more for high velocity than for movement; it is the most common type of pitch.
+A pitch thrown primarily for high velocity.
 ---
 fielder's choice
-The act of a fielder, upon fielding a batted ball, choosing to try to putout a baserunner instead of the batter-runner.
----
-fireman
-A team's top relief pitcher who is often brought in to end an offensive rally and "put out the fire".
+A play on a fair ground ball where the defense attempts to retire a preceding baserunner rather than the batter-runner, or indifference allowing a runner to advance uncontested.
 ---
 fly ball
-A ball hit high in the air.
+A batted ball hit high into the air.
 ---
 force play
-Any play where a runner is forced to advance because the batter has become a runner.
+A play in which a runner loses the right to occupy a base and must advance because the batter became a runner.
 ---
 foul ball
-A batted ball that settles into foul territory.
+A batted ball that settles on foul territory between home and first/third, bounds past first or third on or over foul territory, first falls on foul territory beyond first or third, or touches a player/umpire/foreign object on or over foul territory.
 ---
 foul tip
-A batted ball that goes sharp and direct from the bat to the catcher's mitt and is legally caught. It is a strike.
+A batted ball that goes sharp and direct from the bat to the catcher and is legally caught (exact hand/glove contact language is governed by each ruleset's official Foul Tip definition). A foul tip is always a strike and the ball remains live.
+---
+fourth out
+A valid appeal out recorded by the defense after the third out of a half-inning in order to supersede a previous third out and negate a run that would otherwise have scored.
 ---
 full count
-A count of 3 balls and 2 strikes.
----
-G
+A count of 3 balls and 2 strikes ("payoff pitch").
 ---
 gap
-The space between outfielders. Also alley.
----
-golden sombrero
-When a batter strikes out four times in one game.
----
-goose egg
-When a team has zero on the scoreboard for an inning.
+The outfield space between the left and center fielders or between the center and right fielders ("alley").
 ---
 grand slam
 A home run hit with the bases loaded, scoring four runs.
 ---
-Green Monster
-The popular nickname for the high left field wall at Fenway Park in Boston.
----
-Ground-rule Double
-when a fair ball bounces in play and then goes over or under the outfield fence, or gets stuck in the fence, or goes through or under a scoreboard. The result of this is a double due to dead ball base awards.
-
-H
----
-hat trick
-To strike out three times in one game.
+ground-rule double (book-rule double)
+Informal term for a two-base award when a fair batted ball bounces in play and goes over, through, under, or lodges in an outfield fence or dead-ball boundary. Technically a rulebook two-base award unless created by a local field ground rule.
 ---
 heat
-A fastball. Also heater.
+Slang for a fastball ("heater").
+---
+hidden ball trick
+A deceptive play in which an infielder conceals a live ball while the pitcher stays outside the restricted mound/rubber area and tags a runner who steps off the base. Exact pitcher distance restrictions vary by ruleset (NCAA 5 feet, NFHS astride/ within about 5 feet, OBR on/astride rubber).
 ---
 hit and run
-An offensive tactic where a baserunner starts running as if to steal and the batter is obligated to swing at the pitch.
----
-homer
-A home run.
+An offensive play where the baserunner breaks on the pitch and the batter swings to put the ball in play behind the moving runner.
 ---
 hot corner
-The area around third base, so called because right-handed batters tend to hit hard line drives down the third base line.
+Informal term for third base and the third baseman's fielding area.
 ---
-I
----
-immaculate inning
-A half-inning in which the pitcher strikes out all three batters he faces with exactly nine pitches.
----
-infield fly rule
-The umpire calls the batter out when the batter hits a fly ball that can be caught with ordinary effort by an infielder in fair territory when there are runners on first and second, or on first, second, and third, with less than two outs.
+infield fly
+A fair fly ball (not including a line drive nor an attempted bunt) which can be caught by an infielder with ordinary effort when first and second, or first, second and third bases are occupied before two are out. Runners may advance at their own risk (retouching/tagging up if the ball is caught, or advancing without tagging up if dropped/uncaught).
 ---
 inherited runner
-The runner or runners on base when a relief pitcher enters the game.
+A baserunner already on base when a relief pitcher enters the game.
 ---
 inside-the-park home run
-A play where a hitter scores a home run without hitting the ball out of play.
+A fair batted ball that remains in play while the batter-runner legally advances around all four bases to score without the aid of an error.
 ---
 intentional walk
-When the defensive team deliberately walks a batter.
+Deliberately awarding first base to a batter (either via four pitched balls or by defensive signal/request where permitted by the active ruleset).
 ---
 interference
-An infraction where a person illegally changes the course of play from what is expected.
----
-J
+An act that illegally impedes, hinders, confuses, or alters play (offensive, umpire, spectator, or non-game personnel interference as defined by the active rulebook).
 ---
 jam
-When a pitcher pitches inside to the batter, making it difficult to swing. Also when a pitcher is in a difficult situation with runners in scoring position.
+Pitching tight on a batter's hands ("jamming the hitter"), or pitching out of trouble with runners in scoring position.
 ---
 junk
-Breaking balls and knuckleballs, pitches that are hard to hit due to movement rather than velocity.
+Off-speed or breaking pitches relying on movement and deception rather than velocity.
 ---
 K
----
-K
-The traditional abbreviation for a strikeout. A backwards K is often used to denote a called strikeout.
+Traditional scorekeeping symbol for a strikeout (a backward K denotes a called third strike).
 ---
 knuckleball
-A pitch thrown with no spin, which tends to flutter and move erratically on its way to the plate.
----
-L
----
-laser show
-A batting performance with a high number of base hits, particularly line drives.
+A pitch gripped with the fingertips/knuckles and thrown with minimal spin so it flutters unpredictably.
 ---
 leadoff hitter
-The first batter in the lineup.
+The first batter in a team's batting order, or the first batter to bat in any half-inning.
 ---
-left on base
-A baserunner is left on base (LOB) when the half-inning ends and he has not scored or been put out.
+left on base (LOB)
+Baserunners remaining on base who have neither scored nor been put out when the third out ends a half-inning.
 ---
 line drive
-A batted ball that is hit hard in the air and has a low arc. Also liner.
----
-M
----
-Mendoza line
-A batting average of .200.
----
-middle reliever
-A relief pitcher who is brought in typically during the middle-innings (4, 5, and 6).
+A batted ball hit sharply and directly on a low trajectory ("liner" or "frozen rope").
 ---
 mound
-The pitcher's mound.
+The elevated circular pitching area surrounding the pitcher's plate (rubber).
 ---
-N
----
-no-hitter
-A game in which one team does not get any hits. Also no-no.
----
-O
+neighborhood play
+An informal double-play pivot near second base in which the pivot fielder releases the throw to first base without actually touching second base while holding the ball. Under official playing rules, the fielder must touch the base while in possession of the ball to record a force out.
 ---
 obstruction
-When a fielder illegally hinders a baserunner.
+An act by a fielder who is not in possession of the ball (and, under specific ruleset criteria, not in the act of fielding the ball) that impedes the progress of any runner. Immediate dead-ball vs. delayed dead-ball awards depend on the active rulebook (Type 1/A vs. Type 2/B in NCAA/OBR; delayed dead ball minimum one-base award in NFHS).
 ---
 on-deck
-The next batter due to bat after the current batter.
----
-opener
-A traditional relief pitcher who starts a game for strategic reasons and is replaced early.
+The next scheduled batter waiting in or near the on-deck area.
 ---
 opposite field
-A hit to the "opposite" side of the field from the direction of a player's natural swing.
----
-out pitch
-The type of pitch that a pitcher relies on to get an out, often his best pitch.
----
-P
+Hitting the ball to the right side of the field for a right-handed batter, or to the left side for a left-handed batter ("going the other way").
 ---
 painting the corners
-When a pitcher throws pitches that just touch the edge of the strike zone.
+Throwing pitches that clip the inside or outside edges of the strike zone.
 ---
 passed ball
-A catcher is charged with a passed ball when he fails to hold or control a pitch which should have been handled with ordinary effort, allowing a runner to advance.
+Official scoring charge against a catcher who fails to hold or control a legally pitched ball that should have been handled with ordinary effort, allowing a runner to advance.
 ---
 payoff pitch
-A pitch thrown with a full count.
----
-perfect game
-A no-hitter where no batter reaches base by any means (walk, error, etc.). "27 up, 27 down".
+A pitch delivered on a 3-2 full count.
 ---
 pickle
-A rundown.
+Slang for a rundown play where a runner is trapped between two bases.
 ---
 pickoff
-A quick throw from the pitcher or catcher to a fielder covering a base to catch a runner off guard.
+A quick throw by the pitcher or catcher to a fielder covering a base to retire or hold a runner leading off.
 ---
 pinch hitter
-A substitute batter.
+A substitute batter entering the game to hit for a player in the lineup.
 ---
 pinch runner
-A substitute baserunner.
+A substitute entering the game to run for a baserunner.
 ---
 pine tar
-A sticky substance used by batters to improve their grip on the bat.
+A tacky gripping substance applied to a bat handle; maximum distance (18 inches) and consequences when exceeded on wood vs. non-wood bats are governed by the active ruleset.
 ---
 pitchout
-A defensive tactic where the pitch is thrown outside so the catcher can quickly throw to a base to pick off a runner.
----
-platoon
-The practice of assigning two players to the same position, often based on their ability to hit against left-handed vs. right-handed pitchers.
+A pitch deliberately thrown wide of the batter's reach so the catcher can make an unobstructed throw against a stealing or leading runner.
 ---
 plunked
-Hit by a pitch.
+Slang for a batter being hit by a pitched ball (HBP).
 ---
 pull hitter
-A batter who generally hits the ball to the same side of the field as which side he bats from.
----
-Punch and Judy hitter
-A hitter who has very little power.
+A batter who predominantly hits balls to the same side of the field from which they bat.
 ---
 purpose pitch
-A brushback pitch, intended to make the batter move away from home plate.
----
-Q
----
-quality start
-When a starting pitcher pitches at least six complete innings and allows three or fewer earned runs.
+An inside brushback pitch thrown to move a batter off the plate.
 ---
 quick pitch
-An illegal pitch where the ball is thrown before the batter is reasonably set in the batter's box.
----
-R
----
-rally
-To come back from a deficit, typically in the late innings.
+An illegal pitch delivered before the batter is reasonably set in the batter's box. Whether penalized as a balk with runners on, a ball, or "no pitch" with bases empty depends on the active ruleset.
 ---
 ribbie
-Slang for a run batted in (RBI).
+Slang for a Run Batted In (RBI).
 ---
 rope
-A hard-hit line drive. Also frozen rope.
----
-rubber arm
-A pitcher who can throw many pitches without tiring.
+A hard-hit line drive ("frozen rope").
 ---
 rundown
-A play in which a runner is stranded between two bases and runs back and forth to avoid being tagged out.
----
-S
----
-sabermetrics
-The analysis of baseball through objective evidence, especially statistics.
+A defensive play in which a baserunner is trapped between two bases while fielders exchange throws to tag the runner ("pickle").
 ---
 sacrifice bunt
-A bunt that allows a runner on base to advance while the batter is put out.
+A bunt that advances one or more runners while the batter-runner is put out at first base (or would have been put out barring an error).
 ---
 sacrifice fly
-A fly ball hit to the outfield which is caught for an out, but allows a runner to score from 3rd base.
+A caught fair or foul fly ball after which a runner tags up and scores before the third out is recorded.
 ---
-save
-A statistic credited to a relief pitcher who successfully maintains a lead until the end of the game.
+safety squeeze
+A squeeze play in which the runner on third waits to see that the bunt is safely placed downward on the ground before breaking for home plate.
 ---
 seeing-eye single
-A ground ball that just eludes capture by an infielder, as if it could "see" where it needed to go.
----
-setup man
-A relief pitcher who is consistently used immediately before the closer.
----
-seventh-inning stretch
-The period between the top and bottom of the seventh inning, when fans traditionally stand up and stretch.
+A ground ball that finds a narrow opening between infielders for a base hit.
 ---
 shutout
-When a team prevents its opponent from scoring any runs in a game.
+A regulation game in which one team prevents its opponent from scoring any runs.
 ---
 side retired
-When the third out of an inning is called.
+When the third out of a half-inning has been recorded.
 ---
 single
 A one-base hit.
 ---
 sinker
-A pitch, typically a fastball, that breaks sharply downward as it crosses the plate.
----
-slap hitter
-A hitter who sacrifices power for batting average, trying to make contact with the ball.
+A two-seam fastball with downward sink as it reaches the hitting zone.
 ---
 slide
-When a runner drops to the ground when running toward a base to avoid a tag.
+Dropping to the ground while approaching a base to avoid a tag or break momentum; legal vs. illegal force-play slide rules are governed by the active rulebook.
 ---
 slider
-A relatively fast pitch with a slight curve in the opposite direction of the throwing arm.
----
-slump
-An extended period when a player or team is not performing well.
----
-small ball
-An offensive strategy that focuses on teamwork and good execution, centering on tactics like walks, base hits, bunts, and stolen bases.
+A firm breaking pitch with late lateral and downward break away from a same-handed batter.
 ---
 southpaw
-A left-handed player, especially a pitcher.
+A left-handed pitcher or player.
 ---
 spitball
-A pitch in which the ball has been altered by the application of spit or some other foreign substance.
+An illegal pitch in which the baseball has been altered with saliva or any foreign substance ("doctored ball").
 ---
 squeeze play
-A tactic used to attempt to score a runner from third on a bunt.
+An offensive play with fewer than two outs in which a batter bunts to score a runner from third base ("suicide squeeze" when R3 breaks with the pitch; "safety squeeze" when R3 reads the bunt angle first).
 ---
 steal
-To advance to the next base while the pitcher is delivering the ball to home plate.
----
-strikeout
-When a pitcher throws three strikes in one plate appearance, retiring the batter.
+A baserunner advancing to the next base during a pitch without the aid of a batted ball, walk, balk, wild pitch, passed ball, or defensive indifference.
 ---
 strike zone
-An area above home plate with defined upper and lower limits through which a pitch must pass to be called a strike.
+The three-dimensional volume over home plate through which a pitched ball must pass to be called a strike; exact upper and lower anatomical boundaries are defined by each official rulebook.
 ---
-sweet spot
-The area on the barrel of the bat where a batter tries to make contact with the ball for optimal results.
+suicide squeeze
+A squeeze play in which the runner on third base breaks at full speed toward home plate as the pitcher begins delivery, requiring the batter to make contact with the pitch.
 ---
 switch hitter
-A batter who can hit from either side of the plate (left-handed and right-handed).
----
-T
+A batter capable of batting from either the left-handed or right-handed batter's box.
 ---
 tag
-A tag out. A runner is out if, while in jeopardy, a fielder touches him with a live ball or the hand or glove holding a live ball.
+Touching a base with any part of a fielder's body while securely holding the ball (force/appeal), or touching a runner with the ball or with the hand/glove securely holding the ball.
 ---
-tag up
-When a batter hits a fly ball that is caught, every runner must retreat back to the base he just left. Once he has touched that base, he may legally advance again.
+tag up (retouch)
+Returning to touch a runner's time-of-pitch base on a caught fly ball before advancing after the ball is first touched by a fielder.
 ---
 tater
-A home run.
+Slang for a home run ("dinger").
 ---
 Texas Leaguer
-A weakly hit fly ball that drops in for a single between an infielder and an outfielder.
+A softly hit fly ball that drops between an infielder and an outfielder for a hit ("blooper").
 ---
-three true outcomes
-The three ways a plate appearance can end without fielders coming into play: walks, home runs, and strikeouts.
+time play
+An umpire term for a two-out play in which the third out is NOT a force out (nor made on the batter-runner before touching first base), meaning any preceding runner who touches home plate BEFORE the third out is legally made scores a run.
 ---
 triple
 A three-base hit.
 ---
-triple crown
-When a batter leads the league in home runs, runs batted in, and batting average, or a pitcher leads the league in earned run average, wins, and strikeouts.
+trouble ball
+Umpire mechanics term for a fly ball near a foul line, wall/fence, converging fielders, or diving fielder requiring primary communication or an umpire going out.
 ---
 twin bill
-A doubleheader.
----
-U
----
-umpire
-The official in charge of a game.
----
-utility player
-A player who can play several different positions.
----
-V
----
-VORP
-Value Over Replacement Player, a sabermetric method of evaluating players.
----
-vulture
-A reliever who records wins in late innings by being the pitcher of record in the midst of a comeback.
----
-W
+Slang for a doubleheader (two games scheduled in succession).
 ---
 walk
-A base on balls.
+A base on balls (four called balls entitling the batter to advance to first base).
 ---
 walk-off
-When the home team immediately wins the game by scoring a run to take the lead in the bottom of the last inning.
+A game-ending play in the bottom of the final (or extra) inning where the home team scores the winning run.
 ---
 warning track
-The dirt and finely-ground gravel area along the outfield fence.
+The dirt or crushed-aggregate strip bordering the outfield wall/fence and foul fences to warn fielders approaching a barrier.
 ---
 wheelhouse
-A hitter's power zone, usually a pitch waist-high and over the heart of the plate.
+A batter's optimal hitting zone.
 ---
 whiff
 A swinging strike.
 ---
 wild pitch
-A pitch that is too high, too low, or too wide of home plate for the catcher to catch with ordinary effort, allowing a runner to advance.
+A legally delivered pitch so high, low, or wide of home plate that the catcher cannot control it with ordinary effort, allowing a runner to advance.
 ---
 windup
-One of the two legal pitching positions.
----
-Y
+One of the legal pitching positions defined in each official rulebook (alongside the set/stretch position).
 ---
 yacker
-A curveball with a big break.
+Slang for a curveball with a sharp downward break ("uncle charlie").
 ---
 yard
-The baseball field. A home run has "left the yard".
+Slang for the ballpark; hitting a home run is "going yard" or "leaving the yard".
 ---
-Z
----
-zone
-The strike zone.

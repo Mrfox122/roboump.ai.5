@@ -3,6 +3,7 @@ import {
   loadActiveCorpus,
   normalizeRuleKey
 } from "./rulebook-parser.js";
+import { accelerateQueryWithGlossary } from "./glossary-accelerator.js";
 
 const STOP_WORDS = new Set([
   "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for",
@@ -36,6 +37,12 @@ function detectCrewSize(question) {
   if (/\b(4|four)[\s-]*umpire|\bcrew of (4|four)\b/.test(q)) return "4";
   if (/\b(6|six)[\s-]*umpire|\bcrew of (6|six)\b/.test(q)) return "6";
   return null;
+}
+
+function isMechanicsFocusedQuery(question) {
+  return /\b(cca|mechanic|mechanics|rotat(?:e|ion|ing)|position(?:ed|ing)?|coverage|goes\s+out|go\s+out|going\s+out|trouble\s+ball|who\s+has|who\s+covers|umpire\s+system|crew|pu|u1|u2|u3|signal)\b/i.test(
+    question
+  );
 }
 
 /**
@@ -74,10 +81,15 @@ export async function retrieveHybridCandidates({
   ruleSet,
   topK = 10
 }) {
-  const targetRulesets = [ruleSet, "CCA", "Glossary"];
+  // Stage-0 Glossary Slang Accelerator: translates baseball slang into official rulebook
+  // search terminology while keeping informal Glossary chunks out of CANDIDATE RULES!
+  const { expandedQuestion, matchedSlang, slangHints } =
+    accelerateQueryWithGlossary(question);
+  const targetRulesets = [ruleSet, "CCA"];
   const refIds = extractReferencedRuleIds(question);
   const crewSizeHint = detectCrewSize(question);
-  const broadOrQuery = buildBroadOrTsQuery(question);
+  const primaryBoost = isMechanicsFocusedQuery(question) ? 0.004 : 0.012;
+  const broadOrQuery = buildBroadOrTsQuery(expandedQuestion);
 
   // 1. Check whether the selected primary ruleset has vector embeddings populated;
   //    if not (e.g. newly added ruleset awaiting daily Free-Tier vector backfill),
@@ -93,8 +105,10 @@ export async function retrieveHybridCandidates({
 
   if (embeddingModel && primaryHasVectors) {
     try {
+      const queryTextForEmbedding =
+        matchedSlang.length > 0 ? expandedQuestion : question;
       const embRes = await embeddingModel.embedContent({
-        content: { parts: [{ text: question }] },
+        content: { parts: [{ text: queryTextForEmbedding }] },
         taskType: "RETRIEVAL_QUERY",
         outputDimensionality: 768
       });
@@ -143,16 +157,25 @@ export async function retrieveHybridCandidates({
           AND search_tsv @@ websearch_to_tsquery('english', $4)
         LIMIT 25
       ),
-      fts_broad_hits AS (
+      fts_broad_raw AS (
         SELECT id,
+               ruleset,
+               ts_rank(search_tsv, to_tsquery('english', $5), 33) AS b_score,
                ROW_NUMBER() OVER (
+                 PARTITION BY ruleset
                  ORDER BY ts_rank(search_tsv, to_tsquery('english', $5), 33) DESC
-               ) AS broad_rank
+               ) AS rs_rank
         FROM rulebooks
         WHERE ruleset = ANY($1)
           AND $5::text IS NOT NULL
           AND search_tsv @@ to_tsquery('english', $5)
-        LIMIT 30
+      ),
+      fts_broad_hits AS (
+        SELECT id,
+               ROW_NUMBER() OVER (ORDER BY b_score DESC) AS broad_rank
+        FROM fts_broad_raw
+        WHERE (ruleset = $8::text AND rs_rank <= 25)
+           OR (ruleset <> $8::text AND rs_rank <= 12)
       ),
       combined_ids AS (
         SELECT id FROM vector_hits
@@ -187,8 +210,8 @@ export async function retrieveHybridCandidates({
              r.crew_size,
              r.content,
              (sc.rrf_score
-               + CASE WHEN r.ruleset = $8::text THEN 0.008 ELSE 0 END
-               + CASE WHEN $6::text IS NOT NULL AND r.crew_size IN ($6::text, 'all') THEN 0.012 ELSE 0 END
+               + CASE WHEN r.ruleset = $8::text THEN $9::float8 ELSE 0 END
+               + CASE WHEN $6::text IS NOT NULL AND r.crew_size IN ($6::text, 'all') THEN 0.014 ELSE 0 END
                - CASE WHEN r.section_title ILIKE '%Previous Points of Emphasis%' THEN 0.015 ELSE 0 END
              ) AS score
       FROM scored sc
@@ -204,7 +227,8 @@ export async function retrieveHybridCandidates({
       broadOrQuery,
       crewSizeHint,
       topK,
-      ruleSet
+      ruleSet,
+      primaryBoost
     ]);
     rows = res.rows;
   } else {
@@ -229,16 +253,25 @@ export async function retrieveHybridCandidates({
           AND search_tsv @@ websearch_to_tsquery('english', $3)
         LIMIT 25
       ),
-      fts_broad_hits AS (
+      fts_broad_raw AS (
         SELECT id,
+               ruleset,
+               ts_rank(search_tsv, to_tsquery('english', $4), 33) AS b_score,
                ROW_NUMBER() OVER (
+                 PARTITION BY ruleset
                  ORDER BY ts_rank(search_tsv, to_tsquery('english', $4), 33) DESC
-               ) AS broad_rank
+               ) AS rs_rank
         FROM rulebooks
         WHERE ruleset = ANY($1)
           AND $4::text IS NOT NULL
           AND search_tsv @@ to_tsquery('english', $4)
-        LIMIT 35
+      ),
+      fts_broad_hits AS (
+        SELECT id,
+               ROW_NUMBER() OVER (ORDER BY b_score DESC) AS broad_rank
+        FROM fts_broad_raw
+        WHERE (ruleset = $7::text AND rs_rank <= 25)
+           OR (ruleset <> $7::text AND rs_rank <= 12)
       ),
       combined_ids AS (
         SELECT id FROM exact_id_hits
@@ -265,8 +298,8 @@ export async function retrieveHybridCandidates({
              r.crew_size,
              r.content,
              (sc.rrf_score
-               + CASE WHEN r.ruleset = $7::text THEN 0.008 ELSE 0 END
-               + CASE WHEN $5::text IS NOT NULL AND r.crew_size IN ($5::text, 'all') THEN 0.012 ELSE 0 END
+               + CASE WHEN r.ruleset = $7::text THEN $8::float8 ELSE 0 END
+               + CASE WHEN $5::text IS NOT NULL AND r.crew_size IN ($5::text, 'all') THEN 0.014 ELSE 0 END
                - CASE WHEN r.section_title ILIKE '%Previous Points of Emphasis%' THEN 0.015 ELSE 0 END
              ) AS score
       FROM scored sc
@@ -281,13 +314,18 @@ export async function retrieveHybridCandidates({
       broadOrQuery,
       crewSizeHint,
       topK,
-      ruleSet
+      ruleSet,
+      primaryBoost
     ]);
     rows = res.rows;
   }
 
   const candidates = rows.map((row) => {
-    const header = `[Source: ${row.ruleset}${row.rule_id ? ` | ID: ${row.rule_id}` : ""}${row.section_title ? ` | Section: ${row.section_title}` : ""}${row.crew_size ? ` | Crew: ${row.crew_size}` : ""}]`;
+    const isOverviewSummary = /Rules Changes/i.test(row.rule_id || "");
+    const summaryNotice = isOverviewSummary
+      ? " | Note: OVERVIEW SUMMARY — Use to locate rule numbers, then cite and quote the actual numbered Rule/Article chunk"
+      : "";
+    const header = `[Source: ${row.ruleset}${row.rule_id ? ` | ID: ${row.rule_id}` : ""}${row.section_title ? ` | Section: ${row.section_title}` : ""}${row.crew_size ? ` | Crew: ${row.crew_size}` : ""}${summaryNotice}]`;
     return {
       id: row.id,
       ruleset: row.ruleset,
@@ -300,7 +338,7 @@ export async function retrieveHybridCandidates({
     };
   });
 
-  // 3. Deterministic Cross-Reference Expansion (pulls up to 2 cross-referenced rules mentioned in top 3 hits)
+  // 3. Deterministic Cross-Reference Expansion (pulls up to 4 cross-referenced rules mentioned in top 3 hits)
   try {
     const corpus = await loadActiveCorpus(ruleSet);
     const existingKeys = new Set(
@@ -316,8 +354,11 @@ export async function retrieveHybridCandidates({
       }
     }
 
-    for (const ref of crossRefIds.slice(0, 2)) {
-      const linkedChunk = corpus.byRuleId.get(ref)?.[0];
+    for (const ref of crossRefIds.slice(0, 4)) {
+      const matches = corpus.byRuleId.get(ref) || [];
+      const linkedChunk =
+        matches.find((m) => m.ruleset === ruleSet && m.doc_type === "rule" && !/Rules Changes/i.test(m.rule_id)) ||
+        matches[0];
       if (linkedChunk) {
         candidates.push({
           id: `xref-${linkedChunk.ruleset}-${linkedChunk.index}`,
@@ -337,6 +378,8 @@ export async function retrieveHybridCandidates({
 
   return {
     candidates,
-    retrievalMode: usedVectorSearch ? "hybrid_rag" : "hybrid_rag_bm25"
+    retrievalMode: usedVectorSearch ? "hybrid_rag" : "hybrid_rag_bm25",
+    slangHints,
+    matchedSlang
   };
 }

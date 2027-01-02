@@ -13,11 +13,17 @@ const corpusCache = new Map();
 
 export function normalizeRuleKey(id) {
   if (!id) return "";
-  return String(id)
-    .toLowerCase()
-    .replace(/^(ncaa|obr|mlb|cca|rule|section|sec\.?)\s+/gi, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  let s = String(id).trim().toLowerCase();
+  // Convert verbose "Rule X, Section Y, Article Z" -> "X-Y-Z" or "X-Y"
+  s = s.replace(
+    /\brule\s+(\d+)\s*[,–—-]?\s*(?:section|sec\.?)\s+(\d+)(?:\s*[,–—-]?\s*(?:article|art\.?)\s*([a-z0-9]+))?/gi,
+    (_, r, sec, art) => (art ? `${r}-${sec}-${art}` : `${r}-${sec}`)
+  );
+  // Normalize "Situation" -> "sit." for NFHS Official Interpretations
+  s = s.replace(/\bsituation\b/gi, "sit.");
+  // Strip stacked leading prefixes (e.g. "NCAA Rule 8-2-f", "NFHS Rule 1-2-9", "OBR Rule 5.08(a)", "CCA Section 1.3")
+  s = s.replace(/^(?:(?:ncaa|nfhs|obr|mlb|cca|rule|section|sec\.?)\s+)+/i, "");
+  return s.replace(/\s+/g, " ").trim();
 }
 
 /**
@@ -220,11 +226,16 @@ export function parseRulebookText(ruleset, rawText) {
       } else if (inlineComment) {
         rule_id = `OBR ${inlineComment[1]}`;
         section_title = currentSectionTitle || `${currentMajorHeader} — Rule ${inlineComment[1]}`;
-      } else if (currentRuleNum === "Definitions" || /^[A-Z][A-Z\s’'-]{2,30}\s+is\s+/.test(firstLine)) {
-        const defTerm = firstLine.match(/^((?:The\s+|A\s+|An\s+)?[A-Z][A-Z\s’'()-]{2,35})\s+is\b/);
-        const termName = defTerm ? defTerm[1].replace(/^(The|A|An)\s+/i, "").trim() : "Term";
-        rule_id = `OBR Definition: ${termName}`;
-        section_title = `OBR Definitions of Terms — ${termName}`;
+      } else if (currentRuleNum === "Definitions" || /^(?:(?:The|A|An)\s+)?[A-Z][A-Z\s’'-]{2,30}\s+is\s+/.test(firstLine)) {
+        if (/^DEFINITIONS OF TERMS/i.test(firstLine)) {
+          rule_id = "OBR Definitions of Terms";
+          section_title = "OBR Definitions of Terms";
+        } else {
+          const defTerm = firstLine.match(/^(?:(?:The|A|An)\s+)?([A-Z][A-Z\s’'()-]{2,35})\s+is\b/);
+          const termName = defTerm ? defTerm[1].trim() : "Term";
+          rule_id = `OBR Definition: ${termName}`;
+          section_title = `OBR Definitions of Terms — ${termName}`;
+        }
       } else {
         rule_id = currentRuleNum ? `OBR ${currentRuleNum}` : `OBR #${idx + 1}`;
         section_title = currentSectionTitle || currentMajorHeader;
@@ -262,11 +273,21 @@ export function parseRulebookText(ruleset, rawText) {
           if (baseArt) sub_ids.push(baseArt[1]);
         }
       }
-    } else if (ruleset === "MLB" && /^OBR\s+(\d+\.\d{2})$/.test(rule_id)) {
-      const baseNum = rule_id.replace(/^OBR\s+/, "");
-      for (const line of lines.slice(1)) {
-        const m = line.match(/^\(([a-z0-9]+)\)\s+/i);
-        if (m) sub_ids.push(`OBR ${baseNum}(${m[1]})`, `${baseNum}(${m[1]})`);
+    } else if (ruleset === "MLB") {
+      if (/^OBR\s+(\d+\.\d{2})$/.test(rule_id)) {
+        const baseNum = rule_id.replace(/^OBR\s+/, "");
+        for (const line of lines.slice(1)) {
+          const m = line.match(/^\(([a-z0-9]+)\)\s+/i);
+          if (m) sub_ids.push(`OBR ${baseNum}(${m[1]})`, `${baseNum}(${m[1]})`);
+        }
+      } else if (rule_id === "OBR Definitions of Terms") {
+        for (const line of lines) {
+          const dm = line.match(/^(?:(?:The|A|An)\s+)?([A-Z][A-Z\s’'()/,-]{1,38}?)\s+(?:is|describes|means)\b/);
+          if (dm) {
+            const termKey = dm[1].trim().toLowerCase();
+            sub_ids.push(`definition: ${termKey}`, `obr definition: ${termKey}`);
+          }
+        }
       }
     }
 
@@ -298,8 +319,10 @@ export async function loadSingleParsedFile(ruleset) {
 }
 
 /**
- * Loads and memoizes the active multi-document corpus ([ruleSet, 'CCA', 'Glossary'])
+ * Loads and memoizes the active official multi-document corpus ([ruleSet, 'CCA'])
  * along with a deterministic rule_id lookup map and full CAG corpus string.
+ * (Glossary slang is handled upstream by Stage-0 glossary-accelerator.js so informal
+ * summaries never pollute official rule retrieval or deterministic quote verification.)
  */
 export async function loadActiveCorpus(ruleSet) {
   const primarySet = FILES_TO_INDEX[ruleSet] ? ruleSet : "NCAA";
@@ -307,7 +330,7 @@ export async function loadActiveCorpus(ruleSet) {
     return corpusCache.get(primarySet);
   }
 
-  const targetSets = [primarySet, "CCA", "Glossary"];
+  const targetSets = [primarySet, "CCA"];
   const allChunks = [];
   const byRuleId = new Map();
 
