@@ -1,0 +1,76 @@
+{
+  "entries": {
+    "0": {
+      "uid": 0,
+      "key": ["CCA", "rotation", "two-umpire", "three-umpire", "four-umpire", "R1", "R3", "rotation-off", "stay home", "1.1", "1.2", "1.3"],
+      "keysecondary": [],
+      "comment": "2027/28 CCA Mechanics Changes: Rotations (Sections 1.1-1.3 & 2.1)",
+      "content": "[2027/28 CCA MANUAL MECHANICS CHANGES — ROTATIONS]\n- CCA 1.1 & 2.1 (R1 Only, Two Outs, All Umpire Systems): With two outs and R1 only, PU may signal before the pitch that rotation is OFF and PU will remain at home. Base umpire(s) cover all plays at 1st, 2nd, and 3rd. Must be communicated before the pitch, never decided after contact.\n- CCA 1.2 (R1, R3, Two-Umpire System — MANDATORY): PU NO LONGER rotates to 3rd base on a clean hit to the outfield. PU remains at home with a runner in scoring position and has all touches/plays at the plate. U1 is responsible for all plays at 1st, 2nd, and 3rd.\n- CCA 1.3 (R1 Only, Two Outs, Three-Umpire System): When PU declares rotation off with 2 outs and a 3-2 count, U3 may start in regular 'C' position to stay ahead of R1 and get a better angle at 3rd.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "1": {
+      "uid": 1,
+      "key": ["outfield", "trouble ball", "goes out", "go out", "U2", "U3", "U1", "tag-up", "tag up", "fly ball", "1.4", "1.5", "1.6", "1.7", "1.8"],
+      "keysecondary": [],
+      "comment": "2027/28 CCA Outfield Coverage & Four-Umpire Secondary Reads (1.4-1.8 & 2.2-2.3)",
+      "content": "[2027/28 CCA MANUAL — OUTFIELD & FOUR-UMPIRE SECONDARY COVERAGE]\n- CCA 1.4 & 2.2 (U2 Inside, Four-Umpire): Whenever U2 starts inside, U2 has NO outfield coverage. U1 has CF straight in, straight back, or toward RF, plus all RF fly balls. U3 has CF toward LF and all LF fly balls. U2 stays engaged, reads who goes out, communicates, and covers secondary bases.\n- CCA 1.5 (R3 Only, Four-Umpire): Fewer than 2 outs, U2 starts shallow LCF on LF side of 2nd; with 2 outs, U2 starts on right hip of normal F4. U2 retains a small 'V' coverage area (CF straight in, LF straight in/back, gap between LF and CF) and acts as quarterback on gray-area fly balls.\n- CCA 1.6 (R3 Only, 2 Outs, U1 Goes Out): U2 takes batter-runner at 1st and 2nd; U3 stays at 3rd; PU stays home.\n- CCA 1.7 (R3 Only, 2 Outs, U2 Goes Out): Deep trouble ball (sure double, no initial play at 2nd): U1 takes BR at 1st and 2nd, U3 stays at 3rd. Shallow trouble ball: U1 watches 1st base touch/play back into 1st; U3 moves across infield for BR at 2nd or 3rd.\n- CCA 1.8 & 2.3 (R2 or R2/R3, <2 Outs, U3 Goes Out): If R2 returns to 2nd to tag up, U2 releases early toward 3rd for any play there, and U1 moves aggressively toward 2nd to watch R2's tag-up and cover plays back into 2nd.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "2": {
+      "uid": 2,
+      "key": ["double first base", "first base", "18-inch", "running lane", "basepath", "1-2-9", "1-7", "dimensions"],
+      "keysecondary": [],
+      "comment": "2027 Mandatory Double First Base & 18-Inch First Base (NCAA 1-7 & NFHS 1-2-9)",
+      "content": "[2027 FIRST BASE STANDARDS — NCAA & NFHS]\n- NFHS Rule 1-2-9 (Effective Jan 1, 2027): Either a double first base (white in fair territory, contrasting solid color in foul territory, split by 1st-base foul line with no space between portions) OR a larger single white 18-inch square first base (2 to 5 inches thick) is REQUIRED. 2nd and 3rd remain 15-inch white bags.\n- NCAA Rule 1-7 (2027/28): Mandatory double first base in NCAA competition, with 18-inch base options and updated running-lane / first-base safety mechanics.\n- MLB / OBR Rule 2.03: All three bases (1st, 2nd, 3rd) are 18 inches square, 3 to 5 inches thick.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "3": {
+      "uid": 3,
+      "key": ["bat", "BBCOR", "pine tar", "eye shade", "eye black", "electronic", "coach's box", "wristband", "equipment", "1-3-2", "1-5-12", "1-6"],
+      "keysecondary": [],
+      "comment": "2027 Equipment, Eye Shade, Pine Tar & Electronic Comms (NFHS & NCAA)",
+      "content": "[2027 EQUIPMENT & ELECTRONIC COMMUNICATION UPDATES]\n- NFHS Rule 1-5-12 (NEW 2027 Eye Shade): Eye shade (grease or no-glare strips/stickers) must be one solid stroke with no words, numbers, logos, or symbols, and cannot extend wider than the eye socket or below the cheekbone.\n- NFHS Rule 1-3-2c1 (Pine Tar on Non-Wood Bats): Resin, pine tar, or drying agent is permitted on non-wood bats up to 18 inches from the base of the knob.\n- NFHS Rule 1-3-2d (Bats): Barrel mark reads 'USA Baseball BBCOR or BBCOR .50'. Effective Jan 1, 2028, USA Baseball Bat Performance Standard (-4, -5, -6) becomes an additional legal non-wood class.\n- NFHS Rule 1-6-2 & 1-6-3 (2027 Electronic Comms): One-way electronic pitch-calling communication from dugout to pitcher AND/OR catcher while on defense is legal (coach must stay in dugout). No player may wear audio/video devices. Medical appliances are exempt.\n- NFHS Rule 3-3-1h (2027 Coach's Box): Permits stopwatch, hard-copy rules book, scorebook, and handheld electronic scoring devices in the coach's box.\n- NCAA 2027/28: Bat sensor technology permitted; Division I defensive-only one-way communication and dugout analytics tablets permitted.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "4": {
+      "uid": 4,
+      "key": ["conference", "mound visit", "player-to-player", "meeting", "charged conference", "3-4-6", "2-10-3"],
+      "keysecondary": [],
+      "comment": "2027 Defensive Meetings & Charged Conferences (NFHS & NCAA)",
+      "content": "[CONFERENCES & DEFENSIVE MEETINGS — 2027 UPDATES]\n- NFHS Rule 2-10-3 & 3-4-6 (Player-to-Player Defensive Meetings): A meeting of two or more defensive players without a coach is limited to ONE per inning. Umpires deny/prevent subsequent meetings in that inning. It is NEVER charged as a coach defensive conference under 3-4-1; repeated violations are addressed with a warning under 3-3-1.\n- NFHS Rule 3-4-1 (Coach Defensive Conferences): 3 free charged defensive conferences per 7-inning game (plus 1 per extra inning, non-cumulative). On the 4th, the pitcher must be removed as pitcher.\n- NCAA 2027/28: Six offensive conferences per game; defensive visit limits and 30-second timing rules enforced strictly.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    },
+    "5": {
+      "uid": 5,
+      "key": ["balk", "obstruction", "infield fly", "appeal", "slide", "DH", "designated hitter", "foul tip", "interference", "tag up"],
+      "keysecondary": [],
+      "comment": "High-Frequency Cross-Code Distinctions (NCAA vs NFHS vs OBR)",
+      "content": "[CRITICAL CROSS-CODE DIFFERENCES TO ALWAYS CHECK]\n- Balks: In NFHS, a balk is an IMMEDIATE dead ball (no play continues). In NCAA and OBR, a balk is a delayed dead ball if the pitch is delivered and the batter and all runners advance at least one base on the play.\n- Obstruction: NFHS treats all obstruction as a delayed dead ball with a minimum one-base award beyond the last base legally touched at the time of obstruction. NCAA and OBR split Type 1/Type A (play being made on obstructed runner, immediate dead ball, minimum one-base award) and Type 2/Type B (no play on obstructed runner, delayed dead ball, award bases to nullify obstruction). NCAA 2027/28 also clarifies obstruction pathway language.\n- Infield Fly Tag-Up: Ball is LIVE. If caught, runners MUST retouch (tag up) before advancing. If dropped/uncaught, runners may advance at their own risk without tagging up (force is off, defense must tag).\n- Appeals: NFHS allows dead-ball verbal appeals by a coach or defensive player (with or without the ball). NCAA and OBR require live-ball appeals (pitcher must put the ball in play after 'Play', though NCAA/OBR allow verbal dead-ball appeals only in specific dead-ball/base-award contexts where noted).\n- Force-Play Slide: NFHS has a strict force-play slide rule (no contact, straight into base, stay on base/no pop-up slide into fielder, automatic double play on violation). NCAA and OBR enforce the bona fide slide rule.",
+      "constant": false,
+      "selective": true,
+      "order": 100,
+      "position": 0,
+      "disable": false
+    }
+  }
+}
