@@ -4,6 +4,7 @@ slug: "field-dimensions-mound-and-2027-bases"
 category: "pitching-rules"
 category_label: "Pitching Rules"
 status: "published"
+published_date: "2026-12-28"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true

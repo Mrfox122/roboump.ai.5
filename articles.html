@@ -7,7 +7,7 @@
     <title>Articles &amp; Guides — RoboUmp AI</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <meta name="description" content="Plainspoken baseball rules, mechanics, case plays, and umpire guides on RoboUmp AI — updated for 2027/28 NCAA, NFHS, OBR, and CCA.">
-    <link rel="stylesheet" href="style.css?v=1.0.7">
+    <link rel="stylesheet" href="style.css?v=1.0.8">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-K393VRGP52"></script>
@@ -61,6 +61,10 @@
 
         <!-- Directory View -->
         <section id="article-directory">
+            <div class="daily-articles-banner">
+                📅 <strong>New articles published daily!</strong> Check back each morning for fresh 2027/28 rules, mechanics, and officiating guides.
+            </div>
+
             <div class="ub-controls">
                 <input
                     type="search"
@@ -68,6 +72,14 @@
                     class="ub-search-input"
                     placeholder="Search officiating articles (e.g., balk, infield fly, obstruction, rotations)..."
                 />
+                <div class="ub-sort-controls">
+                    <select id="articleSortSelect" class="ub-sort-select" aria-label="Sort articles">
+                        <option value="default">Sort: Default (Featured + Newest)</option>
+                        <option value="az">Sort: A–Z</option>
+                        <option value="date">Sort: Date Published</option>
+                    </select>
+                    <button id="sortDirToggle" type="button" class="ub-sort-dir-btn" aria-label="Toggle sort direction" title="Toggle ascending/descending">↓ Desc</button>
+                </div>
                 <label class="ub-toggle-label">
                     <input type="checkbox" id="filter2027Only" />
                     <span>2027/28 Updates Only</span>
@@ -96,7 +108,7 @@
     </div>
 
     <script src="theme.js?v=1.0.7"></script>
-    <script src="articles.js?v=1.0.7"></script>
+    <script src="articles.js?v=1.0.8"></script>
 </body>
 
 </html>

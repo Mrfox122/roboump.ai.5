@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T03:00:06.715Z",
+  "generatedAt": "2027-01-02T03:37:48.014Z",
   "totalArticles": 95,
   "categories": [
     {
@@ -129,7 +129,8 @@
       "needs2027Update": true,
       "update2027Note": "Expand to include modern NCAA P/DH rule alongside NFHS DH/P-DH and MLB universal DH.",
       "h2Count": 6,
-      "mdPath": "content/articles/batting-rules/designated-hitter-and-pdh-rules.md"
+      "mdPath": "content/articles/batting-rules/designated-hitter-and-pdh-rules.md",
+      "publishedDate": "2026-12-31"
     },
     {
       "slug": "infield-fly-complete-guide",
@@ -189,7 +190,8 @@
       "needs2027Update": true,
       "update2027Note": "2027 NCAA & NFHS mandatory double first base (or 18-inch square first base in NFHS Rule 1-2-9) + updated running-lane / first-base collision mechanics.",
       "h2Count": 7,
-      "mdPath": "content/articles/base-running-rules/basepaths-running-lane-and-double-first-base.md"
+      "mdPath": "content/articles/base-running-rules/basepaths-running-lane-and-double-first-base.md",
+      "publishedDate": "2026-12-30"
     },
     {
       "slug": "runner-rights-and-abandonment",
@@ -273,7 +275,8 @@
       "needs2027Update": true,
       "update2027Note": "2027/28 NCAA & NFHS mandatory double first base / 18-inch base options (NCAA Rule 1-7, NFHS Rule 1-2-9).",
       "h2Count": 6,
-      "mdPath": "content/articles/pitching-rules/field-dimensions-mound-and-2027-bases.md"
+      "mdPath": "content/articles/pitching-rules/field-dimensions-mound-and-2027-bases.md",
+      "publishedDate": "2026-12-28"
     },
     {
       "slug": "illegal-pitches-bases-empty",
@@ -405,7 +408,8 @@
       "needs2027Update": true,
       "update2027Note": "2027/28 NCAA obstruction pathway wording + NFHS delayed dead-ball minimum one-base award vs. OBR Type 1/Type 2 distinctions.",
       "h2Count": 7,
-      "mdPath": "content/articles/interference-rules/obstruction-type-1-type-2-and-nfhs.md"
+      "mdPath": "content/articles/interference-rules/obstruction-type-1-type-2-and-nfhs.md",
+      "publishedDate": "2026-12-26"
     },
     {
       "slug": "offensive-and-runner-interference",
@@ -489,7 +493,8 @@
       "needs2027Update": true,
       "update2027Note": "Include NFHS re-entry & courtesy runner rules alongside NCAA and OBR substitution rules.",
       "h2Count": 9,
-      "mdPath": "content/articles/game-administration/substitutions-reentry-and-courtesy-runners.md"
+      "mdPath": "content/articles/game-administration/substitutions-reentry-and-courtesy-runners.md",
+      "publishedDate": "2026-12-24"
     },
     {
       "slug": "modern-game-management-and-conferences",
@@ -501,7 +506,8 @@
       "needs2027Update": true,
       "update2027Note": "2027 NFHS Rule 2-10-3 / 3-4-6 (1 player-to-player defensive meeting per inning), NFHS Rule 1-6-2/3 & NCAA D1 one-way electronic pitch comms, NCAA 6 offensive conferences.",
       "h2Count": 4,
-      "mdPath": "content/articles/game-administration/modern-game-management-and-conferences.md"
+      "mdPath": "content/articles/game-administration/modern-game-management-and-conferences.md",
+      "publishedDate": "2026-12-22"
     },
     {
       "slug": "comparing-ncaa-nfhs-and-obr-codes",
@@ -561,7 +567,8 @@
       "needs2027Update": true,
       "update2027Note": "2027/28 CCA Section 1.4–1.8 & Section 2.2–2.3 outfield coverage & secondary base responsibilities.",
       "h2Count": 6,
-      "mdPath": "content/articles/umpire-mechanics/outfield-coverage-and-going-out-cca.md"
+      "mdPath": "content/articles/umpire-mechanics/outfield-coverage-and-going-out-cca.md",
+      "publishedDate": "2026-12-20"
     },
     {
       "slug": "cca-umpire-mechanics-overview",
@@ -585,7 +592,8 @@
       "needs2027Update": true,
       "update2027Note": "Add 2027/28 CCA rotation-off pre-pitch signal communication guidance.",
       "h2Count": 3,
-      "mdPath": "content/articles/umpire-mechanics/official-umpire-signals-and-crew-comms.md"
+      "mdPath": "content/articles/umpire-mechanics/official-umpire-signals-and-crew-comms.md",
+      "publishedDate": "2026-12-18"
     },
     {
       "slug": "plate-mechanics-stance-slot-and-tracking",
@@ -621,7 +629,8 @@
       "needs2027Update": true,
       "update2027Note": "2027/28 CCA Section 1.1 & 1.2 updates for PU staying home with R1/R3 and rotation-off communication.",
       "h2Count": 6,
-      "mdPath": "content/articles/umpire-mechanics/two-umpire-responsibilities-and-coverage.md"
+      "mdPath": "content/articles/umpire-mechanics/two-umpire-responsibilities-and-coverage.md",
+      "publishedDate": "2026-12-16"
     },
     {
       "slug": "two-umpire-rotations-2027-cca",
@@ -633,7 +642,8 @@
       "needs2027Update": true,
       "update2027Note": "2027/28 CCA Section 1.1 & 1.2: R1/R3 PU no longer rotates to 3rd on clean outfield hits (stays home); R1-only 2-outs optional rotation-off.",
       "h2Count": 9,
-      "mdPath": "content/articles/umpire-mechanics/two-umpire-rotations-2027-cca.md"
+      "mdPath": "content/articles/umpire-mechanics/two-umpire-rotations-2027-cca.md",
+      "publishedDate": "2026-12-14"
     },
     {
       "slug": "two-umpire-starting-positions-cca",
@@ -645,7 +655,8 @@
       "needs2027Update": true,
       "update2027Note": "Verify against 2027/28 CCA Two-Umpire starting positions and pre-pitch rotation-off signals.",
       "h2Count": 6,
-      "mdPath": "content/articles/umpire-mechanics/two-umpire-starting-positions-cca.md"
+      "mdPath": "content/articles/umpire-mechanics/two-umpire-starting-positions-cca.md",
+      "publishedDate": "2026-12-12"
     },
     {
       "slug": "master-chart-ncaa-nfhs-obr-differences",
@@ -669,7 +680,8 @@
       "needs2027Update": true,
       "update2027Note": "2027 NFHS Rule 1-5-12 eye shade, Rule 1-3-2c1 18-inch pine tar on non-wood bats, Rule 1-3-2d USA Baseball BBCOR & 2028 -4/-5/-6 transition, Rule 1-6-2/3 electronic comms; NCAA bat sensors.",
       "h2Count": 4,
-      "mdPath": "content/articles/rule-differences/code-differences-bats-helmets-and-eye-shade.md"
+      "mdPath": "content/articles/rule-differences/code-differences-bats-helmets-and-eye-shade.md",
+      "publishedDate": "2026-12-10"
     },
     {
       "slug": "code-differences-pitching-and-balks",
@@ -705,7 +717,8 @@
       "needs2027Update": true,
       "update2027Note": "2027 NFHS Rule 3-3-1h handheld electronic scoring devices in coach's box; NCAA D1 coach's box boundaries & dugout tablets.",
       "h2Count": 4,
-      "mdPath": "content/articles/rule-differences/code-differences-coaches-and-dugout-tech.md"
+      "mdPath": "content/articles/rule-differences/code-differences-coaches-and-dugout-tech.md",
+      "publishedDate": "2026-12-08"
     },
     {
       "slug": "code-differences-fielding-and-appeals",
@@ -729,7 +742,8 @@
       "needs2027Update": true,
       "update2027Note": "2027 NFHS Rule 4-2-2 suggested tiebreaker runner placement & Rule 4-4-1c forfeit for ejected personnel delay; NCAA 30-second timing & expanded video review.",
       "h2Count": 4,
-      "mdPath": "content/articles/rule-differences/code-differences-game-administration.md"
+      "mdPath": "content/articles/rule-differences/code-differences-game-administration.md",
+      "publishedDate": "2026-12-06"
     },
     {
       "slug": "code-differences-baserunning-and-obstruction",
@@ -753,7 +767,8 @@
       "needs2027Update": true,
       "update2027Note": "Reboot/supersede with a dedicated 2027/28 NCAA, NFHS & CCA Rule Changes overview article.",
       "h2Count": 6,
-      "mdPath": "content/articles/feature-articles/2027-28-major-rule-changes-ncaa-nfhs-cca.md"
+      "mdPath": "content/articles/feature-articles/2027-28-major-rule-changes-ncaa-nfhs-cca.md",
+      "publishedDate": "2026-12-04"
     },
     {
       "slug": "baseball-rule-myths-debunked-part-1",
@@ -1185,7 +1200,8 @@
       "needs2027Update": true,
       "update2027Note": "Includes 2027/28 NCAA Appendix F 20s/30s/120s/150s clocks, NFHS 6-2-2c, OBR timer, and crew-operated stadium reset timers.",
       "h2Count": 4,
-      "mdPath": "content/articles/game-administration/smart-timing-devices-and-pitch-clock-rules.md"
+      "mdPath": "content/articles/game-administration/smart-timing-devices-and-pitch-clock-rules.md",
+      "publishedDate": "2026-12-02"
     },
     {
       "slug": "how-roboump-ai-works-and-ensures-accuracy",
@@ -1197,7 +1213,9 @@
       "needs2027Update": false,
       "update2027Note": "",
       "h2Count": 7,
-      "mdPath": "content/articles/feature-articles/how-roboump-ai-works-and-ensures-accuracy.md"
+      "mdPath": "content/articles/feature-articles/how-roboump-ai-works-and-ensures-accuracy.md",
+      "publishedDate": "2027-01-01",
+      "pinned": true
     }
   ]
 }

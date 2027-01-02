@@ -3,12 +3,26 @@ let publishedArticles = [];
 let activeCategory = "all";
 let searchQuery = "";
 let only2027Updates = false;
+let sortMode = "default";
+let sortDesc = true;
+
+const PINNED_SLUG = "how-roboump-ai-works-and-ensures-accuracy";
 
 const categoryFilterBar = document.getElementById("categoryFilterBar");
 const articlesGrid = document.getElementById("articlesGrid");
 const articleStatsBar = document.getElementById("articleStatsBar");
 const searchInput = document.getElementById("articleSearchInput");
 const filter2027Checkbox = document.getElementById("filter2027Only");
+const sortSelect = document.getElementById("articleSortSelect");
+const sortDirToggle = document.getElementById("sortDirToggle");
+
+function formatPublishDate(isoDate) {
+  if (!isoDate) return "";
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (!y || !m || !d) return isoDate;
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
 
 const directorySection = document.getElementById("article-directory");
 const readerView = document.getElementById("article-reader-view");
@@ -182,15 +196,36 @@ function renderArticles() {
   if (!manifestData) return;
   const q = searchQuery.trim().toLowerCase();
 
-  const filtered = publishedArticles.filter((art) => {
-    if (activeCategory !== "all" && art.category !== activeCategory) return false;
-    if (only2027Updates && !art.needs2027Update) return false;
-    if (q) {
-      const hay = `${art.title} ${art.categoryLabel} ${art.description} ${art.update2027Note}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  const filtered = publishedArticles
+    .filter((art) => {
+      if (activeCategory !== "all" && art.category !== activeCategory) return false;
+      if (only2027Updates && !art.needs2027Update) return false;
+      if (q) {
+        const hay = `${art.title} ${art.categoryLabel} ${art.description} ${art.update2027Note}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const dir = sortDesc ? -1 : 1;
+      if (sortMode === "default") {
+        const aPin = a.pinned || a.slug === PINNED_SLUG ? 1 : 0;
+        const bPin = b.pinned || b.slug === PINNED_SLUG ? 1 : 0;
+        if (aPin !== bPin) return bPin - aPin;
+        const dA = a.publishedDate || "0000-00-00";
+        const dB = b.publishedDate || "0000-00-00";
+        if (dA !== dB) return dA.localeCompare(dB) * dir;
+        return a.title.localeCompare(b.title);
+      }
+      if (sortMode === "az") {
+        return a.title.localeCompare(b.title) * (sortDesc ? -1 : 1);
+      }
+      // date
+      const dA = a.publishedDate || "0000-00-00";
+      const dB = b.publishedDate || "0000-00-00";
+      if (dA !== dB) return dA.localeCompare(dB) * dir;
+      return a.title.localeCompare(b.title);
+    });
 
   if (publishedArticles.length === 0) {
     articleStatsBar.innerHTML = "";
@@ -215,9 +250,11 @@ function renderArticles() {
       const updateBadge = art.needs2027Update
         ? `<span class="ub-status update2027">2027/28 Update</span>`
         : "";
+      const dateStr = formatPublishDate(art.publishedDate);
+      const dateBadge = dateStr ? `<span class="ub-card-date">${dateStr}</span>` : "";
       const summary =
         art.description ||
-        `Plainspoken umpiring guide covering ${art.title} across NCAA, NFHS, OBR, and CCA.`;
+        `Plainspoken umpiring guide covering ${art.title} across NFHS, NCAA, OBR, and CCA.`;
 
       return `
         <article class="ub-card" data-slug="${art.slug}">
@@ -231,6 +268,7 @@ function renderArticles() {
             <a href="articles.html?article=${encodeURIComponent(art.slug)}" class="ub-read-link" data-slug="${art.slug}">
               Read Article →
             </a>
+            ${dateBadge}
           </div>
         </article>
       `;
@@ -261,8 +299,10 @@ async function openArticle(slug, pushHistory = false) {
 
   directorySection.classList.add("hidden");
   readerView.classList.remove("hidden");
+  const readerDateStr = formatPublishDate(art.publishedDate);
   readerMeta.innerHTML = `
     <span class="ub-card-cat">${art.categoryLabel}</span>
+    ${readerDateStr ? `<span class="ub-status draft">Published ${readerDateStr}</span>` : ""}
     ${art.needs2027Update ? '<span class="ub-status update2027">2027/28 Update</span>' : ""}
   `;
   askRoboUmpLink.href = `index.html`;
@@ -309,6 +349,30 @@ filter2027Checkbox.addEventListener("change", (e) => {
   renderArticles();
 });
 
+if (sortSelect) {
+  sortSelect.addEventListener("change", (e) => {
+    sortMode = e.target.value;
+    // Default A-Z to ascending naturally
+    if (sortMode === "az") {
+      sortDesc = false;
+    } else {
+      sortDesc = true;
+    }
+    if (sortDirToggle) {
+      sortDirToggle.textContent = sortDesc ? "↓ Desc" : "↑ Asc";
+    }
+    renderArticles();
+  });
+}
+
+if (sortDirToggle) {
+  sortDirToggle.addEventListener("click", () => {
+    sortDesc = !sortDesc;
+    sortDirToggle.textContent = sortDesc ? "↓ Desc" : "↑ Asc";
+    renderArticles();
+  });
+}
+
 window.addEventListener("popstate", () => {
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("article");
@@ -318,7 +382,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("/content/articles-manifest.json?v=1.0.6");
+    const res = await fetch("/content/articles-manifest.json?v=1.0.8");
     manifestData = await res.json();
     publishedArticles = (manifestData.articles || []).filter((a) => a.status === "published");
     renderCategories();

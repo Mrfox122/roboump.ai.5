@@ -4,6 +4,7 @@ slug: "obstruction-type-1-type-2-and-nfhs"
 category: "interference-rules"
 category_label: "Interference & Obstruction"
 status: "published"
+published_date: "2026-12-26"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true

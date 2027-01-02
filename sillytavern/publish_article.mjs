@@ -36,11 +36,18 @@ if (warnings.length > 0 && !process.argv.includes("--force")) {
   process.exit(1);
 }
 
-// 2. Flip status to "published" in frontmatter + manifest + MASTER_ARTICLE_LIST.md
-const updatedMd = mdContent.replace(/^status:\s*".*"$/m, 'status: "published"');
+// 2. Flip status to "published" and stamp true YYYY-MM-DD publish date in frontmatter + manifest + MASTER_ARTICLE_LIST.md
+const todayIso = new Date().toISOString().slice(0, 10);
+let updatedMd = mdContent.replace(/^status:\s*".*"$/m, 'status: "published"');
+if (/^published_date:/m.test(updatedMd)) {
+  updatedMd = updatedMd.replace(/^published_date:.*$/m, `published_date: "${todayIso}"`);
+} else {
+  updatedMd = updatedMd.replace(/^status:\s*"published"$/m, `status: "published"\npublished_date: "${todayIso}"`);
+}
 await fs.writeFile(art.mdPath, updatedMd, "utf-8");
 
 art.status = "published";
+if (!art.publishedDate) art.publishedDate = todayIso;
 manifest.generatedAt = new Date().toISOString();
 await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2), "utf-8");
 

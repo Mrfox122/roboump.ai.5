@@ -4,6 +4,7 @@ slug: "basepaths-running-lane-and-double-first-base"
 category: "base-running-rules"
 category_label: "Base Running Rules"
 status: "published"
+published_date: "2026-12-30"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true

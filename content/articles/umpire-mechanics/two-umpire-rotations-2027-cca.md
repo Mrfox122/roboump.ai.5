@@ -4,6 +4,7 @@ slug: "two-umpire-rotations-2027-cca"
 category: "umpire-mechanics"
 category_label: "Umpire Mechanics & Systems"
 status: "published"
+published_date: "2026-12-14"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true

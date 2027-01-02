@@ -4,6 +4,7 @@ slug: "modern-game-management-and-conferences"
 category: "game-administration"
 category_label: "Game Administration & Rules Basics"
 status: "published"
+published_date: "2026-12-22"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: true

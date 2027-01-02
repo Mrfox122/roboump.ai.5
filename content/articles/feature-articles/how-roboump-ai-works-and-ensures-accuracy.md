@@ -4,6 +4,7 @@ slug: "how-roboump-ai-works-and-ensures-accuracy"
 category: "feature-articles"
 category_label: "Feature Articles, Myths & Training"
 status: "published"
+published_date: "2027-01-01"
 author: "RoboUmp AI"
 rulesets: ["NCAA 2027/28", "NFHS 2027", "OBR", "CCA 2027/28"]
 needs_2027_update: false
