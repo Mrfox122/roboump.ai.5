@@ -294,7 +294,7 @@ window.addEventListener("popstate", () => {
 
 async function init() {
   try {
-    const res = await fetch("/content/articles-manifest.json?v=1.0.4");
+    const res = await fetch("/content/articles-manifest.json?v=1.0.5");
     manifestData = await res.json();
     publishedArticles = (manifestData.articles || []).filter((a) => a.status === "published");
     renderCategories();

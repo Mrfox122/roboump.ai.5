@@ -2,8 +2,8 @@
 
 Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/articles.html`). Every article has a fresh original title, clean slug, dedicated `.md` draft file, and SillyTavern rewrite workflow integration.
 
-- **Total Articles:** 94
-- **Published:** 16 / 94
+- **Total Articles:** 95
+- **Published:** 17 / 95
 - **High-Priority 2027/28 Update Flags:** 15
 - **SillyTavern Prompt Helper:** `node sillytavern/prepare_article_prompt.mjs <slug>`
 - **Publish Helper:** `node sillytavern/publish_article.mjs <slug>`
@@ -126,7 +126,9 @@ Authoring tracker for all **93 modernized RoboUmp AI articles** (`roboump.app/ar
   - *2027/28 Focus:* 2027 NFHS Rule 4-2-2 suggested tiebreaker runner placement & Rule 4-4-1c forfeit for ejected personnel delay; NCAA 30-second timing & expanded video review.
 - [ ] **[NCAA vs. NFHS vs. OBR: Obstruction, Slides & Double First Base Differences](articles/rule-differences/code-differences-baserunning-and-obstruction.md)** (`code-differences-baserunning-and-obstruction`)
 
-## <a id="feature-articles"></a>9. Feature Articles, Myths & Training (9)
+## <a id="feature-articles"></a>9. Feature Articles, Myths & Training (10)
+
+- [x] **[How RoboUmp AI Works: Inside Our Rules Engine & Accuracy Safeguards](articles/feature-articles/how-roboump-ai-works-and-ensures-accuracy.md)** (`how-roboump-ai-works-and-ensures-accuracy`)
 
 - [x] **[2027/28 Major Rule & Mechanics Changes: NCAA, NFHS & CCA Complete Breakdown](articles/feature-articles/2027-28-major-rule-changes-ncaa-nfhs-cca.md)** (`2027-28-major-rule-changes-ncaa-nfhs-cca`) `⚠️ 2027/28 Priority`
   - *2027/28 Focus:* Reboot/supersede with a dedicated 2027/28 NCAA, NFHS & CCA Rule Changes overview article.

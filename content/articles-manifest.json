@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T02:38:33.541Z",
-  "totalArticles": 94,
+  "generatedAt": "2027-01-02T03:00:06.715Z",
+  "totalArticles": 95,
   "categories": [
     {
       "id": "batting-rules",
@@ -45,7 +45,7 @@
     {
       "id": "feature-articles",
       "label": "Feature Articles, Myths & Training",
-      "count": 9
+      "count": 10
     },
     {
       "id": "blog-essays",
@@ -1186,6 +1186,18 @@
       "update2027Note": "Includes 2027/28 NCAA Appendix F 20s/30s/120s/150s clocks, NFHS 6-2-2c, OBR timer, and crew-operated stadium reset timers.",
       "h2Count": 4,
       "mdPath": "content/articles/game-administration/smart-timing-devices-and-pitch-clock-rules.md"
+    },
+    {
+      "slug": "how-roboump-ai-works-and-ensures-accuracy",
+      "title": "How RoboUmp AI Works: Inside Our Rules Engine & Accuracy Safeguards",
+      "category": "feature-articles",
+      "categoryLabel": "Feature Articles, Myths & Training",
+      "status": "published",
+      "description": "An inside look at RoboUmp AI: official 2027/28 rulebook grounding, Stage-0 slang acceleration, Hybrid RAG 2.0 search, deterministic verbatim quoting, and our live feedback loop.",
+      "needs2027Update": false,
+      "update2027Note": "",
+      "h2Count": 7,
+      "mdPath": "content/articles/feature-articles/how-roboump-ai-works-and-ensures-accuracy.md"
     }
   ]
 }
