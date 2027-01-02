@@ -710,6 +710,132 @@ button { padding: 10px 20px; margin: 5px; cursor: pointer; }
     max-width: 680px;
 }
 
+/* --- Dark Mode Toggle & Palette --- */
+.theme-toggle-btn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    margin: 0;
+    font-family: inherit;
+}
+
+html.dark-mode,
+body.dark-mode {
+    background-color: #0b1120;
+    color: #e2e8f0;
+}
+
+html.dark-mode .site-nav,
+body.dark-mode .site-nav {
+    background-color: #020617;
+    border: 1px solid #1e293b;
+}
+
+html.dark-mode #answer-container,
+body.dark-mode #answer-container,
+html.dark-mode .changelog-entry,
+body.dark-mode .changelog-entry,
+html.dark-mode .ub-card,
+body.dark-mode .ub-card,
+html.dark-mode .article-reader,
+body.dark-mode .article-reader,
+html.dark-mode .related-card,
+body.dark-mode .related-card,
+html.dark-mode .ad-container,
+body.dark-mode .ad-container,
+html.dark-mode .ub-empty,
+body.dark-mode .ub-empty {
+    background-color: #111827;
+    border-color: #1f2937;
+    color: #e2e8f0;
+}
+
+html.dark-mode .ub-card-title,
+body.dark-mode .ub-card-title,
+html.dark-mode .related-header h3,
+body.dark-mode .related-header h3,
+html.dark-mode .related-card-title,
+body.dark-mode .related-card-title,
+html.dark-mode .reader-markdown,
+body.dark-mode .reader-markdown,
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3 {
+    color: #f1f5f9;
+}
+
+html.dark-mode .ub-card-desc,
+body.dark-mode .ub-card-desc,
+html.dark-mode .ub-stats-bar,
+body.dark-mode .ub-stats-bar,
+html.dark-mode .ub-toggle-label,
+body.dark-mode .ub-toggle-label,
+html.dark-mode .ai-note,
+body.dark-mode .ai-note,
+html.dark-mode .related-sub,
+body.dark-mode .related-sub {
+    color: #94a3b8;
+}
+
+html.dark-mode textarea,
+html.dark-mode input[type="text"],
+html.dark-mode input[type="email"],
+html.dark-mode input[type="search"],
+html.dark-mode select {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+html.dark-mode .ub-cat-pill,
+body.dark-mode .ub-cat-pill,
+html.dark-mode .reader-back-btn,
+body.dark-mode .reader-back-btn,
+html.dark-mode .feedback-option-card,
+body.dark-mode .feedback-option-card {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark-mode .ub-cat-pill.active,
+body.dark-mode .ub-cat-pill.active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+html.dark-mode .reader-markdown blockquote,
+body.dark-mode .reader-markdown blockquote {
+    background-color: #0f172a;
+    border-left-color: #3b82f6;
+}
+
+html.dark-mode .reader-markdown table,
+body.dark-mode .reader-markdown table,
+html.dark-mode .reader-markdown tr,
+body.dark-mode .reader-markdown tr {
+    background-color: #111827 !important;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark-mode .reader-markdown td,
+body.dark-mode .reader-markdown td {
+    border-top-color: #1f2937;
+}
+
+html.dark-mode .reader-markdown tbody tr:nth-child(even),
+body.dark-mode .reader-markdown tbody tr:nth-child(even) {
+    background-color: #0f172a;
+}
+
+html.dark-mode .rulebook-update-banner,
+body.dark-mode .rulebook-update-banner {
+    background-color: #0c2a44;
+    border-color: #1e4976;
+    color: #bae6fd;
+}
+
 /* --- Taste-First Google AdSense Containers --- */
 .ad-container {
     max-width: 728px;
